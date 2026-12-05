@@ -22,6 +22,9 @@ Las abreviaturas de 4 letras de los títulos de sección (p. ej. «55hD») son e
 | bOm9 | Do Companies Really Need Designers Anymore? | `bOm9GDv96Tk` |
 | zRUo | The Future of App Design is Invisible | `zRUoPIwCxfw` |
 | 2luS | What Nobody Tells You About Designing for the AI Age | `2luSynpYbZQ` |
+| O42Z | Apps People Trust (las tres dudas del momento de decidir), 03/12/2026 | `O42ZeNeon1A` |
+| FaXA | The fingerprint moment, 01/12/2026 | `FaXAMs07-ks` |
+| YFZY | How the Top 1% Outperform (proceso), 25/11/2026 | `YFZYXjslN2o` |
 | 2-iL | How Top 1% Products Redesign Without Losing Loyal Users | `2-iLtNCwo3w` |
 | R33g | I Made The Biggest Movie Ever Into A Website | `R33gaV3EV1I` |
 | 40UA | The UI/UX Wireframe Hack Schools Don’t Teach | `40UAK-LKheA` |

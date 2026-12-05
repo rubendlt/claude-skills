@@ -177,6 +177,8 @@ Las propuestas visuales se enseñan con variantes renderizadas (`prototype`), no
 5. **Nunca forma nueva y función nueva a la vez.** *(Criterio: Loewy, Giora.)*
 6. **Con usuarios actuales, por pasos y con vuelta atrás** (A7). Separa el rechazo al cambio (pasa con el tiempo) del empeoramiento real (no pasa). *(Evidencia: Snapchat, Windows 8, Liquid Glass, Spool.)*
 7. **El ancla se suelta cuando el usuario ya ha aprendido.** *(Comentario: esqueuomorfismo → iOS 7.)*
+8. **Rediseñar una marca con fans: el color es el ancla.** Con los ojos entornados, una marca se reconoce por su color; se conserva aunque cambie todo lo demás. El logo nuevo se enseña a gente que no lo conoce para cazar malas lecturas, y se diseña primero para los usos reales (el avatar). *(Criterio: Jessica Hische, `fuentes/equipos/guia.md` § 13.)*
+9. **No hay avance neutro ni rareza gratis.** El usuario da por hecho que todo es intencionado: algo raro sin motivo cae en el «valle inquietante de las decisiones»; raro a propósito, engancha. Cada avance responde a una frase que guía todo el producto. *(Criterio: Kim Beverett, OpenAI, § 13.)*
 
 ## Cómo encaja con las demás skills
 

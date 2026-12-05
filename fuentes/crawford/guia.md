@@ -15,7 +15,7 @@ description: >-
 
 # Crawford: webs de servicios que convierten y parecen caras
 
-Criterio de Sam Crawford (@bycrawford), leído entero por subtítulos: **los 40 vídeos** del canal (22/11/2026). Detalle por vídeo en `references/fuentes.md`; los rediseños con su antes y después, en `conversion/references/casos-crawford.md`. Agrupado **por problema, no por vídeo**.
+Criterio de Sam Crawford (@bycrawford), leído entero por subtítulos: **los 40 vídeos** del canal (22/11/2026), más «The Art of Boring Websites» (pPrO, 29/11/2026), leído el 05/12/2026. Detalle por vídeo en `references/fuentes.md`; los rediseños con su antes y después, en `conversion/references/casos-crawford.md`. Agrupado **por problema, no por vídeo**.
 
 **Cómo leerlo:**
 - **Es criterio, no investigación.** Todos los vídeos acaban vendiendo su agencia o su comunidad, y las cifras casi nunca tienen fuente («casi la mitad se va con más de 3 s», «30-50 % más leads», «-7 % por segundo»). Sus resultados (su hero con formulario: de ~2 a ~10 consultas al día; Home Builder AI: de 1 a 39 consultas de alto valor) son anécdotas suyas, y él mismo avisa de que no se pueden atribuir solo al diseño. Con fuente reconocible: primera impresión en ~50 ms (Lindgaard 2006), pico-final (Kahneman), ley de Fitts, efecto pratfall, búsquedas sin clic ~60 % (SEMrush 2025), Ley Europea de Accesibilidad desde el 28/06/2025. Para evidencia, skill `nng`.
@@ -198,6 +198,7 @@ Fijar los criterios antes de mirar la segunda versión, para no cambiarlos porqu
 - **Señales de abandono:** «No seguro» (sin HTTPS), © de hace años, noticias con un post viejo, enlaces rotos, páginas que prometen un servicio que ya no hay.
 - **Anotar el paso exacto que falla** («el formulario no dice qué campo falta»), no «se siente raro».
 - **Medir:** separar «abrió contacto» de «envió»; conversión por visita con definición estable; mirar la **calidad** de las consultas, no solo cuántas; grabaciones (Clarity) para ver dónde se atascan; cambiar una cosa cada vez y anotar qué y cuándo (si a la vez hay anuncios, no atribuirlo todo al diseño). Lo que más mueve, según Hormozi: el titular y la imagen bajo él.
+- **La velocidad vale dinero** (pPrO, con fuente): en un estudio de Deloitte para Google con 37 marcas, una web móvil 0,1 s más rápida subió un 8,4 % la conversión en retail y un 9,2 % el gasto por pedido. Antes de cambiar nada, apuntar el valor de un cliente nuevo y los contactos o ventas por cada 100 visitas, y comparar cada cambio con eso. Si PageSpeed sale en rojo en móvil, mirar primero vídeos y animaciones grandes.
 - **Alguien responsable de la web después de lanzarla.** Su home se volvió un «monstruo de Frankenstein» con 18-20 personas añadiendo cosas: cada añadido se revisa contra lo que ya hay (no repetir lo dicho más arriba) y en móvil.
 - **Cinco preguntas para cualquier web:** ¿cuál es su único trabajo? / ¿la primera pantalla dice dónde estoy, qué obtengo y por qué me importa? / ¿venden las palabras o el diseño tapa un texto flojo? / ¿parece premium por lo quitado o barata por lo añadido? (si quitas tres elementos de una sección sin perder sentido, la sección pelea consigo misma) / ¿es rápida, encontrable y está mantenida?
 

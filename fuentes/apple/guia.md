@@ -49,6 +49,8 @@ When the user drags something, it must stay glued to the finger — and respect 
 
 - Use Pointer Events with `setPointerCapture` so tracking continues even when the pointer leaves the element's bounds.
 - Track a short **velocity/position history** (last few `pointermove` events), not just the current point — you'll need velocity at release.
+- **Respond from the first pixel.** A pinchable card scales with the fingers from the start and only animates once the threshold is crossed; a 0→1 jump at the threshold gives no hint that the gesture exists (Rauno Freiberg, `fuentes/equipos/guia.md` § 11).
+- **Commit on release for destructive actions,** even after the threshold, so the user can change their mind mid-gesture; light actions can fire during the gesture (Rauno Freiberg).
 
 ```js
 el.addEventListener('pointerdown', (e) => {
@@ -144,6 +146,7 @@ Note: the physics-textbook `v²/(2·decel)` is *not* what Apple ships — use th
 
 - **Enter and exit along the same path.** A panel that slides in from the right must dismiss to the right. In-from-right / out-the-bottom feels disconnected and confusing.
 - **Anchor interactions to their source.** A menu, popover, or sheet should originate from the element that triggered it — set `transform-origin` to the trigger, so the spatial relationship between button and content is obvious. (This is the same origin-awareness point as popovers scaling from their trigger, not their center.)
+- **The origin says where it comes from:** Spotify opens from its icon when it's visible and otherwise slides in from the right, its place in the app switcher; the clock always grows from the island because there is only one (Rauno Freiberg, `fuentes/equipos/guia.md` § 11).
 - **Mirror the easing on reversible transitions** so the outbound path matches the return path (use inverse cubic-bézier control points for the two directions).
 
 ## 8. Hint in the direction of the gesture

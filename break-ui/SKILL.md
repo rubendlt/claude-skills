@@ -113,6 +113,8 @@ Each of these appears in the screenshot. The cause in the right column is almost
 | Truncated text with no way to read it | `text-overflow: ellipsis` and nothing else | `title` attribute or a tooltip, and the full value elsewhere (detail view) |
 | Scrolling 1,000 rows stutters | Every row rendered | Virtualize, or paginate, and say which |
 | Content renders raw `<b>`, `&amp;`, or `**text**` | Wrong escaping layer | Escape once, at render; never `dangerouslySetInnerHTML` user data |
+| A long display name pushes the unique handle (`@user`, email, account ID) out of view, or ranks a spammy name first | Display name and identifier share one truncating line; sort by display name | Give the identifier its own line or `flex-shrink: 0`; truncate the display name first; sort by the stable identifier. This is a security bug, not cosmetic: it enables impersonation (Instagram and Twitter, `fuentes/equipos/guia.md` § 12) |
+| Animations stutter or scroll breaks only with long messages | Motion and layout tested with demo-length content | Re-run every animated state with short, medium and very long text before shipping (Linear delayed a launch for this, `fuentes/equipos/guia.md` § 12) |
 
 #### Truncate, wrap, or clamp
 

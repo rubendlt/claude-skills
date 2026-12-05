@@ -20,7 +20,10 @@ El copy delata tanto como el color. El problema de fondo es el mismo: frases gra
 - **Descripciones de longitud idéntica** en cada card: todas de ~2 frases y ~15 palabras.
 - **Saludo con emoji:** "Welcome back, John 👋", "¡Hola de nuevo! 🎉".
 - **Microcopy genérico:** "Get started", "Learn more", "Oops! Something went wrong", "No data available", "Nothing here yet!".
-- **Mayúsculas en cada palabra** (Title Case) en español, que no se usa así.
+- **Mayúsculas en cada palabra** (Title Case) en español, que no se usa así. En testimonios, además, Con Cada Palabra En Mayúscula y sin empresa parecen inventados (van Dijk, `fuentes/ycreview/guia.md` § 3).
+- **Negritas al azar** en mitad de los párrafos, y negritas sobre lo negativo («prueba y error»): quien escanea se queda con eso (Danilevich, Dill, YC § 3).
+- **Describirse con otro producto** («el Cursor del email», «ChatGPT para tu correo») o con conceptos inventados («progressive discovery») en vez de las palabras del usuario (Ryo Lu, YC § 1).
+- **Titulares-etiqueta** («Top companies», «Los resultados hablan por sí solos») en vez del resultado con cifra (YC § 3).
 
 ## Qué hacer
 

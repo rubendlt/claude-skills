@@ -36,6 +36,8 @@ Por **para qué sirven**, no por de dónde salen. Claude Code solo lee skills en
 | | `break-ui` | Probar una UI con datos extremos |
 | | `pick-ui-library` | Elegir librería de frontend |
 
+**Pasada de UX:** `ux-craft` hace de centro. Carga entera la skill de tema del producto y lee solo las secciones de las demás que marca su tabla «Pasada de UX completa», más `fuentes/equipos/guia.md` (regla también en `~/.claude/CLAUDE.md`).
+
 ## Fuentes (`fuentes/`, no son skills)
 
 Guías originales de cada autor, de las que salen las skills de tema. Sirven para comprobar de dónde viene un consejo; no se cargan solas.
@@ -48,7 +50,11 @@ Guías originales de cada autor, de las que salen las skills de tema. Sirven par
 | `uxpeak/` | UX Peak | tiendas, conversion, apps-moviles |
 | `selfmade/` | Self-Made Web Designer | diseno-web (layouts, estilos, proceso), conversion |
 | `emil/`, `apple/` | Emil Kowalski / Apple | premium, apps-moviles, movimiento |
+| `equipos/` | Equipos de Linear, Notion, Stripe, Apple, Vercel y Google (vídeos con sus diseñadores); desde el 05/12/2026 también Lenny's Podcast (Dill, Saarinen, Baxley, Zhuo, Vohra, Hische, Rauch), 10 charlas de Config 2026 y el ensayo de Rauno Freiberg | paneles, ux-craft, premium, conversion, diseno-web, movimiento, apps-moviles, diseno-libre, maya, break-ui |
+| `ycreview/` | «Design Review» de Y Combinator: responsables de diseño de Stripe, Linear, Cursor, Framer, Figma y Shopify revisando webs reales | conversion, diseno-web, premium, ux-craft (slop, copy), movimiento, apps-moviles, diseno-libre |
+| `growthdesign/` | RevenueCat (State of Subscription Apps 2026) y 6 casos de growth.design | apps-moviles (paywalls, prueba, permisos, onboarding, cobros fallidos) |
 | `mobbin/` | Mobbin (@mobbindesign): datos de su biblioteca y tests de empresas | apps-moviles (onboarding, paywalls, baja, rachas), paneles (dashboards), conversion (cómo probar) |
+| `sajid/` | Sajid (@whosajid, iamsajid.com): UI de producto con el CSS que la resuelve | diseno-web (color, profundidad, tipo, espaciado, tarjetas), premium (uniforme de la IA, profundidad), paneles (dashboards, estados), conversion (duda junto al botón), movimiento (recetas CSS) |
 
 Movidas a su skill: casos de Crawford → `conversion/references/casos-crawford.md`; layouts, estilos y proceso de Self-Made → `diseno-web/references/`.
 
@@ -58,7 +64,7 @@ Movidas a su skill: casos de Crawford → `conversion/references/casos-crawford.
 
 | Contenido | Origen |
 |---|---|
-| ux-craft, diseno-libre, investigar, capturas, nng, m3, maya, normas, paneles, conversion, diseno-web, premium, tiendas, apps-moviles, spec, best-of-n; resúmenes de `fuentes/` (crawford, kolejain, timgabe, uxpeak, selfmade, mobbin) | Propias |
+| ux-craft, diseno-libre, investigar, capturas, nng, m3, maya, normas, paneles, conversion, diseno-web, premium, tiendas, apps-moviles, spec, best-of-n; resúmenes de `fuentes/` (crawford, kolejain, timgabe, uxpeak, selfmade, mobbin, sajid, equipos, ycreview, growthdesign) | Propias |
 | movimiento, break-ui, mobile-native, pick-ui-library, prototype, `fuentes/emil`, `fuentes/apple` | Emil Kowalski (sin licencia: no publicar) |
 | hig | vabole/apple-skills (texto de las HIG de Apple: no publicar) |
 | govuk | alphagov/govuk-design-system (MIT). Refrescar: `govuk/scripts/update.sh` |

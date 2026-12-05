@@ -44,3 +44,4 @@ Vídeos de [@bycrawford](https://www.youtube.com/@bycrawford) (Sam Crawford, age
 | 3r9g | [The Most Valuable Web Design Training You'll Ever Watch](https://www.youtube.com/watch?v=3r9gCDarV6o) | 6,5 K | §2, §4, §5, §6, §8, §11 |
 | Zyt2 | [Stop Building Websites That Don't Sell](https://www.youtube.com/watch?v=Zyt2r-Td_Cw) (73 min, patrocinado por Squarespace) | 6,4 K | §1 (brief), §5 (padding), §10 (páginas) |
 | Rq4Y | [The Most Valuable Web Design Advice You'll Ever Hear](https://www.youtube.com/watch?v=Rq4YEmDwV_g) | 5,8 K | §5, §11; casos asesoría y Home Builder AI |
+| pPrO | [The Art of Boring Websites](https://www.youtube.com/watch?v=pPrOvXERhO0) (29/11/2026, leído el 05/12) | — | §11 (velocidad, Deloitte; medir antes de cambiar) |

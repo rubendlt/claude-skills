@@ -119,6 +119,12 @@ _A curated snapshot mirroring the project's `/vocabulary` page; keep the two in 
 - **Rubber-banding** — Resistance and snap-back when you drag past a boundary (the iOS overscroll feel).
 - **Shake / Wiggle** — A quick side-to-side jitter signaling an error or rejected input.
 - **Ripple** — A circle expanding from the point of a tap, confirming the press.
+- **Commit on release** — The gesture passes its threshold but the action only happens when the finger lifts, so the user can back out mid-way (closing an app, deleting). Light actions (revealing a search bar) fire *during* the gesture instead.
+- **Peek** — Dragging far enough to see the next screen whole without committing; reversing direction returns. The view only locks in on release.
+- **Progressive response** — The element tracks the gesture from the first pixel (a card scaling with a pinch) instead of jumping at the threshold, which hints that the gesture is possible.
+- **Cursor affinity** — A small mark on the text cursor that says what the next keystroke will do (e.g., a tail showing the next letter will be bold).
+- **Hidden-state pixel** — A tiny indicator that is the state itself: the unsaved dot on a tab, "Edited" in a title bar.
+- **Snapping / Magnetism** — An element is pulled into place near a guide or target, so the user doesn't have to be precise.
 
 ### Easing — how speed changes over an animation
 - **Easing** — The rate at which an animation speeds up or slows down.

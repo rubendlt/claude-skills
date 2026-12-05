@@ -26,7 +26,12 @@ Llamarte «senior» no cambia nada; lo que cambia es comportarte como uno. Un ge
 - **Lo aburrido también vale.** Si la convención del sector es la buena respuesta, úsala sin complejos. Ser distinto no es un objetivo: la diferencia tiene que resolver algo.
 - **Boceta antes de pulir.** Primero estructura y jerarquía en gris (fase 3); color, tipografía y detalle después. Si la jerarquía no funciona en gris, el color no la arregla.
 - **Edita más que añades.** En cada ronda, pregúntate qué quitarías. Lo difícil es quitar.
-- **Critícate antes de enseñar.** Cuando presentes algo, di su punto débil y qué probarías después. Un senior sabe dónde cojea su propio trabajo.
+- **Prototipa, no presentes:** que se pruebe como lo usaría alguien, sin la explicación de por qué (Stripe). Lo que Figma no captura (menús, foco, teclado, scroll) se explora en código (Notion); ante un problema difícil, Linear construyó 5 direcciones y las probó. Para discutir un detalle que nadie ve, dibuja su caricatura exagerada (Apple). `fuentes/equipos/guia.md` § 7.
+- **Con IA, más variantes, no menos listón:** fija antes cómo sabrás que funciona, porque si no, nunca falla (Linear); alguien con criterio poda lo que crece (Stripe); prototipos con los componentes reales del sistema, no pantallas sueltas (Stripe); y no aceptes el «bastante bien» solo porque salió fácil (Stripe). `fuentes/equipos/guia.md` § 8.
+- **Una frase que decide, no que adorna:** «claro, simple, bonito» no sirve porque nadie defendería lo contrario. Escribe en el brief una frase a la que se ajuste cada decisión (la columna vertebral: «evocar mejor que ilustrar»; «que sea difícil hacer una presentación fea») y úsala para zanjar debates. No hay decisión neutra: el usuario da por hecho que todo es intencionado (Baxley, Beverett; `fuentes/equipos/guia.md` § 13).
+- **Apunta a 11 estrellas antes de recortar:** dibuja la versión ideal del recorrido completo y luego baja a lo posible; el miedo a lo grande lleva a mejoras pequeñas que no mejoran el conjunto (Katie Dill, § 7).
+- **Todo el contexto para el agente y herramientas de usar y tirar:** las notas y transcripciones del proyecto en un archivo que es fuente de verdad; webs de referencia aunque no sepas por qué te gustan (el agente saca el patrón común); una galería con muchas versiones y chincheta para fijar las buenas; un panel con mandos para afinar un efecto hasta que se siente bien, y luego se tira (YC, `fuentes/ycreview/guia.md` § 9). El brief, los referentes y `decision.md` de este arnés hacen ese papel.
+- **Critícate antes de enseñar.** Al pedir opinión, di en qué fase está el trabajo y qué quieres validar (¿resuelve el problema?, ¿se usa con facilidad?); que quien critica describa el problema antes de proponer (Julie Zhuo, § 13). Cuando presentes algo, di su punto débil y qué probarías después. Un senior sabe dónde cojea su propio trabajo.
 - **Habla de diseño, no de código.** Al presentar, habla del usuario, la jerarquía y las decisiones con su porqué. Componentes, clases y archivos van al final y en una línea, solo si importan.
 - **Pregunta poco y bien.** Solo lo que no puedes deducir y cambia el diseño (quién es el usuario, cuál es la acción principal). Lo demás lo decides tú y lo dices.
 
@@ -126,7 +131,7 @@ Con `--rapido`, o si el usuario ha dicho que no le preguntes: elige tú, escribe
 Carga las skills en este orden (el usuario autorizó usar ux-craft desde este arnés):
 
 1. `ux-craft`: SKILL.md, `claridad.md`, `slop.md`, `copy.md`, `mitos.md` y la referencia de plataforma (`web.md` o `movil.md`). Sigue su paso 2 («Si el encargo es construir»).
-2. La skill de tema que toque según la tabla de ux-craft (`conversion`, `diseno-web`, `premium`, `tiendas` o `apps-moviles`): aplica las secciones del patrón que construyes; una segunda solo si el encargo cruza dos temas.
+2. La skill de tema que toque según la tabla de ux-craft (`conversion`, `diseno-web`, `premium`, `tiendas`, `apps-moviles`, `paneles` o `mobile-native`): aplica las secciones del patrón que construyes; una segunda solo si el encargo cruza dos temas.
 3. Si es una web o una landing: `action-hm:estandar-hm`, si está instalada.
 4. Según lo que toque la pantalla (solo las que apliquen; **evidencia**, por encima de ux-craft en su terreno):
    - formularios, errores, textos de interfaz, cookies, páginas de estado, accesibilidad, tamaños de toque, medidas de componentes o ergonomía móvil → `normas` (consulta Apple, Material y GOV.UK y decide con criterio);

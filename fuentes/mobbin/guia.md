@@ -47,6 +47,15 @@ Tips de **8 vídeos** de @mobbindesign, leídos por subtítulos el 23/11/2026 y 
 - Personalización estética, como elegir el estilo del mapa (Focus Flight), para que la app se sienta tuya antes de empezar.
 - **Moonly, en tres pasos:** 1) el problema del usuario (ansiedad, TDAH…), no las funciones; 2) una pequeña revelación útil («cómo afectan los ciclos lunares a tu ánimo»); 3) la función presentada como solución a *ese* problema. Tienen ~10 onboardings distintos según el anuncio del que llegas, con página de App Store a juego: **el LTV se duplicó**. La primera home también se personaliza (tarjeta del día, accesos rápidos según las respuestas): retención del 41 % el día 1 y del 37 % el día 7.
 
+**Empezar por el motivo de llegada: Cash App** (-X4L, Cameron Worboys, jefe de diseño de producto)
+- **El onboarding empieza por la razón por la que vino:** quien llega por las «tags» de Instagram entra al pedido en pocos toques; quien viene por «neighborhoods», a un alta corta que acaba en el mapa ganando recompensas. Pedir mucho menos antes de demostrar valor; 70 experimentos para llegar ahí.
+- **«Añadir pasos al alta es facilísimo (cada responsable quiere el suyo, porque sube su métrica) y quitarlos, dificilísimo.»**
+- **«Si una función no se adopta, no es un problema de formación: la mejor formación es el producto.»** Un módulo de completar la configuración enseña qué falta. Los adolescentes no leen instrucciones: una animación que enseñaba dónde va la etiqueta subió la activación.
+- **Identidad que da pertenencia:** al elegir la tarjeta rosa, la app se vuelve rosa (empezó por el teclado).
+- **La propia app como canal:** un pequeño motivo en una esquina abría la lista de espera (3 millones apuntados).
+- **Datos como diagnóstico:** cada test con una hipótesis clara, no «probamos cuatro y que gane cualquiera».
+- **Sistema de diseño preparado para agentes** (~20 diseñadores): lo determinista lo monta un agente con componentes reales y el diseñador revisa; lo creativo va fuera del sistema; prototipos con datos reales (qué ve el cliente si baja su puntuación de crédito). «Un no no es para siempre, es para ahora.»
+
 **No soltar toda la teoría al principio** (Qsq-)
 - Explicar cada paso cuando llega: copy que tranquiliza y tooltips que dicen qué efecto tiene cada decisión (Cake Equity, que trata temas áridos como participaciones y *vesting*).
 - **Contraseña con los requisitos marcándose en vivo** mientras escribes.

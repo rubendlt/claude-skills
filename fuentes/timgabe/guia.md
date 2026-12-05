@@ -36,6 +36,8 @@ Tips de **45 vídeos** de @TimGabe (diseñador de producto, ex-Spotify, agencia 
 | Contar proyectos o casos, referentes, wireframe con capturas | `references/conversion-web.md` | Casos de obra, oficio y referentes |
 | Diseñar un flujo, un formulario o una confirmación con un buen final | `references/onboarding-retencion.md` | Peak-end |
 | Onboarding o primeros 60 segundos de una app | `references/onboarding-retencion.md` | Onboarding de apps |
+| Dudas antes de pagar o actuar; un momento propio del producto | `references/onboarding-retencion.md` | Las tres dudas; Un momento propio |
+| Proceso: documento de cliente, wireframes en gris, preguntar «por qué» | `references/producto-ia.md` | Proceso de los equipos que más rinden |
 | Retención, hábito, feedback, diseño emocional, celebración | `references/onboarding-retencion.md` | Retención, hábito y emoción |
 | Puntos, rankings, rachas, recompensas | `references/gamificacion.md` | Todo |
 | Planes, precios, prueba gratuita, paywall, tests de pago | `references/monetizacion.md` | Todo |

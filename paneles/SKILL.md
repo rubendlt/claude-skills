@@ -6,7 +6,7 @@ description: >-
   filas; cabeceras fijas, columnas, filtros visibles), dashboards y gráficos que se leen de un vistazo, formularios densos
   y edición, guardar, deshacer e historial, estados vacío/carga/error y esperas largas, navegación de una app compleja,
   usuarios expertos frente a ocasionales y tablas en móvil. Junta NN/g (investigación con usuarios), los sistemas de
-  diseño de GitHub (Primer), IBM (Carbon) y Atlassian, y los consejos de Kole Jain, UX Peak y Mobbin (2.108 dashboards). USAR al diseñar o revisar un panel, una tabla, un dashboard, un /admin o cualquier pantalla de
+  diseño de GitHub (Primer), IBM (Carbon) y Atlassian, y los consejos de Kole Jain, UX Peak, Sajid y Mobbin (2.108 dashboards). USAR al diseñar o revisar un panel, una tabla, un dashboard, un /admin o cualquier pantalla de
   trabajo con datos, también en preguntas cortas (leer solo la sección). Apps móviles de consumo: apps-moviles; medidas
   y componentes: normas. NO usar en webs públicas de captación (conversion) ni en cambios de código triviales.
 argument-hint: "[panel, tabla, dashboard o pantalla]"
@@ -20,6 +20,8 @@ Tres tipos de fuente, marcadas en cada punto: **NN/g** = evidencia (tests con us
 
 - **¿Experto diario u ocasional?** Un panel de analista que se usa 8 h al día admite densidad, atajos y personalización; un `/admin` que el cliente abre una vez al mes necesita lo contrario: pocas opciones, etiquetas claras, vista previa y que nada se rompa (NN/g, *complex apps*; UX Peak § 12: interfaz según la madurez).
 - **Estudiar el trabajo, no solo la pantalla:** qué hace el usuario fuera del sistema, con qué otras herramientas y quién más interviene (NN/g, *strategies-complex-application-design*, 2025).
+- **«Más denso» no es una sola cosa:** hay densidad visual (píxeles), informativa (datos por tinta), de significado (reordenar sin añadir nada), temporal y de valor = valor ÷ (tiempo × espacio). Depende de quién mira (un electrocardiograma es poco denso y vital para un médico). Si piden «más denso», preguntar: ¿más información, más significado reordenando, menos tiempo o menos espacio? (Ström, ex Stripe; `fuentes/equipos/guia.md` § 12)
+- **Empezar simple y que la potencia se active:** Tableau abre como una cabina de nave espacial (bien para analistas); para usuarios de negocio, abrir simple y que cada uno encienda lo que necesite. Lo que necesita documentación es un fallo de diseño (Baxley, ex Apple; § 12).
 - **Pensar en flujos, no en pantallas:** tras crear algo, ¿qué necesita ahora? Planificar el flujo en cajas antes de dibujar: aparecen búsquedas, «saltar», estados ocultos (Jain § 6).
 
 ## 1. Ocho reglas de las aplicaciones complejas (NN/g)
@@ -39,7 +41,7 @@ Y las 10 heurísticas aplicadas a apps complejas (NN/g): estado del sistema siem
 
 **Cuatro tareas que la tabla tiene que permitir** (NN/g, *data-tables*): encontrar registros, comparar, ver/editar una fila, actuar sobre registros.
 
-- **Tabla antes que tarjetas para comparar:** en tarjetas hay que reorientarse en cada una y memorizar (NN/g).
+- **Tabla antes que tarjetas para comparar:** en tarjetas hay que reorientarse en cada una y memorizar (NN/g). Elegir con los ojos → tarjetas; comparar cifras o leer nombres → filas (Sajid: YouTube usa rejilla al navegar y filas en la búsqueda).
 - **Primera columna = identificador legible** (nombre), no un ID generado. **Columnas por importancia**, y las relacionadas juntas (NN/g).
 - **Filtros visibles, rápidos y con indicación clara de que están activos** (NN/g). Recuento de resultados en cada opción (UX Peak § 9).
 - **Cabecera y primera columna fijas** si la tabla no cabe; filetes suaves, cebrado o resaltado al pasar para no perder la fila (NN/g).
@@ -59,6 +61,9 @@ Y las 10 heurísticas aplicadas a apps complejas (NN/g): estado del sistema siem
 - **Un paso por delante:** junto al gráfico, la conclusión y qué hacer; resúmenes semanales y logros ya empaquetados. Jerarquía y buenos gráficos son lo mínimo, no lo que se recuerda (Mobbin § 5).
 - **Una visualización propia de esos datos** cuando aclare (mapa de calor de horas punta, visitantes en directo) y **estado vacío con premio** al terminarlo todo (Mercury), no la plantilla (Mobbin § 5).
 - **IA para el «¿por qué ha cambiado?»:** pregunta sugerida bajo el gráfico o chat junto a los datos (Mobbin § 5).
+- **Rediseño de un dashboard en orden (Sajid § 7):** primero dónde va cada cosa (filtros en columna junto al gráfico que modifican, cifras lo primero), luego cómo se ve: gris primero y color solo donde significa (datos y lo activado), un radio para controles y otro mayor para tarjetas. Un dashboard sin acabar (controles nativos sin estilo, el mismo azul en botones, pestañas y barras) hace desconfiar de los datos.
+- **Ninguna cifra sin contexto** (cambio frente al periodo anterior bajo el número) y **gráfico que responde en un segundo:** cuadrícula suave, tooltip con el valor, periodo anterior en gris discontinuo; una línea azul fina se pierde en oscuro (Sajid § 7). Su idea de no usar rojo/verde y marcar lo malo solo con un tono más apagado es frágil: flecha + color + texto, y el color según el significado (bajar el rebote es bueno).
+- **Fuera los controles que hacen el mismo trabajo** (filtro duplicado con una pestaña, tres formas de elegir fecha, selector de tipo de gráfico, botón «Aplicar» si puede ser en vivo); toggle para comparar, casillas para varias métricas, slider con lo que se gana y se pierde en los extremos (Sajid § 7).
 - **Prueba final:** «¿Le haría una captura? ¿Por qué?». Gana el que sabe qué dejar fuera (Mobbin § 5).
 
 ## 4. Edición, guardar y errores
@@ -74,8 +79,10 @@ Y las 10 heurísticas aplicadas a apps complejas (NN/g): estado del sistema siem
 ## 5. Esperas, estados y progreso
 
 - **Esperas de más de 10 s:** porcentaje o pasos hechos y tiempo restante; una animación en bucle no basta (NN/g, *designing-for-waits*).
+- **Nombrar el paso exacto** («Sincronizando facturas de marzo…») y el progreso real compra paciencia incluso en esperas de 3 s; «0 resultados» por una errata es pereza: sugerir resultados (Sajid § 6).
 - **Procesos largos en segundo plano** y aviso al terminar con contexto de qué terminó (NN/g).
 - **Ningún estado vacío muerto:** qué va a haber ahí y el botón que lo llena (UX Peak § 13; Jain § 6; NN/g *empty states*).
+- **Filas de ejemplo en una tabla vacía:** cinco filas de muestra explican qué va a haber mejor que una; engañan un poco y Notion lo discutió, pero lo mantuvo (`fuentes/equipos/guia.md` § 1).
 - **Cargas que respetan el hueco final** (sin saltos) y aguantar datos reales: nombres largos, listas vacías, miles de filas (UX Peak § 13). Para forzarlo: `break-ui`.
 
 ## 6. Navegación de una app
@@ -84,6 +91,7 @@ Y las 10 heurísticas aplicadas a apps complejas (NN/g): estado del sistema siem
 - **Cada sustantivo que tiene página es enlace** (proyecto, responsable), con vista previa al pasar el ratón; una IA convierte cada petición en una página suelta colgada del menú lateral (Jain § 9).
 - **Submenús tolerantes** al movimiento en diagonal (Jain § 10).
 - **Design system = decisiones a las que atenerse**, no cientos de componentes (Jain § 6).
+- **Principios que salen del trabajo hecho**, no objetivos escritos al empezar; los ejemplos son el vocabulario y los principios la gramática. Componentes ya programados, porque ingeniería rechaza lo que no tiene código; salir del sistema solo con propósito (Google, Material; `fuentes/equipos/guia.md` § 9).
 
 ## 7. Cómo lo resuelven GitHub, IBM y Atlassian (sistemas de diseño, leídos el 23/11/2026)
 
@@ -120,6 +128,28 @@ Y las 10 heurísticas aplicadas a apps complejas (NN/g): estado del sistema siem
 
 Fuentes: primer.style/product (components/data-table, ui-patterns/saving, loading, empty-states) · carbondesignsystem.com/components/data-table/usage · atlassian.design/components/dynamic-table/usage · linear.app/now/how-we-redesigned-the-linear-ui. Shopify Polaris movió su documentación a shopify.dev y no se pudo leer; Notion no publica sistema de diseño.
 
+## 8. Lo que cuentan los equipos de Linear y Notion (vídeos, 28/11/2026)
+
+Criterio de quien hace herramientas de uso diario, no evidencia. Detalle y fuentes: `fuentes/equipos/guia.md`.
+
+- **El producto opina:** lo que no quieres que se abuse va un nivel más hondo y solo se ve si tiene valor (la fecha límite de Linear, en un submenú); un responsable por cosa; el tamaño del campo decide cuánto se escribe (actualizaciones como un comentario, sin plantillas) (Linear).
+- **Hecho para quien trabaja, no para quien vigila:** las herramientas de seguimiento se hacían para que el jefe recibiera reportes; Linear se diseña para quien hace el trabajo, y el jefe lo ve con un estado de salud por proyecto (Linear).
+- **Unir conceptos repetidos** (destacado, bandera, carpeta → una etiqueta) y **diseñar por niveles de usuario**: la mayoría solo quiere usarlo; lo avanzado se descubre poco a poco (Notion).
+- **Cerrar lo abierto alrededor del uso real:** un cuadro «pide lo que quieras» se cambió por la tarea que todos hacían, con botones (Notion).
+- **Velocidad como base:** datos en local y sincronización en segundo plano, sin pantallas de carga; todas las acciones (botón, menú, teclado) por el mismo sistema (Linear). En un ERP con técnicos sin cobertura, esto es la app offline.
+- **Animar solo lo que explica** (arrastrar a otro estado enseña adónde va); «todo animado = árbol de Navidad» (Linear).
+- **Temas desde 3 variables** (acento, fondo, contraste) → unos 80–90 colores derivados (Linear, ver § 7).
+- **Juego pequeño sí, si no roba tiempo:** serpiente al vaciar la bandeja, difícil a propósito para volver al trabajo (Linear).
+- **Calidad de oficio:** un arreglo de calidad por ingeniero y semana, cero bugs en 7 días, usar el producto a diario (Linear).
+- **Hecho para alguien, no plataforma configurable:** nombre y foco que filtran al público; otros pueden usarlo, pero no se diseña para ellos. Al cambiar de herramienta de trabajo hay inercia: hay que ser mucho mejor, no un poco (Linear, *Conversations on Quality*).
+- **La intuición se comprueba con entrevistas:** preguntar «¿qué haces?, ¿qué te falla?», no «¿qué quieres?», y no convertir las respuestas en una lista de funciones (Linear). Diseñar para ti si usas el producto a diario: Notion Mail tiene letra compacta porque sus fundadores despachan mucho correo. Palabra sencilla salvo que el concepto sea nuevo de verdad (Notion).
+- **Pocos bloques genéricos y conceptos unidos:** lista, tabla, tablero y enlace con los que cada uno monta lo suyo; si cinco marcas hacen lo mismo (bandera, destacado, carpeta…), una sola (Notion). Atajos de flujo real: una lista de puntos de reunión se convierte en tareas de un golpe (Linear). Al crecer, no cambiarlo todo: primero ver qué funcionó (Linear).
+- **Cambios de una IA o de un agente explicados por intención,** agrupados por tema y con el tamaño que importa, no como lista de archivos (Linear).
+- **Cada consulta a soporte es un fallo de diseño:** en Stripe preguntaban en qué estado estaba una factura porque el botón era bonito pero poco claro; al arreglarlo bajaron los contactos. Leer los tickets como lista de fallos (Katie Dill; `fuentes/equipos/guia.md` § 7).
+- **El escritorio no es una pantalla grande:** la app vive junto a otras herramientas; Spotify vio que un tercio controlaba la música con teclas multimedia y convirtió el «picture-in-picture» en una ventana redimensionable (grande: controles al pasar el ratón; pequeña: lo esencial), con control por teclado. Coherencia no es lo mismo en cada plataforma (Spotify, § 12).
+- **Hacer cumplir el sistema de diseño:** de la documentación que se ignora al lint que bloquea; un contador de usos de lo obsoleto que solo puede bajar; los agentes esquivan reglas, así que el camino correcto tiene que ser el fácil; regresión visual automática en cambios masivos (Notion, § 8).
+- **Una acción principal destacada y escasa** por pantalla, con acento; el resto con el mismo peso (origen del botón flotante de Material, Google). Salir del sistema de diseño solo con propósito, y los componentes en código para que se adopten.
+
 ## Antes de dar por bueno un panel
 
 - [ ] ¿Está claro si es para expertos diarios u ocasionales, y la densidad encaja?
@@ -127,4 +157,4 @@ Fuentes: primer.style/product (components/data-table, ui-patterns/saving, loadin
 - [ ] ¿Gráficos de posición/longitud, sin tartas ni 3D para comparar cantidades?
 - [ ] ¿Deshacer o historial en lugar de modales de confirmación?
 - [ ] ¿Esperas largas con progreso real? ¿Estados vacío, carga y error diseñados?
-- [ ] ¿Probado con datos reales y extremos?
+- [ ] ¿Probado con datos reales y extremos (textos cortos, medios y muy largos; nombres largos junto a identificadores)?

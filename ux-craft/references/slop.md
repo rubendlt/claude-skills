@@ -14,6 +14,7 @@ Contexto: según un análisis de 3,2M de posts en 47 subreddits (vibecoded-desig
 7. Contenido e imágenes
 8. El estilo "editorial" de Claude
 9. Romper la plantilla sin caer en otra
+10. Señales de que nadie lo revisó
 
 ---
 
@@ -228,9 +229,13 @@ La IA añade estas técnicas por inercia cuando se le pide algo "premium" o "est
 - Easing elástico o con rebote en todo. Contadores que suben de 0 al valor al entrar en viewport.
 - Parallax en el hero. Gradientes animados en el fondo o en el texto.
 - Nada de `prefers-reduced-motion`.
+- Efectos que se añaden porque ahora salen gratis: la línea que sigue el scroll, el botón que persigue al cursor, la luz que sigue al ratón, meteoritos, varias animaciones a la vez. Prueba: «¿lo habrías hecho si te costara una semana programarlo?» (Schaad, `fuentes/ycreview/guia.md` § 7).
+- Fade-in en cada bloque al hacer scroll: el scroll ya es el movimiento; deja huecos (una FAQ con una sola pregunta hasta que entra el resto). Scroll secuestrado: la barra deja de decir cuánto queda; «ninguna empresa de miles de millones lo hace» (YC § 7).
+- Hover que desvanece el enlace en vez de reforzarlo.
 
 ### Qué hacer
 - Aplicar las reglas de **Movimiento** de `SKILL.md`: motion solo cuando comunica, propiedades concretas en vez de `all`, duraciones cortas, una entrada coordinada por pantalla como mucho y movimiento reducido respetado siempre.
+- Animar solo lo que refuerza el mensaje (un portátil que se cierra «mientras duermes» y se abre con el trabajo hecho), lo que hay que recordar o el CTA cuando ya se ha entendido; nunca varias cosas a la vez (YC § 7).
 - Ojo con los "arreglos" de artículos anti-IA (stagger 0.1/0.2/0.35, expo-out, lift -4px con spring, subrayado que crece desde la izquierda): también se han vuelto plantilla. Úsalos solo si encajan con la marca.
 
 ---
@@ -289,3 +294,20 @@ La salida no es otra plantilla, sino decidir: parte de la pregunta de la pantall
 2. **Una idea de layout repetida con coherencia** es mejor que cada sección con un truco distinto (zigzag, bento, carrusel y acordeón en la misma página).
 3. **Asimetría con motivo:** alinear a la izquierda cuando hay lectura, o dejar que una imagen real rompa la retícula. No asimetría decorativa.
 4. **Imágenes reales del producto o del sitio** diferencian más que cualquier ajuste tipográfico. Si faltan, dilo; no pongas placeholders bonitos.
+
+---
+
+## 10. Señales de que nadie lo revisó
+
+No son marcas de IA sueltas, sino descuido: cada una resta poco, juntas dicen «si no controlas esto, ¿qué más se te escapa?» (Katie Dill). Fuentes: `fuentes/ycreview/guia.md` § 6 y `fuentes/equipos/guia.md` § 13.
+
+- **Incoherencias repetidas:** iconos de cerrar de tamaños distintos, dos chevrons diferentes, mayúsculas mezcladas («Get Started» y «Learn more»), dobles espacios o espacio antes del punto.
+- **Capturas del producto sin tratamiento común:** tamaños distintos, unas con sombra y otras no, borde dentro de borde; fotos de personas en estilos distintos (→ mismo fondo y tratamiento).
+- **Un estilo tipográfico de más:** etiqueta tipo «Meet X» o versalitas pequeñas sobre el H1 (un quinto estilo que se inventa la IA; ver § 2, eyebrow y badge).
+- **Lo que parece interactivo y no lo es:** un input donde no se puede escribir, un control con aspecto de toggle que hace cosas distintas en la misma página, «Scroll» escrito.
+- **Negritas al azar** dentro de los párrafos (marca de texto escrito con IA) y negritas sobre lo negativo (`copy.md`).
+- **Dos navegaciones** por añadir una función nueva encima de la existente (dos barras de menú al meter una búsqueda con IA, Notion).
+- **La web y el producto no cuadran:** marketing y páginas internas con colores distintos.
+
+**Síntoma:** tres o más en la misma página. **Qué hacer:** un inventario como el de medidas (`SKILL.md` § Medidas): listar iconos, capitalización de botones, tratamiento de capturas y estilos de texto, e igualar.
+

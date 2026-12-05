@@ -9,6 +9,7 @@ Canal: https://www.youtube.com/@mobbindesign (Mobbin, biblioteca de pantallas de
 | 9ypq | We Studied 2,995 Paywalls. Here's What Actually Converts. | `9ypqs_2fAl8` | Mobbin + Jonathan (diseñador de 4.700 paywalls) |
 | E7Rz | He Tested 4,700 Paywalls. These Won. | `E7RzEZ8GlHE` | Entrevista a Jonathan |
 | qK7W | He Spent $1M on A/B Tests. Here's What Won. | `qK7WYCMvjUw` | Fundador de Moonly (app de astrología) |
+| -X4L | Cash App's head of product design (proceso, onboarding por motivo de llegada), 23/11/2026, leído el 05/12 | `-X4L9vnpl3Q` | Cameron Worboys (Cash App) |
 | MQOf | We Studied 393 Cancel Flows. This Wins People Back. | `MQOfPYSYr70` | Mobbin + Daniel (Churnkey, 12 M de intentos de baja) |
 | ARq1 | The Psychology Behind Streaks | `ARq1bx3Sfg8` | Mobbin (859 rachas) |
 | kdRk | I Studied 2,108 Dashboards To See What Sticks | `kdRkuqu8apE` | Mobbin |

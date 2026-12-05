@@ -22,6 +22,12 @@ Aplica además las reglas comunes de `SKILL.md`. Cada regla indica quién la usa
 - **Parpadeo de confirmación**: la opción elegida destella con el color de acento antes de que el menú se cierre (macOS).
 - **Menús, paleta de comandos y menú contextual aparecen sin animación.** Como mucho, un fundido corto al cerrar (Raycast, macOS).
 - **Tooltips con calentamiento:** el primero tiene retardo (~400–700 ms); mientras hay uno abierto, los vecinos aparecen al instante y sin animación (Radix `skipDelayDuration`, Base UI `data-instant`).
+- **Retardo según lo que enseña:** casi inmediato en iconos que se usan a diario (barra lateral), más lento en el resto; y todo botón de solo icono con tooltip (Linear, `fuentes/equipos`).
+- **Selector con elegidos arriba que no se reordena mientras está abierto:** se abre con foco en el buscador y flechas; lo que marcas se queda en su sitio para poder desmarcarlo, y se reagrupa arriba al volver a abrir (selector de etiquetas de Linear).
+- **Flechas coherentes con el ratón:** autodesplazamiento con margen abajo, sin dar la vuelta al final, y si el ratón movió la selección, la flecha sigue desde ahí; decidir a propósito qué cierra Escape con un submenú abierto (Notion).
+- **Casillas con zona de clic mayor que lo visible** y **radios de fila que cambian con el estado** (abierta, elegida, con el ratón) para encajar con la fila vecina; iconos alineados entre tipos de elemento distintos (Notion).
+- **Pistas de lo que se puede hacer** en la barra lateral: tirador para cambiar el ancho, se cierra con clic y con atajo, el icono de plegar refleja el estado (Linear).
+- **Listas en editores:** números tabulares para que 1…10 no bailen, el texto empieza alineado en todos los tipos de lista, Tab no salta un nivel vacío y Mayús+Tab en el primer nivel quita la viñeta (Notion). Más detalle: `fuentes/equipos/guia.md` § 2.
 - **Tooltips solo para información extra.** También aparecen con el foco de teclado y se cierran con Escape. Nunca sobre `div`, `span` o `p`. En un botón que solo tiene icono, el tooltip hace de etiqueta (`aria-labelledby`); si ya hay texto visible, hace de descripción (`aria-describedby`). [Primer](https://primer.style/product/components/tooltip/guidelines/)
 - **Área de clic mayor que lo visible:** mínimo 24×24 px (WCAG 2.5.8), ampliada con un pseudo-elemento:
   ```css
@@ -34,6 +40,8 @@ Aplica además las reglas comunes de `SKILL.md`. Cada regla indica quién la usa
   ```css
   @media (hover: hover) and (pointer: fine) { .row:hover { background: var(--gray-3); } }
   ```
+- **Un hover que invita, nunca que apaga:** al pasar el ratón, el enlace no se desvanece; basta un tono más claro o un brillo, porque el navegador ya pone la mano. Nada esencial solo en hover: en móvil no existe (Schaad, `fuentes/ycreview/guia.md` § 7).
+- **Perdonar la imprecisión:** la zona de clic se amplía rellenando huecos y márgenes entre elementos, como el teclado del móvil agranda sin que se vea la tecla probable; «nunca hagas que el usuario absorba la imprecisión» (Mutter, `fuentes/equipos/guia.md` § 11).
 - **Toasts** que pausan el temporizador con hover y con la pestaña oculta (`document.hidden`), se cierran arrastrando por distancia o por velocidad, y se anuncian con `aria-live="polite"` (Sonner). [emilkowal.ski/ui/building-a-toast-component](https://emilkowal.ski/ui/building-a-toast-component)
 
 ## 2. Teclado
@@ -82,6 +90,9 @@ Aplica además las reglas comunes de `SKILL.md`. Cada regla indica quién la usa
 - **Botón en carga:** mantiene el texto y añade el spinner, sin cambiar de ancho.
 - **Doble envío imposible:** el botón se bloquea cuando la petición *ya salió*, y el servidor recibe una clave que evita duplicados.
 - **Reservar el espacio de imágenes y contenido asíncrono** para que no haya saltos de layout.
+- **Listas de más de 50 elementos:** virtualizar o `content-visibility: auto`. [Vercel](https://vercel.com/design/guidelines)
+- **Fechas, horas y cifras con `Intl.DateTimeFormat` e `Intl.NumberFormat`** según el idioma del usuario, nunca formateadas a mano. [Vercel](https://vercel.com/design/guidelines)
+- **El escritorio no es una pantalla grande:** la app convive con otras; ventanas que se redimensionan con controles que se reducen a lo esencial en pequeño, y atajos de teclado para no interrumpir el trabajo (Spotify escritorio, `fuentes/equipos/guia.md` § 12).
 
 ## 5. Formularios, botones y errores
 
@@ -125,6 +136,8 @@ html { color-scheme: light dark; }
 ```
 - Caracteres correctos: "…" en lugar de "...", comillas tipográficas, y `&nbsp;` entre número y unidad (`10&nbsp;MB`). `translate="no"` en nombres de marca.
 - **No cambiar el peso de la fuente en hover**, porque mueve el layout.
+- **`min-width: 0` en los hijos flex que deben truncar** (en grid, `minmax(0, 1fr)`); sin él, el texto largo desborda. [Vercel](https://vercel.com/design/guidelines)
+- **`overscroll-behavior: none` en `<html>` solo dentro de `@media (pointer: fine)`**, para quitar el rebote en escritorio sin romper el tirar para recargar del móvil. [Vercel](https://vercel.com/design/guidelines)
 - **Sombras en al menos 2 capas** (ambiente + luz directa), teñidas del tono del fondo en vez de negro con alpha. [Josh Comeau](https://www.joshwcomeau.com/css/designing-shadows/)
 - **Bordes semitransparentes**, para que funcionen sobre cualquier superficie.
 - **Hover, activo y foco con más contraste** que el estado en reposo.

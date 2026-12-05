@@ -16,6 +16,18 @@ Peak-end, primeras sesiones, retención y diseño emocional. Para productos con 
 - **Señales de progreso** (barra, «2 de 5»): efecto de gradiente de meta. Pero con muchos pasos clave, no mostrar el total antes de dar valor (Typeform no lo hace).
 - **Regla:** por defecto, corto (Granola: iniciar sesión + permiso de micro, y el valor llega en la siguiente reunión). **Excepción:** onboarding largo si personaliza el primer uso o filtra compradores con dolor real (Cal AI: 20+ pasos y 35 M$ el primer año; Noom: 113 pantallas).
 
+## Las tres dudas del momento de decidir (O42Z)
+- **Tres dudas, en orden:** antes de pagar, «¿puedo salir si va mal?»; al empezar, «¿merece mi esfuerzo?»; tras actuar, «¿y ahora qué?». Atacar primero la mayor.
+- **Dejar ver la respuesta antes de pagar:** Apple añade un paso antes de vender las Vision Pro, un escaneo de la cara para la talla («los datos no salen del dispositivo»), y compras sabiendo que te va. Un préstamo cripto arma el préstamo en pantalla antes de firmar: cuánto tienes, precio de liquidación, saldo antes y después.
+- **Cada petición dice qué gana el usuario** (permiso, verificación, formulario, espera): Oura pide el objetivo antes de empezar y la espera es «calibrando a tus patrones»; una app de salud explica «¿por qué estas preguntas?» y devuelve lo que contaste antes de pedir más.
+- **Tras actuar, qué pasa después:** United pone temporizador, ruta a la puerta y si el vuelo espera cuando aterrizas tarde (test con 350.000 pasajeros, dato de United). Una fintech enseña dónde está el dinero y explica el retraso en llano con contacto humano (+79 % de depósitos, cliente propio de Tim: anécdota).
+
+## Un momento propio en tres sitios (FaXA)
+- **Antes de cobrar, el trabajo hecho con sus datos:** en Juno, sus medicinas y síntomas se funden en «conoce a tu coach» justo antes del paywall (ilusión de trabajo, Buell y Norton 2011).
+- **En la primera victoria, unos segundos de anticipación:** la caja fuerte de Freecash gira unos 6 s antes de soltar el bono (Loewenstein 1987).
+- **En el hábito que se repite, un pequeño ritual** en vez del toast genérico: Documented añade una firma al sellar un registro; rápido, porque se repite.
+- **El tono depende del público:** la caja fuerte de juego quitaría seriedad a una app para padres.
+
 ## Retención, hábito y emoción (Tinder, D9SX, uoLp, AnL4, Du2l)
 - **Tres capas:** (1) base de experiencia (que el trabajo se haga rápido y bien; antes de cualquier visual, mapear el flujo central y pantallas), (2) interfaz como insignia de confianza, (3) diseño emocional puntual.
 - **Tinder, 5 principios:** micro-recompensas frecuentes (deslizar); valor en <60 s; **diseño a prueba de rechazo** (doble ciego: nadie sabe quién rechazó); visualizar la victoria (match = pantalla de celebración, además se comparte); **monetizar tras el valor**, con mejoras contextuales y no muros.

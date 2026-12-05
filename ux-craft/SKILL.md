@@ -1,6 +1,6 @@
 ---
 name: ux-craft
-description: Pasada de UI/UX para web y móvil (construir, revisar o limpiar pantallas) - claridad (jerarquía, legibilidad, intuición, revisión sobre capturas), técnica con fuente primaria (Apple, Linear, Stripe, GOV.UK...) y quitar el "AI slop", y reglas comunes (movimiento, velocidad percibida, feedback, medidas, tipo y color, accesibilidad). Incluye escáner; el criterio por tema lo pone la skill del tema (conversion, diseno-web, premium, tiendas, apps-moviles). USAR cuando haya que construir, revisar o pulir una pantalla, componente o flujo de UI (web o móvil), cuando algo «se vea a plantilla», cuando el usuario pregunte por jerarquía, legibilidad o claridad, o cuando la cargue diseno-libre.
+description: Pasada de UI/UX para web y móvil (construir, revisar o limpiar pantallas) - claridad (jerarquía, legibilidad, intuición, revisión sobre capturas), técnica con fuente primaria (Apple, Linear, Stripe, GOV.UK...), lo que cuentan los equipos de diseño de Linear, Notion, Stripe, Apple, Vercel y Google, y quitar el "AI slop", y reglas comunes (movimiento, velocidad percibida, feedback, medidas, tipo y color, accesibilidad). Incluye escáner; el criterio por tema lo pone la skill del tema (conversion, diseno-web, premium, tiendas, apps-moviles). USAR cuando haya que construir, revisar, mejorar o pulir una pantalla, componente o flujo de UI (web o móvil), cuando se pida «mejora la UX», «hazlo más fácil de usar» o «pásale una revisión», cuando algo «se vea a plantilla», cuando el usuario pregunte por jerarquía, legibilidad o claridad, o cuando la cargue diseno-libre.
 argument-hint: "[web|movil] [rutas, pantalla o encargo] [--solo-revisar]"
 ---
 
@@ -32,6 +32,8 @@ Una pantalla no está terminada si no se entiende de un vistazo, si le falta té
 | `references/slop.md` | Siempre: catálogo de marcas por categoría, plantillas de layout por tipo de pantalla, kit "premium SaaS", motion por defecto, estilo editorial de Claude |
 | `references/copy.md` | Siempre que la pantalla tenga texto: vocabulario y estructuras de IA en español e inglés |
 | `references/mitos.md` | Antes de citar una cifra o una "ley" de UX (Hick, 3 clics, patrón en F, 50 ms...): afirmaciones populares falsas o matizadas |
+| `~/.claude/skills/fuentes/equipos/guia.md` | **Siempre que se pida mejorar, revisar o construir la UX**: consejos de los propios equipos de Linear, Notion, Stripe, Apple, Vercel y Google (12 vídeos), ampliados con Lenny's Podcast, Config 2026 y Rauno Freiberg. Leer las secciones del problema: § 1 producto con opinión · § 2 microdetalles (menús, listas, tooltips) · § 3 velocidad · § 4 movimiento · § 5 color y temas · § 6 web de marketing · § 7 cultura de calidad y proceso · § 8 diseñar con IA · § 9 sistema de diseño y accesibilidad · § 10 producto con IA · § 11 gestos y mecanismos con nombre · § 12 densidad, escritorio y casos límite · § 13 marca, emoción y confianza. En un panel o una app de trabajo, como mínimo §§ 1–4, 9 y 12; en una web de captación, §§ 4 y 6 y `fuentes/ycreview/guia.md` §§ 6–7 |
+| `~/.claude/skills/fuentes/ycreview/guia.md` | Webs de captación o de producto: lo que corrigen los responsables de diseño de Stripe, Linear, Cursor y Framer al revisar webs reales (mensaje, primer paso, titulares, pestañas y carruseles, estética según el público, señales de descuido § 6, movimiento § 7, producto con IA § 8). Criterio, no evidencia |
 | `scripts/scan.py` | Escáner de candidatos a slop |
 
 Si el trabajo toca web y móvil, lee las dos. Las reglas comunes están abajo, en este archivo.
@@ -48,8 +50,35 @@ Si el trabajo toca web y móvil, lee las dos. Las reglas comunes están abajo, e
 | panel, /admin, tabla de datos, dashboard, herramienta de trabajo | `paneles` |
 | cuánto avanzar una tarea frente a lo que el usuario ya conoce | `maya` |
 | animación, transiciones, gestos | `movimiento` |
+| web que se usa en el móvil (PWA, hojas, carruseles, toques) | `mobile-native` |
 
 Las guías originales de cada autor (por si hay que comprobar de dónde sale un consejo) están en `~/.claude/skills/fuentes/`.
+
+### Pasada de UX completa: qué más se lee
+
+Cuando el encargo es **mejorar, revisar o construir la UX** de una pantalla, un flujo o un producto (no un ajuste de un margen o una palabra), esta skill hace de centro para que no se quede fuera ningún consejo de las demás, sin cargarlas todas enteras:
+
+1. **Entera, la skill de tema del producto** (tabla de arriba): panel o herramienta de trabajo → `paneles`; app de consumo → `apps-moviles`; web de captación → `conversion`; tienda o catálogo → `tiendas`; web sin objetivo de contacto → `diseno-web`.
+2. **De las demás, solo estas secciones** (buscar el encabezado con `rg -n "^## " <skill>/SKILL.md` y leer esa sección), saltando la que ya se cargó entera en el paso 1:
+
+| Skill | Sección | Cuándo |
+|---|---|---|
+| `~/.claude/skills/fuentes/equipos/guia.md` | §§ 1–4, 9 y 12 (trabajo/app) o §§ 4 y 6 (web) | Siempre |
+| `~/.claude/skills/fuentes/ycreview/guia.md` | §§ 6 «Señales de que nadie lo revisó» y 7 «Movimiento» | Si es una página web |
+| `premium` | § 3 «Microdetalle» y § 7 «Rúbrica rápida» | Siempre |
+| `paneles` | § 1 «Ocho reglas», § 5 «Esperas», § 8 «Lo que cuentan los equipos» | Si hay datos, tablas, formularios o es una herramienta de trabajo |
+| `apps-moviles` | § 6 «Interacción y confianza», § 7 «Estados» | Si es una app |
+| `diseno-web` | § 2 «Layout y ritmo», § 4 «Color» | Si es una página web |
+| `conversion` | § 3 «Un solo camino de CTA», § 4 «Prueba social» | Si la página pide una acción al visitante |
+| `movimiento` | La skill (es corta) y la guía que indique | Si hay animación, transición o gesto |
+| `mobile-native` | «The Symptom Table» | Si es web y se usa en el móvil |
+| `maya` | «Diagnóstico: los cuatro estados de una tarea» | Si se propone algo más que arreglar (cambiar una tarea o el estilo) |
+| `normas` | El índice y el archivo de la pregunta | Para cada medida o regla que se cite |
+| `nng` | Ficha o índice del tema | Si hay alternativas reales o una afirmación que respaldar |
+
+3. **Herramientas:** `capturas` para ver la pantalla antes y después, `break-ui` si hay listas o datos de usuario.
+
+En el informe, cada hallazgo lleva entre paréntesis de qué skill o equipo sale. Lo que es criterio de diseñadores va por debajo del proyecto, de `normas` y de `nng`.
 
 ## Flujo de trabajo
 
@@ -61,7 +90,7 @@ Las guías originales de cada autor (por si hay que comprobar de dónde sale un 
 ### 2. Si el encargo es construir
 Antes de escribir código, haz el paso previo de `claridad.md` § 1: escribe la pregunta que responde la pantalla y su acción principal, y una estructura en texto (qué lidera, qué apoya, qué va junto). Si no sabes cuál es la tarea principal, pregunta al usuario en vez de adivinar.
 
-Construye aplicando las reglas comunes y las de la plataforma, y evita desde el principio las marcas de `slop.md` y `copy.md`. Antes de dar el trabajo por terminado, pasa los pasos 3 a 5 sobre lo que has escrito, incluida la revisión sobre capturas de `claridad.md` § 8, y corrige tú mismo lo que salga, sin informe intermedio. Después sigue con el paso 8. En el cierre di qué técnicas aplicaste, cuáles descartaste por no ganarse su sitio y qué queda pendiente de decisión del usuario.
+Construye aplicando las reglas comunes, las de la plataforma y las secciones que tocan de `fuentes/equipos/guia.md` (ver Referencias), y evita desde el principio las marcas de `slop.md` y `copy.md`. Antes de dar el trabajo por terminado, pasa los pasos 3 a 5 sobre lo que has escrito, incluida la revisión sobre capturas de `claridad.md` § 8, y corrige tú mismo lo que salga, sin informe intermedio. Después sigue con el paso 8. En el cierre di qué técnicas aplicaste, cuáles descartaste por no ganarse su sitio y qué queda pendiente de decisión del usuario.
 
 ### 3. Escanear
 El escáner es un grep con criterio: encuentra candidatos a slop rápido, pero no decide nada.
@@ -80,6 +109,7 @@ El escáner no ve la composición ni el craft. Abre el JSX/markup de las pantall
 - recorre la **revisión rápida** de `web.md` § 9 o `movil.md` § 10: respuesta al tocar, zonas táctiles, motion, navegación, estados de carga, vacío y error, texto grande, lector de pantalla;
 - haz el inventario de medidas (§ Medidas): valores fuera de la escala y valores distintos para el mismo papel (márgenes, rellenos, radios, alturas);
 - lee todo el texto visible con `copy.md`;
+- contrasta cada pantalla con las secciones que tocan de `fuentes/equipos/guia.md` (ver Referencias): ¿qué detalle de Linear, Notion, Stripe, Apple, Vercel o Google falta o se haría distinto? En el informe, cada hallazgo de ahí lleva su equipo entre paréntesis y se presenta como criterio, no como evidencia;
 - recorre la **revisión de claridad** de `claridad.md` § 9 y, si la pantalla se puede renderizar, haz la revisión sobre capturas de § 8 con un subagente nuevo que no vea el código (si la cuenta no usa subagentes, hazla tú mirando solo las capturas, como dice § 8). Si no se puede renderizar, dilo en el informe: la claridad no se da por buena leyendo el código.
 
 ### 5. Clasificar
@@ -137,6 +167,7 @@ Con `--solo-revisar`, o si el encargo era solo revisar o auditar, para aquí y o
 - **Límites de respuesta** (Miller 1968, Card 1991, NN/g): hasta 0,1 s se siente instantáneo, hasta 1 s no rompe el hilo, a partir de 10 s pide barra de progreso. Superhuman apunta a menos de 100 ms por acción y lo mide como *porcentaje de eventos bajo 100 ms*, no con percentiles.
 - **Interfaz optimista:** pinta el resultado al instante y revierte si falla (el like de Instagram). **Excepción:** recursos escasos que el servidor puede rechazar (una plaza, un pago, stock). Ahí se muestra estado pendiente o se reserva el recurso en el servidor.
 - **Trabajo anticipado:** Instagram subía la foto mientras el usuario escribía el pie de foto (Mike Krieger, 2011). Precarga lo probable.
+- **Datos en local y sincronización detrás:** Linear guarda una copia del espacio de trabajo en el navegador y nunca enseña pantallas de carga; «si la tinta saliera un segundo después, el bolígrafo no serviría» (`fuentes/equipos/guia.md` § 3).
 - **Indicadores de carga anti-parpadeo:** no los muestres antes de ~150–300 ms y, una vez visibles, mantenlos al menos ~300–500 ms.
 - **Skeleton solo si la carga es perceptible y reproduce el contenido final exacto** (evita saltos de layout). No acorta la espera percibida: en el test de Viget quedó peor que el spinner. Con datos locales que cargan al instante, sobra.
 
@@ -175,6 +206,8 @@ Con `--solo-revisar`, o si el encargo era solo revisar o auditar, para aquí y o
 - Se puede pegar en todos los campos, incluidos contraseña y códigos de verificación (WCAG 3.3.8).
 - El placeholder nunca sustituye a la etiqueta.
 - **Espectro de personas** (Microsoft): una misma limitación puede ser permanente, temporal o de la situación. Diseñar para una mano sirve a quien tiene un brazo, a quien lleva un yeso y a quien sujeta algo.
+- **Necesidades que cambian a mitad de tarea:** dentro de un mismo grupo hay necesidades distintas y cambian sobre la marcha (T-Mobile: tres modos conmutables sin salir de la llamada y respuestas rápidas de un toque). Modo oscuro no es invertir: parejas de texto y fondo que aguanten en ambos. «Trata los bordes de tu público como si fueran el centro» (`fuentes/equipos/guia.md` § 12).
+- **Nada de «versión accesible» aparte:** las mismas tareas para todos, por caminos distintos; mejor que los componentes traigan de serie contraste y zona táctil para que nadie tenga que elegir entre accesibilidad y la siguiente función (Google, Material; `fuentes/equipos/guia.md` § 9).
 
 ## Qué no hacer
 
