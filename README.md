@@ -6,11 +6,23 @@ Skills de Claude Code (user scope). Este repo es `~/.claude/skills`.
 
 ```sh
 git clone git@github.com:rubendlt/claude-skills.git ~/.claude/skills
+ln -s skills/global/CLAUDE.md ~/.claude/CLAUDE.md   # si ya hay uno, junta los dos antes
 ```
+
+Y en `~/.claude/settings.json` (no está en el repo):
+
+```json
+"skillOverrides": { "best-of-n": "off" },
+"hooks": { "UserPromptSubmit": [ { "hooks": [
+  { "type": "command", "command": "python3 ~/.claude/skills/diseno-libre/scripts/hook.py", "timeout": 5 }
+] } ] }
+```
+
+El hook recuerda usar `diseno-libre` cuando el mensaje da libertad creativa para diseñar. Para comprobar el formato de todas las skills: `claude plugin validate ~/.claude/skills`.
 
 ## Cómo están ordenadas
 
-Por **para qué sirven**, no por de dónde salen. Claude Code solo lee skills en carpeta plana (`<nombre>/SKILL.md`), así que el orden está en esta tabla y en el «Flujo de skills» de `~/.claude/CLAUDE.md`.
+Por **para qué sirven**, no por de dónde salen. Claude Code solo lee skills en carpeta plana (`<nombre>/SKILL.md`), así que el orden está en esta tabla y en el «Flujo de skills» de `global/CLAUDE.md` (enlazado como `~/.claude/CLAUDE.md`), que también dice que las skills van sin subagentes salvo que se pidan.
 
 | Capa | Skill | Para qué |
 |---|---|---|
