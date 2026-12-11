@@ -20,7 +20,7 @@ Por **para qué sirven**, no por de dónde salen. Claude Code solo lee skills en
 | | `ux-craft` | Pasada de construir o revisar: claridad, medidas, craft, anti-slop, escáner |
 | | `prototype` | Variantes renderizadas de una pieza, sin subagentes |
 | | `best-of-n` | Variantes de secciones grandes con subagentes y worktrees (solo cuentas con subagentes; apagada aquí en `settings.json`) |
-| **Criterio por tema** | `conversion` | Que el visitante contacte: hero, CTA, prueba social, formulario, medir |
+| **Criterio por tema** | `conversion` | Que el visitante contacte: mensaje y diseño (hero, CTA, prueba social, jerarquía, imagen, confianza visual), formulario, revisar sobre capturas, medir |
 | | `diseno-web` | Layout, tipografía, color, espaciado, imágenes, estilo, proceso |
 | | `premium` | Que parezca caro y cuidado; no plantilla ni IA |
 | | `tiendas` | Ficha de producto, listados, filtros, precios, carrito, catálogo B2B (con datos de Baymard y NN/g) |

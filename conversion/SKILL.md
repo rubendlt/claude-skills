@@ -4,11 +4,13 @@ description: >-
   Criterio de conversión para webs de empresa y de servicios (B2B, captación de contactos): qué decisión toma el visitante
   y qué necesita creer antes, la hero como «mini web», un solo camino de CTA y textos de botón que dicen qué pasa, prueba
   social en el punto de duda, cuánta información enseñar según lo que arriesga el comprador, quitar el miedo, decir qué pasa
-  después de enviar, formulario de primer contacto, páginas de servicio, «sobre nosotros», proceso y FAQ, y cómo revisar y
+  después de enviar, formulario de primer contacto, páginas de servicio, «sobre nosotros», proceso y FAQ; el diseño que
+  lleva a la acción (dónde cae el ojo, CTA que destaca y parece pulsable, imagen que enseña la oferta, aire y densidad,
+  confianza que se ve, móvil y movimiento), y cómo revisar sobre capturas, con el mensaje y el diseño por separado, y
   medir antes de rediseñar. Junta los consejos de Sam Crawford, Tim Gabe, UX Peak, Kole Jain, Self-Made Web Designer y Sajid, con
   casos de antes y después, y las revisiones de webs de Y Combinator (Stripe, Linear, Cursor, Framer, Optimizely). USAR al construir o revisar una home, landing, página de servicio o contacto cuyo objetivo es
   que el visitante contacte, pida presupuesto o reserve; al auditar por qué una web «no convierte»; al decidir CTA, orden
-  de secciones o prueba social. Para tiendas (ficha, carrito, precios) usar tiendas; para que parezca cara, premium; para
+  de secciones, prueba social o si el diseño de una página ayuda o estorba a que contacten. Para tiendas (ficha, carrito, precios) usar tiendas; para que parezca cara, premium; para
   apps (onboarding, paywalls), apps-moviles. También para preguntas cortas (leer solo la sección pertinente). NO usar en cambios de código triviales (un margen, una palabra) ni en lo ya decidido.
 argument-hint: "[página o encargo]"
 ---
@@ -18,6 +20,22 @@ argument-hint: "[página o encargo]"
 Criterio de diseñadores con experiencia, **no evidencia**. Orden de autoridad: el proyecto (`CLAUDE.md`, decisiones) > evidencia (`normas`, `nng`, estudios citados) > esta skill. Cada consejo lleva su autor; el texto completo de cada uno está en `~/.claude/skills/fuentes/<autor>/guia.md`. Las cifras sin fuente son anécdotas del autor: no citarlas como dato. «YC» remite a `fuentes/ycreview/guia.md` (revisiones de webs de Y Combinator).
 
 Casos de antes y después para justificar un cambio: `references/casos-crawford.md` (energía, consultoría, salud, audiovisual, adquisiciones, agencia, catálogo industrial).
+
+## Cómo revisar una página: mensaje y diseño
+
+Una revisión de conversión valora **las dos capas** y las da por separado: el texto solo no basta. Crawford puntúa una home por mensaje, **jerarquía e historia visual**, **camino de conversión** (¿la acción se ve y está apoyada en toda la página?), encaje de marca y construcción; y pregunta «¿venden las palabras o el diseño tapa un texto flojo?». Con ofertas parecidas, el diseño decide (NN/g, § 7).
+
+1. **Verla, no leer el código.** Skill `capturas`: primera pantalla y página entera, en escritorio (1440 y 1920) y móvil (390). Si no hay forma de verla, decirlo y no dar la parte de diseño por buena.
+2. **Pasar las pruebas sobre las capturas** y anotar qué sale en cada una:
+   - **5 segundos** (Crawford, Gabe; NN/g *testing-visual-design*): ¿qué hace, para quién y qué pulsarías?
+   - **Ojos entornados o captura desenfocada** (Self-Made, Crawford): ¿siguen destacando titular y CTA? ¿Qué se ve 1.º, 2.º y 3.º, y coincide con lo que se pregunta el visitante (§ 1)?
+   - **Prueba de la mano** (Crawford): tapar el diseño y leer solo el texto. Si la oferta se sostiene y aun así no convence, falla el diseño; si no se sostiene, falla el texto.
+   - **Logo del competidor** (Crawford): con su logo, ¿fotos, iconos y estilo encajarían igual?
+   - **Móvil en una mano** (Crawford): leer sin zoom, pulsar el CTA con el pulgar, ¿el titular empuja lo importante fuera de la pantalla?
+3. **Informe en dos bloques, «Mensaje» y «Diseño»**, nunca solo uno; si una capa está bien, decirlo en una línea. Cada hallazgo: qué se ve (sección o captura), qué duda o fricción le crea al visitante y el arreglo concreto con los tokens del proyecto. Los hallazgos se ordenan por cuánto frenan la decisión, no por capa.
+4. **Solo el diseño que afecta a la decisión.** El oficio visual que no frena a nadie (escala tipográfica fina, rejilla, paleta) se apunta como pendiente para una pasada de `diseno-web`, no en esta (una skill de tema por encargo).
+
+Para comparar dos versiones, la rúbrica de Crawford (`fuentes/crawford/guia.md` § 9, 0-10 por criterio), con los criterios fijados antes de mirar la segunda.
 
 ## Evidencia B2B (NN/g: tests con usuarios)
 
@@ -108,7 +126,54 @@ Manda sobre el criterio de los demás apartados cuando choquen. Fichas en `~/.cl
 - **Decir qué pasa después y cuándo**, junto al botón (Gabe cita Blinkist: +23 % de conversión, −55 % de quejas). Certeza mejor que rango (Gabe, UX Peak § 3).
 - **«Escríbenos si… / no nos escribas si…»** para que se autoseleccionen (Crawford).
 
-## 7. Páginas y piezas de captación
+## 7. Diseño que lleva a la acción
+
+El diseño de conversión no es que quede bonito: es que el ojo vaya, en orden, a la oferta, a la prueba y a la acción, y que la página parezca de fiar. Lo que es solo oficio visual está en `diseno-web`; lo de parecer cara, en `premium`.
+
+**Evidencia (NN/g; manda sobre el criterio de abajo cuando choquen):**
+- **Con ofertas parecidas, el diseño decide:** 4 de 5 eligieron el servicio con fotos cuidadas y espacio en blanco; erratas y enlaces rotos hunden la credibilidad (*trustworthy-design*, cualitativo). Lo atractivo se percibe más usable, pero no tapa una tarea que falla (*aesthetic-usability-effect*).
+- **El 80 % de la mirada se queda sobre el pliegue** y solo se baja si lo de arriba promete (*scrolling-and-attention-original-research*, 2010, confirmado en 2024; *homepage-design-principles*).
+- **Lo pulsable tiene que parecerlo:** con botones fantasma y enlaces como texto, 22 % más tiempo y 25 % más fijaciones para encontrar dónde pulsar (*flat-ui-less-attention-cause-uncertainty*).
+- **Las fotos que informan se miran; las decorativas, no.** El equipo real se mira más que su biografía; el stock genérico se salta (*photos-as-web-content*). Hero con la obra o el producto real: el stock hace malinterpretar la oferta (*homepage-design-principles*). Todas las fotos con el mismo tratamiento (*imagery-in-visual-design*). Las de IA rinden como el stock, pero si el visitante sospecha que lo son, puntúa peor toda la web (*ai-generated-images*).
+- **Pocas variaciones:** unos 3 tamaños y 3 niveles de contraste por pantalla; si todo contrasta, nada destaca (*visual-hierarchy-ux-definition*). El texto gris claro baja la legibilidad y la confianza y parece desactivado (*low-contrast*).
+- **Se escanea en tarta de capas:** encabezados y subtítulos que se distinguen y cuentan la historia (*text-scanning-patterns-eyetracking*).
+
+**Dónde cae el ojo**
+- **Casi toda web confusa es un problema de jerarquía:** tamaño, contraste y espacio deciden qué se ve 1.º, 2.º y 3.º (Crawford). Ese orden sigue al del visitante: qué es → para mí → funciona → acción (§ 1).
+- **Un punto focal por sección** (Crawford, a partir de Linear). Una sección vistosa que se lleva el ojo a una característica en vez de a la oferta cuenta otra historia (Crawford § 9).
+- **El CTA es lo de mayor contraste de la página**, con un acento reservado a la acción; monocromo sin acento: no se sabe dónde pulsar (Crawford, Gabe, Self-Made; § 3). «El acento es diferencia, no propiedad»: si todo va en azul, nada destaca (Jain § 11).
+- **Recorrido en Z** en la primera pantalla: logo → CTA de cabecera → titular → CTA (Crawford). Texto alineado a la izquierda para el escaneo (UX Peak § 6, Crawford § 8).
+- **Las personas de las fotos miran hacia el titular o el botón**; si miran fuera, el ojo se va con ellas (Self-Made).
+
+**El botón se ve, parece botón y se alcanza**
+- **Ley de Fitts:** el CTA grande, cerca y sin enlaces apiñados; en móvil, abajo, en el arco del pulgar (Crawford, Gabe).
+- **Lleno, del color de acción y con contraste real:** amarillo con texto blanco no llega (YC § 5); un botón fuera de la paleta delata (Crawford); brillo, degradado y sombra enormes en el botón parecen sin revisar (YC § 6).
+- **Un campo que se pierde con el fondo** (el email del formulario de la hero) se rellena de color o se enmarca (Self-Made).
+- **Nada que se confunda con lo que el usuario ignora:** una barra flotando abajo parece un banner de cookies (YC § 5); lo que parece interactivo y no lo es resta (YC § 6).
+
+**La imagen enseña la oferta**
+- **Producto, obra o equipo reales** antes que stock; capturas reales del producto, algo editadas, convierten más que iconos (Jain § 5); en capturas y vídeos, zoom en lo que importa (YC § 4). Fotos reales aunque imperfectas: el stock despierta «¿qué más no es real?» (Crawford).
+- **La estética cuadra con el público:** «grandes call centers» con la imagen de un móvil parece de consumo; naturaleza para una empresa de limpieza no dice nada (YC § 5). El tono visual sigue al comprador, no al gusto del dueño (Crawford).
+- **Fotos de una misma sesión y color dentro de la paleta** (Self-Made). Texto sobre foto con degradado y contraste medido, nunca sobre fotos que no controlas (Jain § 12, UX Peak § 8).
+
+**Aire y densidad**
+- **Abarrotar comunica desesperación;** huecos por relación: el título más cerca de su texto que del botón (Crawford, Gabe).
+- **Pero «menos es más» es media verdad:** la densidad la marca lo que arriesga el comprador (§ 5); blanco sin contexto da diseños «premium y sin alma» (Sajid § 6), e imágenes grandes con poca información molestan la segunda vez (NN/g *aesthetic-usability-effect*).
+- **Hero sin el 100 % de alto:** que asome lo siguiente en vez de escribir «haz scroll» (YC § 5).
+- **Ritmo:** variar el formato de las secciones en vez de repetir imagen-texto (Jain § 5); imágenes que hagan detenerse a quien baja rápido (Stripe, `fuentes/equipos` § 6).
+
+**Confianza que se ve**
+- **Si se nota el cuidado en lo que ves, supones que está en lo que no ves**, también en B2B (equipos § 13). Los fallos pequeños rompen el halo de una empresa que trabaja bien (Crawford, caso Prova Health).
+- **Señales de que nadie lo revisó** (YC § 6): mayúsculas mezcladas en botones, capturas de tamaños y sombras distintos, márgenes desiguales (UX Peak § 7); un elemento del pie más grande que el título de contacto (Crawford, caso London AV). «Si no controlas esto, ¿qué más se te escapa?»
+- **El uniforme de la IA resta credibilidad:** eyebrow sobre cada título, serif cursiva con una palabra en color, seis tarjetas iguales, logos grises inventados, cifras redondas (Crawford § 9, Sajid § 8; escáner en `ux-craft`). Arreglo: una pieza central que **demuestra** el producto en vez de decorarlo (Sajid § 8).
+- **¿Parece de otra época?** Color y tipografía viejos leen como empresa parada (Crawford, auditoría de IBridge).
+
+**Móvil y movimiento**
+- **Reordenar, no encoger:** titular y CTA antes que la imagen; el cuerpo de texto pequeño es el fallo típico (Crawford § 8). CTA fijo al bajar (YC § 2).
+- **Nada se mueve al cargar** mientras el visitante va a pulsar o leer (Self-Made).
+- **¿La animación ayuda al visitante o a tu ego?** Con la animación pausada, la página tiene que seguir explicando la oferta; fuera scroll secuestrado, parallax, slider rápido con texto y preloaders (Crawford § 7, YC § 6). Cómo animar: `movimiento`.
+
+## 8. Páginas y piezas de captación
 
 - **Orden de una página de captación:** resultado + contacto directo → ¿encajo? → la prueba más relevante → oferta → proceso → la confianza que les trajo → FAQ → la misma acción (Crawford). Bloque tipo: titular de problema o resultado → subtítulo → visual → pruebas → un CTA (Gabe).
 - **Formulario de primer contacto:** nombre, email y una línea; cada campo extra pierde gente (Crawford). Largo solo si personaliza o filtra (Gabe). Cómo se comporta cada campo y cada error: skill `normas`.
@@ -120,7 +185,7 @@ Manda sobre el criterio de los demás apartados cuando choquen. Fichas en `~/.cl
 - **Menú:** cada elemento se entiende sin pensar; más de 7, demasiados; «Más» no significa nada (Crawford).
 - **Varios públicos:** una bifurcación clara (Crawford, Market Fair).
 
-## 8. Revisar y medir antes de rediseñar
+## 9. Revisar y medir antes de rediseñar
 
 - **No rediseñar sin diagnosticar:** encontrar dónde abandonan y arreglar esa fuga (Crawford). Dos preguntas: ¿la página me convence?, ¿el registro me hace echarme atrás? (Koomen, YC § 2). Y la conversión no se arregla solo en la landing: ¿el anuncio prometía otra cosa?, ¿qué pasa tras el botón? (Dill, YC § 2).
 - **Una décima de segundo vale dinero** (con fuente): Deloitte para Google, 37 marcas, móvil 0,1 s más rápido = +8,4 % de conversión en retail. Antes de tocar nada, apuntar el valor de un cliente nuevo y los contactos por cada 100 visitas, y medir cada cambio contra eso (Crawford § 11).
@@ -148,3 +213,10 @@ Manda sobre el criterio de los demás apartados cuando choquen. Fichas en `~/.cl
 | Botón que abre el formulario en un popup | Campo de email o caja de prompt abierta en la página | Koomen, Danilevich (YC) |
 | Testimonios en Title Case sin empresa | Citas reales con nombre, cargo y empresa | van Dijk (YC) |
 | Lo importante en pestañas o en un carrusel automático | En la página; si avanza solo, que pare con el ratón | Koomen, van Dijk (YC) |
+| Con los ojos entornados, todo es una mancha | Decidir 1.º, 2.º y 3.º; el CTA, lo de más contraste | Crawford, Self-Made |
+| El color del CTA también en lo decorativo, o un botón fuera de la paleta | Un acento reservado a la acción | Crawford, Jain |
+| Stock o imagen ajena al servicio en la hero | Obra, producto o equipo reales | NN/g, Crawford |
+| Texto gris claro para que parezca sobrio | Contraste AA; quitar peso con tamaño, posición o aire | NN/g, Crawford |
+| Hero al 100 % de alto con «Scroll» escrito | Que asome la sección siguiente | YC |
+| Mayúsculas, sombras y márgenes que cambian de una sección a otra | Una pasada de coherencia: el descuido resta confianza | YC, UX Peak |
+| Animación que se lleva el ojo o retrasa el CTA | Quitarla, o que enseñe algo del producto | Crawford, Sajid |
