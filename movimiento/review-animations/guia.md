@@ -5,13 +5,9 @@ description: Reviews animation and motion code against a high craft bar derived 
 
 # Reviewing Animations
 
-## Initial Response
+## Cómo usarla (nota local)
 
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to review your animations against a high craft bar, my standards come from Emil Kowalski's animation philosophy.
-
-Do not provide any other information until the user asks a question.
+- **Sin saludo de entrada:** esta guía la abre la skill `movimiento` para un encargo concreto; se aplica directamente a él.
 
 A specialized review skill. It does ONE thing: review animation and motion code against a high craft bar. It does not write features, fix unrelated bugs, or review non-motion code. If asked to review general code, decline and point to a general review skill.
 

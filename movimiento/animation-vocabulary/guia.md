@@ -5,13 +5,9 @@ description: Reverse-lookup glossary that turns a vague description of a web ani
 
 # Animation Vocabulary
 
-## Initial Response
+## Cómo usarla (nota local)
 
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to put a name to any motion effect you describe, my knowledge comes from Emil Kowalski's animation philosophy.
-
-Do not provide any other information until the user asks a question.
+- **Sin saludo de entrada:** esta guía la abre la skill `movimiento` para un encargo concreto; se aplica directamente a él.
 
 Turn a vague description of a motion or effect into the precise term, so the user knows what to ask for.
 

@@ -93,7 +93,7 @@ En tres líneas: quién es, si sabe del tema y **con qué frecuencia** usa el pr
 - **Función:** de 3 a 6 tareas que el usuario viene a hacer (pedir presupuesto, saber si le cabe, comparar, fiarse, contactar, volver a encontrar algo). Sácalas del `CLAUDE.md`, de las rutas y de las CTA.
 - **Interacción y movimiento:** hover de enlaces, botones y tarjetas; foco; pulsación; apertura de menús y desplegables; transiciones entre estados; carga; scroll; galerías; formularios mientras se rellenan. Inventario rápido en el código:
   ```bash
-  rg -o "(group-)?hover:[a-z0-9\[\]\.\-/:]+" src -g '*.tsx' | sd '^[^:]+:' '' | sort | uniq -c | sort -rn | head -30
+  rg -o "(group-)?hover:[a-z0-9\[\]\.\-/:]+" src -g '*.tsx' | sed -E 's/^[^:]+://' | sort | uniq -c | sort -rn | head -30
   rg -n "transition|@keyframes|animation-timeline|:active|focus-visible|prefers-reduced" src -g '*.css'
   ```
   Busca también los componentes con estado propio (galerías, fotos al pasar el ratón, menús) y lee su comentario: suele decir por qué se hizo así.
@@ -110,11 +110,11 @@ Por cada tarea o elemento, en una tabla:
 
 Para la interacción y el movimiento, las capturas fijas no bastan. Captura los estados con `scripts/estados.mjs hover|foco` en la web propia (de 4 a 6 elementos: botón principal, enlace, tarjeta de listado, tarjeta con foto, menú) y en 2 o 3 referentes, y júntalos en un montaje (normal | hover) para verlos en una sola imagen. En webs de terceros los selectores fallan a menudo (banners, elementos ocultos): usa selectores concretos y, si fallan, describe su conducta como criterio, no como medida.
 
-**Norma fuera del sector para la interacción, sin capturar:** las webs de Apple o Stripe suelen fallar al capturar sus estados. Usa la documentación local: `m3/foundations/interaction/states.md` (hover, foco, pulsado y arrastre, con sus opacidades: +8 %, +10 %, +10 % y +16 %) y la skill `hig` para foco, puntero y respuesta al toque. Eso cuenta como evidencia de la norma; tu recuerdo de cómo lo hace Apple, solo como criterio.
+**Norma fuera del sector para la interacción, sin capturar:** las webs de Apple o Stripe suelen fallar al capturar sus estados. Usa la documentación local: `m3/foundations/interaction/states.md` (hover, foco, pulsado y arrastre, con sus opacidades: +8 %, +10 %, +10 % y +16 %) y la copia local de Apple (`~/.claude/skills/hig/`: `accessibility.md`, `buttons.md`, `playing-haptics.md`; se entra por `normas`, porque `hig` no se invoca sola) para foco, puntero y respuesta al toque. Eso cuenta como evidencia de la norma; tu recuerdo de cómo lo hace Apple, solo como criterio.
 
 Mira también **qué aparece** en el estado activo, no solo cómo se mueve: un hover bien animado que enseña algo peor (una imagen técnica, un texto cortado) es un fallo de aspecto.
 
-- **Norma del sector:** sobre capturas de 5 a 8 competidores (cómo hacerlas: `investigar` §2; la web propia: `capturas`). Si capturas fuera del proyecto con Playwright y no lo encuentra, cárgalo desde `~/.npm/_npx/*/node_modules/playwright` con `createRequire` y pásale `executablePath` del Chromium de `~/.cache/ms-playwright`.
+- **Norma del sector:** sobre capturas de 5 a 8 competidores (cómo hacerlas: `investigar` §2; la web propia: `capturas`). Si capturas fuera del proyecto con Playwright y no lo encuentra, cárgalo desde `~/.npm/_npx/*/node_modules/playwright` con `createRequire` y pásale `executablePath` del Chromium de `~/Library/Caches/ms-playwright` (macOS) o `~/.cache/ms-playwright` (Linux).
 - **Norma fuera del sector:** cómo resuelve el usuario una tarea parecida en productos que usa a diario. Nombra productos concretos y conocidos, no supuestos.
 - **Solución ideal:** cómo se resolvería si no hubiera costumbres. Sin límite todavía.
 - **Estado:** uno de los cuatro del diagnóstico.

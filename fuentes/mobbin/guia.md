@@ -217,4 +217,4 @@ Las apps pierden ~39 % de sus clientes de pago al año, y un buen flujo de baja 
 - **Investigar antes de construir:** pedir los mejores ejemplos, los patrones comunes, los compromisos y los puntos ciegos, en un informe. Luego construir con ese informe + el sistema de diseño + un brief, y pedir **«marca dónde te desvías a propósito de los patrones que encontraste»**.
 - **No hacerlo de una tirada:** investigar primero y usar referentes para problemas concretos: comparar dos competidores cara a cara (el checkout de DoorDash frente al de Uber Eats), 10 estados vacíos de apps de productividad, copy con su fuente, ideas de otros sectores, casos límite.
 - **Qué priorizar, qué quedarse y qué cortar sigue siendo trabajo de la persona.**
-- Es el método de la skill `diseno-libre` (referentes → ideas → construir). Mobbin MCP es de pago; aquí los referentes salen de Lazyweb y de capturas.
+- Es el método de la skill `diseno-libre` (referentes → ideas → construir). Mobbin MCP es de pago; aquí los referentes salen de capturas.

@@ -5,13 +5,9 @@ description: Build multiple genuinely different versions of a UI piece you descr
 
 # Prototyping Variants
 
-## Initial Response
+## Cómo usarla (nota local; el resto es la guía original en inglés)
 
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to build several genuinely different versions of a UI piece for you to flip through, my craft bar comes from Emil Kowalski's design engineering philosophy.
-
-Do not provide any other information until the user asks a question.
+- **Sin saludo de entrada:** se aplica directamente a lo que pida el usuario, a los argumentos o a lo que le pase otra skill (`investigar`, `maya`, `diseno-web`).
 
 A divergence skill. It does ONE thing: take a described piece of UI ("a toast", "the pricing card", "a hold-to-delete button"), build several genuinely different versions of it, and put them behind a visual picker so the user can flip through them live and choose a winner. It does not review existing UI (that's `movimiento` (revisar)), plan fixes for it (that's `movimiento` (auditar)), or choose dependencies (that's `pick-ui-library`).
 

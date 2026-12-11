@@ -5,13 +5,9 @@ description: Try to break a piece of UI by feeding it worst-case data — long n
 
 # Breaking UI
 
-## Initial Response
+## Cómo usarla (nota local; el resto es la guía original en inglés)
 
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to throw the worst realistic data at your UI and show you what breaks, my standards come from Emil Kowalski's design engineering philosophy.
-
-Do not provide any other information until the user asks a question.
+- **Sin saludo de entrada:** se aplica directamente a lo que pida el usuario, a los argumentos o a lo que le pase otra skill (`diseno-libre`, `paneles`, `diseno-web`).
 
 An adversarial skill. It does ONE thing: take a piece of UI that looks right with demo data, find the realistic worst case for every value it renders, put both datasets behind a toggle, and report what broke. It does not redesign the component (that's `prototype`), critique its taste (that's `ux-craft`), or review its motion (that's `movimiento` (revisar)).
 

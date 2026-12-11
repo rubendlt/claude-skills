@@ -117,7 +117,7 @@ const HIDE_DEV = "nextjs-portal, [data-nextjs-toast], #vite-error-overlay { disp
 let failed = 0;
 for (const url of urls) {
   const u = new URL(url);
-  const slug = (u.hostname.replace(/^www\./, "") + u.pathname.replace(/\/$/, "")).replace(/[^\w.]+/g, "-");
+  const slug = (u.hostname.replace(/^www\./, "") + (u.port ? `-${u.port}` : "") + u.pathname.replace(/\/$/, "")).replace(/[^\w.]+/g, "-");
   for (const [name, opts] of Object.entries(views)) {
     const ctx = await browser.newContext({ ...opts, locale: "es-ES" });
     const page = await ctx.newPage();

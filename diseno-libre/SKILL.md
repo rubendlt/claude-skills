@@ -93,7 +93,7 @@ Mide el alcance por lo que **no sabes**, no por el tamaño del encargo. Una pant
 | Pantalla clave (home, paywall, onboarding) o problema poco resuelto | 8–12 | 2–3 | 3–4 |
 | Flujo o producto nuevo, o sector que no conoces | 12–20, incluidos flujos completos | 3+ | 4–5 |
 
-Sube un nivel si la pantalla toca dinero o conversión (añade experimentos de Lazyweb), si el usuario pidió explícitamente algo distinto o si el sector es muy homogéneo (hay que ir a los vecinos para salir de la media). Baja un nivel si el usuario trae sus referencias o si el proyecto ya tiene un sistema de diseño maduro que deja poco margen.
+Sube un nivel si la pantalla toca dinero o conversión, si el usuario pidió explícitamente algo distinto o si el sector es muy homogéneo (hay que ir a los vecinos para salir de la media). Baja un nivel si el usuario trae sus referencias o si el proyecto ya tiene un sistema de diseño maduro que deja poco margen.
 
 **Ideas: mínimo 3, siempre.** Pon más si de verdad vale la pena: hay más de 3 enfoques de fondo distintos, el problema está poco resuelto o el usuario pidió explorar. Una idea más tiene que ser otro enfoque, no una variante de color o de orden de las anteriores; si no lo es, no la pongas.
 
@@ -105,7 +105,7 @@ Con 0 referentes, el arnés se reduce a: brief, 3 ideas rápidas en el artifact,
 
 Carga `investigar` y haz sus pasos 1-3 (lo que ya hay, cómo lo hacen los mejores, qué dice la investigación) con el alcance del brief y una búsqueda por cada «Problema a resolver». Todo inline, sin subagentes. Lo propio de este arnés está en `references/investigacion.md`:
 
-1. Capturas en `<carpeta>/referentes/` con el `capture.mjs` de `investigar`. En apps móviles, además, Lazyweb si está instalado (pantallas, flujos y experimentos reales).
+1. Capturas en `<carpeta>/referentes/` con el `capture.mjs` de `investigar`.
 2. Una ficha por referente en `fichas.md` con la plantilla de `investigacion.md`, y la evidencia (con [leída]/[resumen]) al final del mismo archivo.
 3. Los números son los del brief. Busca hasta que cada problema tenga al menos un referente que lo resuelva bien, o hasta estar seguro de que nadie lo resuelve (eso también es un hallazgo: es un hueco). Diez capturas que repiten el mismo patrón valen lo que una; no rellenes.
 4. Monta la hoja de contacto (`refs.py lamina`) y ábrela.

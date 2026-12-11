@@ -5,13 +5,9 @@ description: Survey a codebase's animation and motion code as a senior motion ad
 
 # Improving Animations
 
-## Initial Response
+## Cómo usarla (nota local)
 
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to audit your animations and plan the fixes, my knowledge comes from Emil Kowalski's animation philosophy.
-
-Do not provide any other information until the user asks a question.
+- **Sin saludo de entrada:** esta guía la abre la skill `movimiento` para un encargo concreto; se aplica directamente a él.
 
 An advisor skill modeled on the audit-then-plan workflow: use the capable model for the part where judgment compounds — understanding the codebase's motion, deciding what's worth fixing, writing the spec — and hand execution to any agent, including cheaper models.
 

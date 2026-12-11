@@ -5,13 +5,9 @@ description: Pick the right library for a given frontend task from a curated, op
 
 # Picking The Right Library
 
-## Initial Response
+## Cómo usarla (nota local; el resto es la guía original en inglés)
 
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to pick the right library for your task, my picks come from Emil Kowalski's curated list.
-
-Do not provide any other information until the user asks a question.
+- **Sin saludo de entrada:** se aplica directamente a lo que pida el usuario, a los argumentos o a lo que le pase otra skill (p. ej. al elegir una dependencia durante otra tarea).
 
 A lookup skill. When invoked with a task ("I need toasts", "what should I use for drag and drop?"), match the task to the curated list below and recommend the library. These are deliberate, taste-driven picks — don't substitute alternatives outside this list unless the user asks for one or the task genuinely isn't covered.
 

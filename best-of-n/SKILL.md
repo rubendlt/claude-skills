@@ -6,9 +6,9 @@ argument-hint: "<componente o sección> [— direcciones opcionales separadas po
 
 # Best-of-N de diseño
 
-Objetivo: cuando una decisión de diseño es ambigua (un hero, una secuencia GSAP, un layout, un empty state), generar **3-4 variantes distintas en paralelo** y dejar que el user elija viéndolas de verdad — en vez de iterar una sola a ciegas. El código generado es barato; el gusto es el cuello de botella.
+Objetivo: cuando una decisión de diseño es ambigua (un hero, una secuencia de scroll, un layout, un estado vacío), generar **3-4 variantes distintas en paralelo** y dejar que el usuario elija viéndolas de verdad, en vez de iterar una sola a ciegas. El código generado es barato; el gusto es el cuello de botella.
 
-Target: **$ARGUMENTS**
+Encargo: **$ARGUMENTS**
 
 ## Antes de empezar
 
@@ -17,21 +17,25 @@ Target: **$ARGUMENTS**
 
 ## Protocolo
 
-1. **Acotar antes de generar.** Si el target o las direcciones no están claras al 1000%, para y pregunta: ¿qué elemento exacto?, ¿qué referencia/tono?, ¿qué debe variar (composición, tipografía, motion, color) y qué debe quedar fijo (contenido, marca)? No generes variantes sobre un brief borroso — desperdicia worktrees.
+1. **Acotar antes de generar.** Si el encargo o las direcciones no están claros, para y pregunta: ¿qué elemento exacto?, ¿qué referencia o tono?, ¿qué debe variar (composición, tipografía, movimiento, color) y qué queda fijo (contenido, marca)? Un brief borroso desperdicia worktrees.
 
-2. **Definir N direcciones DISTINTAS** (no N intentos del mismo enfoque). Para trabajo editorial/landing, ejes típicos: tipográfico-colosal vs minimal-hairline; estático vs scroll-driven; denso vs aireado. Cada variante = una tesis de diseño nombrada. Aplica el criterio anti-slop del proyecto (sin Inter genérica, sin glassmorphism, sin cards calcadas).
+2. **Definir N direcciones DISTINTAS** (no N intentos del mismo enfoque). Para trabajo editorial o landing, ejes típicos: tipográfico colosal frente a minimal de filetes finos; estático frente a guiado por scroll; denso frente a aireado. Cada variante, una tesis de diseño con nombre. Aplica el criterio anti-slop de `ux-craft` (`slop.md`) y las reglas del proyecto.
 
-3. **Aislar con worktrees.** Una rama + worktree por variante (`design/<slug>-v1…vN`). Cada variante corre en su **propio puerto** de dev para poder verlas a la vez. Tope **3-4 variantes** — más allá te conviertes tú en el cuello de botella de review.
+3. **Generar en paralelo, aislado.** Un subagente por variante con la herramienta Agent e `isolation: "worktree"`: cada uno trabaja en su propia copia del repo y solo implementa su dirección. Tope **3-4 variantes**: con más, el cuello de botella pasas a ser tú revisando. Cada subagente deja la variante renderizable (su servidor de desarrollo en un **puerto propio**, que le indicas tú) y dice en su respuesta la rama, la ruta del worktree y la URL; no basta con el diff.
 
-4. **Generar en paralelo.** Un subagente por variante, cada uno implementa SOLO su dirección en su worktree. Modelo: variantes en **Sonnet** (trabajo acotado), tú reservas Opus para la síntesis final. Cada subagente debe dejar la variante renderizable (`dev` levantado o screenshot generado), no solo el diff.
+4. **Capturar y comparar.** Captura todas las variantes en los mismos viewports y con los mismos datos, en una sola llamada (escritorio 1440×900 y móvil 390×844; `--full` si importa lo de abajo):
 
-5. **Capturar y comparar.** Screenshot de cada variante en el mismo viewport y mismo estado de datos (Playwright MCP / preview del proyecto). Preséntalas al user lado a lado con su nombre de tesis y 1 línea de qué la distingue. NO elijas tú por defecto — es decisión de gusto del user.
+   ```sh
+   node ~/.claude/skills/investigar/scripts/capture.mjs <carpeta> "http://localhost:3101/|propia" "http://localhost:3102/|propia" ...
+   ```
 
-6. **Mergear y limpiar.** Integra solo la elegida en la rama de trabajo. Opcional: injertar el mejor detalle de las descartadas si el user lo pide. Elimina worktrees + ramas de las demás. Sin residuos.
+   (`variantes.mjs` de `capturas` no sirve aquí: usa un solo `baseUrl`.) Preséntalas lado a lado (en un artifact si el entorno lo permite) con su nombre de tesis y una línea de qué la distingue. **No elijas tú por defecto**: es una decisión de gusto del usuario; da tu recomendación con su porqué.
+
+5. **Integrar y limpiar.** Integra solo la elegida en la rama de trabajo. Si el usuario lo pide, injerta el mejor detalle de las descartadas. Para los servidores de desarrollo y elimina los worktrees y las ramas de las demás (`git worktree remove`, `git branch -D`). Sin residuos.
 
 ## Guardarraíles
 
-- Verificación real en navegador antes de declarar una variante "lista" — sin falsos positivos (mismo principio que `dev-loop`).
+- Comprobar en el navegador antes de dar una variante por «lista»: nada de darla por buena leyendo el código.
 - Respeta `prefers-reduced-motion` en toda variante con animación.
-- Si solo hay una dirección sensata, dilo y NO fuerces N variantes artificiales — el patrón es para ambigüedad genuina.
-- Accesibilidad y contraste WCAG AA aplican a todas las variantes, no solo a la ganadora.
+- Si solo hay una dirección sensata, dilo y **no** fuerces N variantes artificiales: el patrón es para ambigüedad real.
+- Accesibilidad y contraste WCAG AA en todas las variantes, no solo en la ganadora.

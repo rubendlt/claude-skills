@@ -10,36 +10,6 @@ Cómo encontrar referentes, capturarlos (`capture.mjs`), entender su porqué y b
 
 Cuántos: los de `## Alcance de la investigación` del brief. Para pronto si ya tienes un buen referente por problema y los nuevos repiten patrones. Si cambias el alcance, actualiza el brief con su porqué.
 
-## Apps móviles: Lazyweb (si está instalado)
-
-Para webs de sectores poco digitales no suele tener nada: ahí, captura directa. Para apps sí:
-
-1. `mcp__lazyweb__lazyweb_discover_tools` para ver el esquema vigente.
-2. `mcp__lazyweb__lazyweb_execute` con JS; el JSON va en `r.content[0].text`. Devuelve solo lo necesario:
-
-```js
-const r = await tools.lazyweb_search_screens({query: 'workout plan today screen', platform: 'mobile', limit: 12});
-const j = JSON.parse(r.content[0].text);
-return { id: j.agentic_search_id, items: j.results.map(x => ({
-  app: x.companyName, ref: x.result_ref, desc: (x.visionDescription || '').slice(0, 160), url: x.imageUrl })) };
-```
-
-- Consultas de 2–6 palabras que nombren un patrón («habit streak»), una por problema del brief. Resultados deterministas: usa `offset`, no repitas.
-- `lazyweb_search_flows` para recorridos; `lazyweb_search_experiments` para paywalls y conversión (control contra variante: cuenta como evidencia).
-- Las capturas de App Store / Google Play son marketing: solo si no hay otra fuente, y marcadas así.
-
-Descarga las elegidas con un manifiesto:
-
-```json
-[{"nombre": "peloton-home", "url": "https://…", "fuente": "lazyweb", "sector": "directo"}]
-```
-
-```bash
-python3 ~/.claude/skills/diseno-libre/scripts/refs.py bajar manifiesto.json <carpeta>/referentes
-```
-
-**Abre cada captura con Read antes de ficharla**: Lazyweb mezcla resultados. Lo que no resuelve el problema se borra, no se ficha para cubrir el cupo.
-
 ## Lámina
 
 ```bash
