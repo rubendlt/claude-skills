@@ -94,7 +94,7 @@ Contexto: según un análisis de 3,2M de posts en 47 subreddits (vibecoded-desig
 ### La tarjeta universal
 - **Qué:** `rounded-2xl shadow-lg p-6` (o `rounded-xl bg-white shadow-md`) en todo. En RN: `borderRadius: 16, padding: 24, shadowOpacity: 0.1` en cada `View`.
 - **Detectar:** `rounded-(2xl|3xl)`, `shadow-(lg|xl|2xl)`, repetición de la misma combinación en muchos archivos; radios dispares (12, 14, 16, 20) sin escala.
-- **Hacer:** una escala de radios del sistema (p. ej. 0/4/8, ver `SKILL.md` § Medidas) y usar borde o contraste de fondo antes que sombra. Menos contenedores: no todo tiene que ir en una tarjeta.
+- **Hacer:** una escala de radios del sistema (p. ej. 0/4/8, ver `reglas.md` § Medidas) y usar borde o contraste de fondo antes que sombra. Menos contenedores: no todo tiene que ir en una tarjeta.
 
 ### Tarjetas dentro de tarjetas
 - **Hacer:** aplanar. El contenedor interior pasa a separador, a espaciado o a nada.
@@ -196,7 +196,7 @@ La secuencia fija que sale de casi cualquier generador y de casi cualquier promp
 
 ## 5. El kit UX "premium SaaS"
 
-La IA añade estas técnicas por inercia cuando se le pide algo "premium" o "estilo Linear/Stripe/Vercel". No son malas: el problema es ponerlas todas, siempre, sin que el producto lo pida. Para cada una, la pregunta es la misma: **¿quién la usa y cuándo?**
+La IA añade estas técnicas por inercia cuando se le pide algo "premium" o "estilo Linear/Stripe/Vercel". No son malas: el problema es ponerlas todas sin que el producto lo pida. Para cada una, la pregunta es la misma: **¿quién la usa y cuándo?**
 
 | Técnica | Cuándo se gana su sitio | Cuándo es inercia |
 |---|---|---|
@@ -234,8 +234,8 @@ La IA añade estas técnicas por inercia cuando se le pide algo "premium" o "est
 - Hover que desvanece el enlace en vez de reforzarlo.
 
 ### Qué hacer
-- Aplicar las reglas de **Movimiento** de `SKILL.md`: motion solo cuando comunica, propiedades concretas en vez de `all`, duraciones cortas, una entrada coordinada por pantalla como mucho y movimiento reducido respetado siempre.
-- Animar solo lo que refuerza el mensaje (un portátil que se cierra «mientras duermes» y se abre con el trabajo hecho), lo que hay que recordar o el CTA cuando ya se ha entendido; nunca varias cosas a la vez (YC § 7).
+- Aplicar las reglas de **Movimiento** de `reglas.md`: motion solo cuando comunica, propiedades concretas en vez de `all`, duraciones cortas, una entrada coordinada por pantalla como mucho y movimiento reducido respetado.
+- Animar solo lo que refuerza el mensaje (un portátil que se cierra «mientras duermes» y se abre con el trabajo hecho), lo que hay que recordar o el CTA cuando ya se ha entendido; no varias cosas a la vez (YC § 7).
 - Ojo con los "arreglos" de artículos anti-IA (stagger 0.1/0.2/0.35, expo-out, lift -4px con spring, subrayado que crece desde la izquierda): también se han vuelto plantilla. Úsalos solo si encajan con la marca.
 
 ---
@@ -262,7 +262,7 @@ La IA añade estas técnicas por inercia cuando se le pide algo "premium" o "est
 
 ### Datos y nombres falsos
 - **Qué:** `10k+`, `99.9%`, `4.9/5`, "Acme Corp", "John Doe", logos de "empresas que confían en nosotros" inventadas.
-- **Hacer:** quitar o marcar como pendiente de datos reales. Nunca dejar cifras inventadas en producción.
+- **Hacer:** quitar o marcar como pendiente de datos reales. Una cifra inventada en producción es un engaño.
 
 ### Solo el camino feliz
 - **Qué:** la IA construye el estado con datos y se salta vacío, cargando y error, o los hace con una ilustración genérica y "Nothing here yet!".
@@ -309,5 +309,5 @@ No son marcas de IA sueltas, sino descuido: cada una resta poco, juntas dicen «
 - **Dos navegaciones** por añadir una función nueva encima de la existente (dos barras de menú al meter una búsqueda con IA, Notion).
 - **La web y el producto no cuadran:** marketing y páginas internas con colores distintos.
 
-**Síntoma:** tres o más en la misma página. **Qué hacer:** un inventario como el de medidas (`SKILL.md` § Medidas): listar iconos, capitalización de botones, tratamiento de capturas y estilos de texto, e igualar.
+**Síntoma:** tres o más en la misma página. **Qué hacer:** un inventario como el de medidas (`reglas.md` § Medidas): listar iconos, capitalización de botones, tratamiento de capturas y estilos de texto, e igualar.
 

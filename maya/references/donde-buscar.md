@@ -38,7 +38,7 @@ Las columnas «norma del sector» y «norma fuera del sector» son criterio gene
 
 Abajo están las tareas típicas por tipo de producto. De cada una: la **norma del sector** habitual, la **norma fuera del sector** (lo que el usuario ya hace en productos que usa a diario), una **idea avanzada** de partida, el **ancla** que la hace aceptable y la **trampa**.
 
-Las ideas avanzadas son puntos de partida para el paso 4 (retroceder hasta lo aceptable), no recetas. Comprueba siempre la norma del sector con capturas: lo de esta tabla es criterio general.
+Las ideas avanzadas son puntos de partida para el paso 4 (retroceder hasta lo aceptable), no recetas. Comprueba la norma del sector con capturas: lo de esta tabla es criterio general.
 
 ## Web de empresa de servicios o B2B
 

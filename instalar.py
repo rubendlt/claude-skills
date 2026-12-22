@@ -6,7 +6,7 @@
   python3 ~/.claude/skills/instalar.py --sin-ajustes no toca CLAUDE.md ni settings.json
 
 Qué hace: descarga las skills de Emil Kowalski, las guías de Apple y Material y el navegador de las capturas;
-añade una línea a ~/.claude/CLAUDE.md y dos hooks a ~/.claude/settings.json.
+añade una línea a ~/.claude/CLAUDE.md y tres hooks a ~/.claude/settings.json.
 """
 import json
 import pathlib
@@ -18,7 +18,7 @@ import time
 AQUI = pathlib.Path(__file__).resolve().parent
 CLAUDE = pathlib.Path.home() / '.claude'
 LINEA = '@~/.claude/skills/global/CLAUDE.md'
-HOOKS = {'UserPromptSubmit': ('aviso', 5), 'Stop': ('comprobar', 10)}
+HOOKS = {'UserPromptSubmit': ('aviso', 5, None), 'Stop': ('comprobar', 10, None), 'PreToolUse': ('capturas', 10, 'Bash|Write')}
 problemas = []
 
 
@@ -51,7 +51,7 @@ def guarda(p, texto):
 def reglas():
     p = CLAUDE / 'CLAUDE.md'
     t = p.read_text(encoding='utf-8') if p.exists() else ''
-    if LINEA in t or '## Flujo de skills' in t:
+    if LINEA in t or 'skills/mi-claude/CLAUDE.md' in t:
         return di(True, 'Reglas del flujo: ya estaban en CLAUDE.md')
     guarda(p, (t.rstrip() + '\n\n' if t.strip() else '') + LINEA + '\n')
     di(True, 'Reglas del flujo: añadidas a CLAUDE.md')
@@ -63,10 +63,10 @@ def avisos():
         d = json.loads(p.read_text(encoding='utf-8')) if p.exists() and p.read_text(encoding='utf-8').strip() else {}
         hooks = d.setdefault('hooks', {})
         cambia = False
-        for evento, (accion, seg) in HOOKS.items():
+        for evento, (accion, seg, filtro) in HOOKS.items():
             grupos = hooks.setdefault(evento, [])
             if not any('arnes.py' in h.get('command', '') for g in grupos for h in g.get('hooks', [])):
-                grupos.append({'hooks': [{'type': 'command', 'command': f'python3 ~/.claude/skills/global/arnes.py {accion}', 'timeout': seg}]})
+                grupos.append({**({'matcher': filtro} if filtro else {}), 'hooks': [{'type': 'command', 'command': f'python3 ~/.claude/skills/global/arnes.py {accion}', 'timeout': seg}]})
                 cambia = True
         if 'best-of-n' not in d.setdefault('skillOverrides', {}):
             d['skillOverrides']['best-of-n'] = 'off'

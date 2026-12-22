@@ -1,198 +1,70 @@
 ---
 name: ux-craft
 description: >-
-  Pasada de UI/UX para web y móvil al construir, revisar o pulir pantallas: claridad (jerarquía, legibilidad, revisión
-  sobre capturas), técnica con fuente primaria, quitar el «AI slop» con escáner y reglas comunes (movimiento,
-  velocidad percibida, feedback, medidas, tipo, accesibilidad). Hace de centro de las skills de diseño: dice qué
-  secciones leer de cada una. USAR al construir, revisar, mejorar o pulir una pantalla, componente o flujo, cuando se
-  pida «mejora la UX», «hazlo más fácil de usar» o «pásale una revisión», cuando algo se vea a plantilla, al preguntar
-  por jerarquía o legibilidad, o al construir tras investigar.
+  Pasada de UI/UX para web y móvil: que la pantalla se entienda de un vistazo, buena técnica y nada de «AI slop» (trae
+  escáner). USAR al construir, revisar, mejorar o pulir una pantalla, componente o flujo, con «mejora la UX», «hazlo
+  más fácil de usar» o «pásale una revisión», cuando algo parezca de plantilla, o al construir tras investigar. No:
+  decidir qué poner o cómo lo resuelven otros (investigar).
 argument-hint: "[web|movil] [rutas, pantalla o encargo] [--solo-revisar]"
 ---
 
-# UX Craft: técnica que se gana su sitio, sin relleno de IA
+# UX Craft: que se entienda, bien hecho y sin relleno
 
-Una buena interfaz tiene tres caras, y cada pasada mira las tres:
+Una pantalla está terminada cuando se entiende de un vistazo, no le falta técnica y no le sobra nada.
 
-- **Claridad:** que se entienda sin pensar. Qué pregunta responde la pantalla, qué es lo principal, qué va junto y qué sobra; que se lea de un vistazo y que lo pulsable lo parezca. Se decide antes del código y se juzga sobre la pantalla renderizada, nunca leyendo el código.
-- **Craft:** técnicas **con fuente primaria** (blogs de ingeniería o diseño, WWDC, guías oficiales) que casi nadie aplica. Lo que se demostró falso o sin base está en `references/mitos.md`, para no repetirlo.
-- **Slop:** no es un patrón concreto, es **la ausencia de decisiones**. Un modelo sin restricciones produce la media de lo que ha visto: Inter, índigo de Tailwind, hero centrado, tres tarjetas, 01/02/03, fade-in al hacer scroll. Cada cosa por separado es aceptable; **lo que delata es el conjunto**: cuatro o cinco marcas juntas y cualquiera reconoce "esto lo hizo una IA".
+- **Claridad:** qué pregunta responde, qué es lo principal, qué va junto y qué sobra. Se juzga sobre la pantalla renderizada; leyendo el código parece correcta.
+- **Técnica:** respuesta al tocar, estados, medidas de una escala, accesibilidad.
+- **Slop:** no es un patrón suelto, es la ausencia de decisiones. Lo que delata es el conjunto: Inter, índigo, hero centrado, tres tarjetas, 01/02/03 y fade-in a la vez.
 
-Una pantalla no está terminada si no se entiende de un vistazo, si le falta técnica ni si le sobra relleno.
+## Pasada de UX completa: qué leer
 
-## Principios
+Los consejos se juntan por tema con `python3 ~/.claude/skills/global/tema.py <temas>`. Elige los que toca el encargo:
 
-1. **El proyecto manda.** Lee antes su design system (tokens, `CLAUDE.md`, componentes de UI, specs). Estas reglas se aplican *dentro* de él, nunca lo sustituyen: no metas colores, fuentes ni radios nuevos para aplicar una técnica. Si una regla del proyecto choca con una de aquí, gana la del proyecto; si te parece un error, dilo en el informe. Una marca que es decisión de marca documentada no es slop, pero se raciona: se usa en un nivel de jerarquía, no en todos.
-2. **Todo se gana su sitio.** Esto no es una checklist para meterlo todo ni una lista negra para borrarlo todo. Un ⌘K, un skeleton o una animación puestos por inercia empeoran el producto. Un em dash como valor vacío en una tabla, emojis en las reacciones de un chat o el blur nativo de iOS (Liquid Glass) están justificados. La pregunta siempre es: ¿qué problema real de este usuario, en esta pantalla, resuelve esto?
-3. **No cambies un cliché por otro.** Quitar el gradiente morado para poner fondo crema + serif itálica + filetes finos es cambiar el cliché de v0 por el de Claude. Cambiar `opacity-80` al hover por "lift -4px con spring" es el cliché del artículo "cómo no parecer IA". La salida buena sale del producto (su marca, su contenido, sus usuarios), no de otra lista de trucos. Si lo nuevo es resolver una tarea de forma más avanzada (no solo verse distinto), cuánto avanzar lo decide la skill `maya`.
-4. **NN/g, por la skill `nng`.** Para ampliar o comprobar un hallazgo de NN/g citado aquí (`fuentes-claridad.md`), o buscar uno nuevo, usa sus fichas e índice local, no la web.
-5. **Comprueba la API de la versión instalada** antes de usar algo de plataforma (Expo, React Native, iOS, navegador). Aquí se nombran APIs como referencia; la versión del proyecto manda.
-
-## Referencias
-
-| Archivo | Cuándo se lee |
+| Encargo | Temas |
 |---|---|
-| `references/web.md` | Web, panel de administración, SaaS de escritorio (React, Vite, Next, Tailwind, CSS) |
-| `references/movil.md` | App móvil (React Native, Expo, SwiftUI, Kotlin/Compose) |
-| `references/claridad.md` | Siempre que se construya o revise una pantalla: la pregunta de la pantalla antes del código, jerarquía, agrupación, escaneo, legibilidad, intuición y la revisión sobre capturas con un subagente nuevo |
-| `references/slop.md` | Siempre §§ 1–3, 6, 7 y 10 (marcas por categoría, motion por defecto, contenido, señales de descuido). De § 4, solo la plantilla del tipo de pantalla; § 5 si es SaaS o panel; §§ 8–9 si se propone un estilo nuevo |
-| `references/copy.md` | Siempre que la pantalla tenga texto: vocabulario y estructuras de IA en español e inglés |
-| `references/mitos.md` | Antes de citar una cifra o una "ley" de UX (Hick, 3 clics, patrón en F, 50 ms...): afirmaciones populares falsas o matizadas |
-| `~/.claude/skills/fuentes/equipos/guia.md` | Entra en los temas de `tema.py` (no se lee a mano). Antes: las secciones que marca la tabla de la pasada (abajo) y las del problema según su índice. Consejos de los equipos de Linear, Notion, Stripe, Apple, Vercel y Google. Criterio, no evidencia |
-| `~/.claude/skills/fuentes/ycreview/guia.md` | Entra en los temas de `tema.py` (no se lee a mano): lo que corrigen los responsables de diseño de Stripe, Linear, Cursor y Framer al revisar webs reales. Criterio, no evidencia |
-| `scripts/scan.py` | Escáner de candidatos a slop |
+| Un componente o una interacción | `micro`, `estados` o el suyo, y la skill de Emil que toque (`~/.claude/skills/global/emil.md`) |
+| Una pantalla o un flujo | `claridad`, `slop`, `copy` y el del producto: `paneles`, `apps`, `conversion`, `tiendas`, o `layout` + `tipografia` + `color` |
+| Además, si se tocan | `formularios`, `navegacion`, `movil`, `movimiento`, `imagenes`, `accesibilidad`… |
 
-Los consejos de estos archivos también entran en los temas de `tema.py`: en una pasada completa se leen por ahí, no dos veces. Si el trabajo toca web y móvil, lee las dos. Las reglas comunes están abajo, en este archivo.
+Una medida o una regla se cita desde `normas`; una duda con alternativas reales, desde `nng`; cuánto innovar, desde `maya`. `references/mitos.md` recoge «leyes» de UX falsas o matizadas: míralo antes de citar una.
 
-**Criterio por tema:** esta skill es la pasada (claridad, medidas, craft y slop); el criterio de cada tipo de trabajo está en su skill de tema (qué cubre cada una lo dice su descripción). Es opinión de diseñadores: va por debajo del proyecto, de `normas`/`nng` y de este archivo. Fuera de la pasada completa se carga **una**, la del problema.
+## Cómo trabajar
 
-### Pasada de UX completa: qué más se lee
+**Al construir**, decide antes de programar:
 
-Cuando el encargo es **mejorar, revisar o construir la UX** de una pantalla, un flujo o un producto (no un ajuste de un margen o una palabra), los consejos de todas las skills y autores se juntan por temas con `python3 ~/.claude/skills/global/tema.py` (regla «Consejos por tema» de `~/.claude/CLAUDE.md`), y **cada parte se lee entera**:
+- **Qué tiene que hacer:** la pregunta que responde la pantalla, su acción principal y la estructura en texto. Si no se sabe cuál es la tarea principal, se pregunta.
+- **De dónde sale su aspecto:** de este negocio, no de «una web moderna». Sus materiales, su oficio, sus palabras, sus fotos y lo que su público reconoce como de fiar dan la tipografía, el color y la imagen; en un proyecto con marca, dentro de sus tokens.
+- **Dónde está lo memorable:** en un solo sitio, y lo de alrededor, callado y bien ajustado.
 
-1. **Siempre:** `claridad` y `slop`; `copy` si la pantalla tiene texto.
-2. **El del producto:** panel o herramienta de trabajo → `paneles`; app de consumo → `apps`; web de captación → `conversion`; tienda o catálogo → `tiendas`; web sin objetivo de conversión → `layout`, `tipografia` y `color`.
-3. **Los de lo que se toca:** `micro`, `movimiento`, `gestos`, `estados`, `formularios`, `componentes`, `navegacion`, `movil`, `accesibilidad`, `imagenes`… (lista con `tema.py temas`).
-4. **Procedimiento de Emil** para la tarea, si encaja en una fila de `~/.claude/skills/global/emil.md` (pulir un componente, animar, probar con datos extremos…).
-5. **`maya`** (tema `maya`) si se propone algo más que arreglar; **`normas`** para cada medida o regla que se cite; **`nng`** si hay alternativas reales o una afirmación que respaldar.
+Antes de escribir código, compara ese plan con el que saldría para otro negocio parecido. Lo que coincida es el valor por defecto, no una decisión: cámbialo o ten un motivo. Y al verlo renderizado, llévalo a un acabado de estudio, porque lo primero que sale suele quedarse en correcto: jerarquía clara, espacios exactos, imagen con intención y estados cuidados.
 
-3. **Herramientas:** `capturas` para ver la pantalla antes y después, `break-ui` de Emil (`~/.claude/skills/global/emil.md`) si hay listas o datos de usuario.
+**Al revisar**, mira la pantalla con `capturas` (en web, también a 1920 px: a 1280 una página encajonada parece correcta) y pasa el escáner, que encuentra candidatos y no decide:
 
-En el informe, cada hallazgo lleva entre paréntesis de qué skill o equipo sale. Lo que es criterio de diseñadores va por debajo del proyecto, de `normas` y de `nng`.
-
-## Flujo de trabajo
-
-### 1. Acotar y leer el contexto
-- **Alcance:** lo que venga en los argumentos (plataforma, rutas, pantalla o encargo; `--solo-revisar` para no editar nada). Sin argumentos, empieza por lo tocado recientemente (`git diff`, `git status`).
-- **Plataforma:** `web` o `movil` si viene en los argumentos; si no, dedúcela del código y carga su referencia.
-- **Fuentes de verdad del diseño, antes de juzgar:** `CLAUDE.md`/`AGENTS.md`, tokens (`theme.ts`, `tailwind.config.*`, variables CSS), inventario de componentes, specs o mockups referenciados y memorias del proyecto. Anota qué es decisión explícita de marca: cambia el veredicto de muchas marcas.
-
-### 2. Si el encargo es construir
-Antes de escribir código, haz el paso previo de `claridad.md` § 1: escribe la pregunta que responde la pantalla y su acción principal, y una estructura en texto (qué lidera, qué apoya, qué va junto). Si no sabes cuál es la tarea principal, pregunta al usuario en vez de adivinar.
-
-Construye aplicando las reglas comunes, las de la plataforma y las secciones que tocan de `fuentes/equipos/guia.md` (ver Referencias), y evita desde el principio las marcas de `slop.md` y `copy.md`. Antes de dar el trabajo por terminado, pasa los pasos 3 a 5 sobre lo que has escrito, incluida la revisión sobre capturas de `claridad.md` § 8, y corrige tú mismo lo que salga, sin informe intermedio. Después sigue con el paso 8. En el cierre di qué técnicas aplicaste, cuáles descartaste por no ganarse su sitio y qué queda pendiente de decisión del usuario.
-
-### 3. Escanear
-El escáner es un grep con criterio: encuentra candidatos a slop rápido, pero no decide nada.
-
-```bash
-python3 ~/.claude/skills/ux-craft/scripts/scan.py <rutas...>            # informe legible
-python3 ~/.claude/skills/ux-craft/scripts/scan.py <rutas...> --json     # para procesar
-python3 ~/.claude/skills/ux-craft/scripts/scan.py src --include-tests   # incluye tests
+```sh
+python3 ~/.claude/skills/ux-craft/scripts/scan.py <rutas…>
 ```
 
-Da hallazgos por categoría (`color`, `type`, `layout`, `motion`, `content`, `copy`) con `archivo:línea` y un recuento por categoría.
+Con cada hallazgo se hace una de estas cosas:
 
-### 4. Leer las pantallas
-El escáner no ve la composición ni el craft. Abre el JSX/markup de las pantallas afectadas y:
-- compáralo con las plantillas de `slop.md` § 4 (hero centrado, tres tarjetas idénticas, dashboard o home de plantilla) y el kit de § 5;
-- recorre la **revisión rápida** de `web.md` § 9 o `movil.md` § 10: respuesta al tocar, zonas táctiles, motion, navegación, estados de carga, vacío y error, texto grande, lector de pantalla;
-- haz el inventario de medidas (§ Medidas): valores fuera de la escala y valores distintos para el mismo papel (márgenes, rellenos, radios, alturas);
-- lee todo el texto visible con `copy.md`;
-- contrasta cada pantalla con las secciones que tocan de `fuentes/equipos/guia.md` (ver Referencias): ¿qué detalle de Linear, Notion, Stripe, Apple, Vercel o Google falta o se haría distinto? En el informe, cada hallazgo de ahí lleva su equipo entre paréntesis y se presenta como criterio, no como evidencia;
-- recorre la **revisión de claridad** de `claridad.md` § 9 y, si la pantalla se puede renderizar, haz la revisión sobre capturas de § 8 con un subagente nuevo que no vea el código (si la cuenta no usa subagentes, hazla tú mirando solo las capturas, como dice § 8). Si no se puede renderizar, dilo en el informe: la claridad no se da por buena leyendo el código.
+| Veredicto | Cuándo |
+|---|---|
+| **Mantener** | Cumple una función o es marca usada con medida |
+| **Racionar** | Es marca, pero repetida hasta ser ruido: se deja en un nivel de jerarquía |
+| **Quitar** | Decoración sin función. Sin sustituto |
+| **Sustituir** | Hace falta algo, pero es genérico: el token, la fuente o el texto de este producto |
+| **Corregir** | Incumple una regla de claridad, técnica o accesibilidad. Se cita la regla |
 
-### 5. Clasificar
+Primero lo que bloquea a alguien, después lo que se ve en la primera pantalla y lo que se repite en muchas.
 
-| Veredicto | Cuándo | Acción |
-|---|---|---|
-| **Mantener** | Uso funcional o decisión de marca usada con medida | Nada; si lo mencionas, di por qué se queda |
-| **Racionar** | Decisión de marca, pero repetida hasta ser ruido (eyebrows en cada sección, `·` en cada línea) | Dejarla en el nivel de jerarquía donde aporta y quitarla del resto |
-| **Quitar** | Decoración sin función (numeración redundante, glow, gradiente en texto, emoji como icono, borde izquierdo de color, texto que explica lo evidente) | Borrar, sin sustituto |
-| **Sustituir** | Hace falta algo, pero el valor es genérico (Inter, índigo, `rounded-2xl` en todo, copy vacío) | Cambiar por el token, fuente o texto específico del producto |
-| **Corregir** | Incumple una regla de craft o de claridad (zona táctil pequeña, sin estado pulsado, `ease-in`, medida fuera de la escala o distinta para el mismo papel, falta el estado de error, contraste bajo, texto que no escala, dos botones primarios, todo con el mismo peso, icono ambiguo sin etiqueta, texto gris claro) | Aplicar la regla y citarla |
+**El informe** es una tabla: qué falla · dónde (`archivo:línea`) · por qué, con su fuente · veredicto · cambio propuesto. Debajo, lo que se queda a propósito y lo que no se ha podido ver. Con `--solo-revisar`, o si solo se pidió revisar, acaba ahí.
 
-Prioriza por impacto: lo que bloquea a alguien (accesibilidad, no encontrar la acción principal), lo que se ve en la primera pantalla y lo que se repite en muchas pantallas va antes que un caso aislado.
+**Se aplica directamente** lo local: estilos, textos, accesibilidad, un componente. **Se propone antes** lo que cambia la identidad o el comportamiento: rehacer una composición, quitar una sección, cambiar fuente o paleta, añadir una técnica nueva (⌘K, hápticos, interfaz optimista), o tocar precios, textos legales y nombres de planes.
 
-### 6. Informar
-Antes de cambiar nada, muestra un resumen corto:
+## Donde se suele fallar
 
-```
-## UX craft: <alcance>
-Slop: <N> (color X · tipografía X · layout X · motion X · contenido X · copy X), nivel bajo/medio/alto según cuántas categorías aparecen juntas
-Claridad: <N> hallazgos (pregunta de la pantalla: «…» → acción principal: «…»; revisado sobre capturas: sí/no)
-Craft: <N> hallazgos
-
-| # | Qué falla | Dónde | Regla o marca | Veredicto | Cambio propuesto |
-|---|-----------|-------|---------------|-----------|------------------|
-| 1 | Eyebrow en mayúsculas espaciadas encima de cada H2 | src/app/home.tsx:88, :142 | Eyebrow (slop.md § 2) | Racionar | Dejarlo solo en la cabecera de sesión |
-| 2 | Botón de icono de 32 pt sin área ampliada | src/ui/IconButton.tsx:14 | Zona táctil mínima (movil.md § 1) | Corregir | `hitSlop` de 6 pt por lado |
-...
-
-Se quedan (justificado): <lista breve con el porqué>
-```
-
-Con `--solo-revisar`, o si el encargo era solo revisar o auditar, para aquí y ofrece aplicar los cambios.
-
-### 7. Aplicar
-- Aplica **Quitar**, **Sustituir** y **Corregir** directamente cuando el cambio es local: clases, estilos, strings, props de accesibilidad, un componente.
-- Los cambios **estructurales** se proponen con un boceto concreto y esperan un sí: rehacer la composición de una pantalla, eliminar una sección entera, cambiar la fuente global o la paleta, o añadir una técnica que no estaba (⌘K, hápticos, interfaz optimista, transición de elemento compartido). Tocan la identidad o el comportamiento del producto, así que la decisión es del usuario.
-- Sustituye con los tokens existentes del proyecto. Si falta un token (p. ej. una escala de espaciado o de radios), créalo en el archivo de tokens en vez de meter valores sueltos.
-- El copy nuevo sale de datos del producto (ver `copy.md`). Si no los tienes, un texto sobrio y descriptivo, nunca otro eslogan.
-- No rompas comportamiento: si quitas un skeleton, que siga habiendo estado de carga; si quitas un toast, que el feedback siga llegando por otro lado.
-
-### 8. Verificar
-- Vuelve a pasar el escáner sobre lo tocado y compara los recuentos.
-- Repite las pruebas de `claridad.md` § 8 sobre las capturas de lo cambiado (como mucho 2–3 rondas en total).
-- Ejecuta lint, typecheck y tests del proyecto (mira los scripts en `package.json`). Si alguno falla, dilo con el error.
-- Si hay forma de ver la UI (servidor de desarrollo, simulador, capturas), úsala, también con el texto grande y el tema oscuro si el proyecto lo tiene. En web, mírala también a 1920 px de ancho y no solo a 1280: Playwright abre a 1280 × 720 por defecto, justo el ancho de `max-w-7xl`, y a ese tamaño una pantalla encajonada parece correcta. Si no hay forma de verla, dilo en vez de dar por buena la parte visual.
-- Cierra con: qué se quitó, qué se sustituyó, qué se corrigió, qué se dejó a propósito y qué queda pendiente de decisión del usuario.
-
-## Reglas comunes a web y móvil
-
-### Movimiento
-- **Solo cuando comunica**, sin animación en lo que se hace cientos de veces al día, nunca `ease-in`, ≤ 300 ms, solo `transform`/`opacity` y respetando reducir movimiento. Cómo hacerlo y revisarlo: las skills de animación de Emil (`~/.claude/skills/global/emil.md`).
-
-### Velocidad percibida
-- **Límites de respuesta** (Miller 1968, Card 1991, NN/g): hasta 0,1 s se siente instantáneo, hasta 1 s no rompe el hilo, a partir de 10 s pide barra de progreso. Superhuman apunta a menos de 100 ms por acción y lo mide como *porcentaje de eventos bajo 100 ms*, no con percentiles.
-- **Interfaz optimista:** pinta el resultado al instante y revierte si falla (el like de Instagram). **Excepción:** recursos escasos que el servidor puede rechazar (una plaza, un pago, stock). Ahí se muestra estado pendiente o se reserva el recurso en el servidor.
-- **Trabajo anticipado:** Instagram subía la foto mientras el usuario escribía el pie de foto (Mike Krieger, 2011). Precarga lo probable.
-- **Datos en local y sincronización detrás:** Linear guarda una copia del espacio de trabajo en el navegador y nunca enseña pantallas de carga; «si la tinta saliera un segundo después, el bolígrafo no serviría» (`fuentes/equipos/guia.md` § 3).
-- **Indicadores de carga anti-parpadeo:** no los muestres antes de ~150–300 ms y, una vez visibles, mantenlos al menos ~300–500 ms.
-- **Skeleton solo si la carga es perceptible y reproduce el contenido final exacto** (evita saltos de layout). No acorta la espera percibida: en el test de Viget quedó peor que el spinner. Con datos locales que cargan al instante, sobra.
-
-### Feedback, copy y errores
-- **Deshacer mejor que confirmar:** los diálogos se aceptan por costumbre y no protegen (Aza Raskin, 2007; Gmail). Deja el diálogo solo para lo irreversible y grave.
-- **Toast solo para lo que no se ve en la vista** (guardado en segundo plano, deshacer). Los errores de validación van junto al campo, y confirmar un cambio que ya se ve sobra.
-- **Botones con verbo y objeto:** "Cancelar reserva", "Eliminar socio"; nunca "OK", "Sí" ni "Confirmar". Etiquetas y títulos en voz activa y cortos. Monzo pone un máximo de 3 palabras en botones.
-- **Mínimo texto en la UI, solo lo estrictamente necesario.** Cada palabra tiene que ganarse su sitio: si quitarla no cambia lo que el usuario entiende o puede hacer, se quita. No escribas por tu cuenta:
-  - Títulos de pantalla que repiten la pestaña o la ruta ("Inicio", "Perfil", "Ajustes" encima de la pantalla "Inicio", "Perfil", "Ajustes"). La barra de navegación ya dice dónde estás.
-  - Numeración decorativa ("01", "02", "03") en secciones, tarjetas, pasos o listas. Solo se numera si el orden importa al usuario (pasos de un proceso).
-  - Subtítulos, eyebrows, descripciones o frases de ayuda que explican lo evidente.
-  - Etiquetas junto a un icono que ya se entiende, ni saludos, eslóganes o relleno.
-  Ante la duda, no lo escribas; si ya existe, bórralo en vez de reformularlo. Si el usuario no lo ha pedido o el diseño de referencia no lo trae, no se inventa texto.
-  Si una pantalla necesita ese texto para entenderse, el fallo está en la estructura (orden, agrupación, jerarquía o el nombre del control): se arregla eso y después se quita el texto. Se queda solo el que da información que el diseño no puede mostrar: el formato de un campo, la consecuencia de una acción, por qué falló algo o la etiqueta de un icono que no es estándar.
-- **Los errores dicen qué pasó y cómo arreglarlo**, y si se puede ofrecen el botón que lo arregla (Shopify Polaris, Vercel).
-- **Estados vacíos que enseñan:** explican qué va a haber ahí y llevan directos a la acción que lo llena (NN/g). Nunca ocultes una sección por estar vacía.
-- Marcas de IA en el texto (vocabulario, tríadas, em dashes, saludos con emoji): `copy.md`.
-
-### Medidas: una escala y el mismo valor para el mismo papel
-- **Ninguna medida suelta.** Espaciados (padding, margin, gap), radios, alturas de control, tamaños de icono y de letra, grosores de borde y sombras salen de la escala del proyecto, nunca de un valor a ojo (13, 14, 18, 22 px). Si el proyecto no tiene escala, base 4: 4, 8, 12, 16, 24, 32, 48, 64. Material alinea los componentes a 8 dp y los iconos y el texto a 4 dp; Atlassian usa base 8 px y pide tokens en lugar de píxeles; Carbon: salirse de la escala "should be avoided whenever possible".
-- **Pasos que se distinguen:** dos valores contiguos de la escala se separan al menos un 25 % (Refactoring UI). 14 y 16 no son dos decisiones distintas; uno de los dos está mal.
-- **El mismo papel, el mismo valor, en toda la app:** el margen lateral de las pantallas, el relleno de las tarjetas, la separación entre secciones, entre campos y entre etiqueta y campo son siempre los mismos. Si una tarjeta lleva 16 de relleno y otra del mismo tipo 20, hay que igualarlas.
-- **Igual no es uniforme:** la diferencia de espacio es lo que agrupa (más entre grupos que dentro, `claridad.md` § 3). Lo que se fija es el valor de cada nivel (dentro de un grupo, entre grupos, entre secciones), y ese valor se repite en todas las pantallas.
-- **Radios: pocos y por tipo de elemento.** Dos o tres valores más la cápsula. Todos los botones con el mismo radio, todos los inputs con el mismo, todas las tarjetas con el mismo; un botón y un input que van juntos comparten radio y altura. Material 3 asigna a cada componente un nivel de su escala de radios y Radix Themes deriva todos de un solo ajuste. Cápsula o círculo solo donde la forma significa algo (avatar, chip, toggle; `slop.md` § 3).
-- **Esquinas concéntricas:** radio interior = radio exterior − relleno. El hijo nunca tiene más radio que el padre (Apple WWDC25, Vercel).
-- **Alturas e iconos en tamaños fijos:** los controles que comparten fila (botón, input, select) miden lo mismo, y los iconos van en 2–3 tamaños (p. ej. 16, 20, 24) según el texto al que acompañan.
-- **La única excepción es el ajuste óptico** de ±1 px cuando la geometría no coincide con lo que se percibe (`web.md` § 7). Es una corrección puntual, no un paso nuevo de la escala.
-- **Se comprueba con inventario, no a ojo:** lista los valores distintos de cada propiedad en lo que se revisa (`p-*`, `gap-*`, `rounded-*` y valores arbitrarios `[13px]` en Tailwind; `padding`, `margin`, `gap`, `borderRadius`, `height` en estilos). Cada valor fuera de la escala, o distinto para el mismo papel, es un **Corregir**. Si la escala no existe, se crea en el archivo de tokens (paso 7) en vez de arreglar valor a valor.
-
-### Tipografía y color
-- **Cifras tabulares** en números que cambian o se comparan; **color con significado fijo** y nunca como único portador de información. El resto (escala, interlineado, paleta, modo oscuro): skill `diseno-web`.
-
-### Accesibilidad base (WCAG 2.2 AA es la referencia legal)
-- Contraste 4.5:1 en texto y 3:1 en iconos, bordes de controles y anillo de foco.
-- Todo lo que se hace con un gesto o arrastre tiene alternativa con un toque o clic (WCAG 2.5.7).
-- Se puede pegar en todos los campos, incluidos contraseña y códigos de verificación (WCAG 3.3.8).
-- El placeholder nunca sustituye a la etiqueta.
-- **Espectro de personas** (Microsoft): una misma limitación puede ser permanente, temporal o de la situación. Diseñar para una mano sirve a quien tiene un brazo, a quien lleva un yeso y a quien sujeta algo.
-- **Necesidades que cambian a mitad de tarea:** dentro de un mismo grupo hay necesidades distintas y cambian sobre la marcha (T-Mobile: tres modos conmutables sin salir de la llamada y respuestas rápidas de un toque). Modo oscuro no es invertir: parejas de texto y fondo que aguanten en ambos. «Trata los bordes de tu público como si fueran el centro» (`fuentes/equipos/guia.md` § 12).
-- **Nada de «versión accesible» aparte:** las mismas tareas para todos, por caminos distintos; mejor que los componentes traigan de serie contraste y zona táctil para que nadie tenga que elegir entre accesibilidad y la siguiente función (Google, Material; `fuentes/equipos/guia.md` § 9).
-
-## Qué no hacer
-
-- No borres a ciegas todo lo que marque el escáner. Un `rounded-full` en un avatar o un `grid-cols-3` en un calendario no son slop.
-- No metas una técnica solo porque aparece aquí. Si no resuelve un problema de este usuario en esta pantalla, sobra.
-- No impongas una estética nueva que el proyecto no ha pedido. Esta skill aplica técnica y quita ruido dentro de las decisiones del producto; no es un rediseño.
-- No sustituyas un cliché por el "anti-cliché" de moda (crema + serif, brutalismo, bento, grano/noise, lift con spring) salvo que encaje con la marca.
-- No reescribas copy de negocio (precios, textos legales, nombres de planes) sin preguntar.
+- **Cambiar un cliché por otro:** crema con serif, bento, grano o «lift con spring» también son plantilla. La salida está en la marca, el contenido y los usuarios.
+- **Meter una técnica porque aparece aquí.** Un ⌘K o un skeleton por inercia empeoran el producto.
+- **Borrar todo lo que marca el escáner.** Un `rounded-full` en un avatar o un `grid-cols-3` en un calendario están bien.
+- **Romper algo al limpiar:** si se quita un skeleton o un toast, la carga y el aviso tienen que llegar por otro lado.
+- **Valores sueltos.** Si falta un token se crea en su archivo. Los colores, fuentes y radios son los del proyecto.
+- **Usar una API de memoria.** Las de Expo, React Native, iOS o el navegador cambian: mira la versión instalada.

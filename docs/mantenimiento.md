@@ -10,9 +10,9 @@ Para quien edita las skills. Para usarlas, basta con el [README](../README.md).
 - **Qué temas junta una pasada de UX:** solo en `ux-craft`.
 - Claude Code lee las skills en carpeta plana (`<nombre>/SKILL.md`), así que no se agrupan en subcarpetas.
 
-## Control automático (`global/arnes.py`)
+## Avisos automáticos (`global/arnes.py`)
 
-- `aviso` (hook `UserPromptSubmit`) clasifica el mensaje y dice qué leer. `comprobar` (hook `Stop`) devuelve la respuesta una sola vez si falta la estrategia, NN/g o los referentes. No actúa fuera de un proyecto ni cuando el agente está haciendo sus preguntas previas.
+- `aviso` (hook `UserPromptSubmit`) clasifica el mensaje y dice qué leer. `comprobar` (hook `Stop`) solo pone al día las capturas compartidas. Hasta el 22/12/2026 devolvía la respuesta si faltaba leer algo; se quitó porque obligar a pasos encarece y resta flexibilidad.
 - `python3 global/arnes.py historial` clasifica tus mensajes anteriores: sirve para ver qué cambia al tocar sus expresiones. Se queda en tu máquina.
 
 ## Comprobaciones
@@ -24,17 +24,22 @@ claude plugin validate ~/.claude/skills    # formato de todas las skills
 
 ## Cómo escribir o tocar una skill
 
-Según la guía oficial de Anthropic (*Skill authoring best practices* y la página de skills de Claude Code), comprobada el 07/12/2026:
+Según Anthropic, a 22/12/2026: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [The new rules of context engineering](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) y [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/).
 
-- **`description`:** lo que hace y cuándo usarla, con las palabras que diría el usuario al principio (se corta por el final). Máximo 1.024 caracteres; aquí, mejor ≤ 700. Sin listas de autores ni de empresas: no ayudan a activarla y se pagan en cada turno. Acaba con «No: tema (skill)» para las vecinas con las que se confunde.
-- **Cuerpo:** SKILL.md por debajo de 500 líneas, con lo crítico arriba (tras compactar solo se conservan sus primeros ~5.000 tokens). Cada consejo lleva su autor entre paréntesis: es el sitio del crédito.
-- **Referencias:** a un solo nivel desde SKILL.md y con una línea de cuándo leer cada una. Un archivo de más de 100 líneas lleva `## Índice` al principio (el agente a veces lee solo el principio).
-- **Sin repetir:** un consejo vive en una skill; las demás remiten con `skill § N «Título»`. Al renumerar secciones, buscar quién las cita: `rg "§ N «"`.
-- **Al añadir, quitar o renombrar una skill:** su `description`, la tabla del README y, si es de diseño, la línea de capas de tu `~/.claude/CLAUDE.md`.
+- **Objetivo, motivo y cuándo está terminado**, no cada paso. Los pasos se escriben si el orden importa.
+- **Solo lo que Claude no haría por su cuenta:** opiniones propias, fallos ya vistos, scripts. Lo que ya sabe sobra.
+- **Ojo, son skills de diseño:** lo que Anthropic midió al recortar fue programar. Se recortan los pasos y las repeticiones, no el criterio, los ejemplos concretos ni la lista de tópicos: su propia skill `frontend-design` es casi toda criterio.
+- **Sin «nunca», «siempre», «importante» ni mayúsculas:** los modelos actuales los aplican de más. Una frase normal que diga cuándo vale y por qué. Lo que no se pueda incumplir va en un hook (`global/arnes.py`).
+- **Sin rituales** de «compruébalo otra vez»: una comprobación al final, con criterio claro.
+- **Una cosa, en un sitio.** Las demás remiten con `skill § N`. Al renumerar, `rg "§ N"`.
+- **`description`:** qué hace y cuándo usarla, con las palabras del usuario al principio; acaba con «No: tema (skill)» para las vecinas. Se paga en cada turno: aquí, unos 450 caracteres.
+- **`SKILL.md`:** corto. Los consejos, en `references/`, a un solo nivel y repartidos por temas en `global/temas.tsv`; más de 100 líneas, con índice.
+- **Después de un cambio**, el mismo encargo real antes y después, en sesiones nuevas: `claude -p`. `/doctor prompt-audit` busca instrucciones anticuadas.
+- **Al añadir, quitar o renombrar una skill:** su `description`, la tabla del README y, si es de diseño, la tabla de `global/CLAUDE.md`.
 
 ## Fuentes (`fuentes/`, no son skills)
 
-Guías originales de cada autor, de las que salen las skills de tema. Sirven para comprobar de dónde viene un consejo; no se cargan solas. **Excepción:** `equipos/` y `ycreview/` se leen en cada pasada de UX, siempre por secciones (su índice dice cuáles según el trabajo).
+Guías originales de cada autor, de las que salen los `references/criterio.md` de las skills de tema. Sirven para comprobar de dónde viene un consejo; no se cargan solas. **Excepción:** `equipos/` y `ycreview/` se leen en cada pasada de UX, siempre por secciones (su índice dice cuáles según el trabajo).
 
 | Carpeta | Autor | Alimenta a |
 |---|---|---|
@@ -54,7 +59,7 @@ Movidas a su skill: casos de Crawford → `conversion/references/casos-crawford.
 
 **Consejos por tema (`global/temas.tsv` + `global/tema.py`):** cada sección con consejos de cualquier skill, guía de `fuentes/`, anexo o skill de Emil está asignada a uno o más temas (`micro`, `conversion`, `hero`, `tablas`…). `tema.py <tema>` junta todo lo de ese tema en partes que se leen enteras; la regla «Consejos por tema» de `CLAUDE.md` obliga a usarlo. `tema.py huecos` lista las secciones sin tema y las reglas que ya no casan: lo pasa el hook de commit (`.githooks/pre-commit`; en otra máquina, `git config core.hooksPath .githooks`), así que **una sección nueva no entra sin su fila en `temas.tsv`**. Probado el 19/12/2026 en sesiones nuevas: 10/10 con Sonnet y 4/4 con Opus usaron el tema esperado y leyeron todas las partes enteras. El hook `global/arnes.py aviso` manda juntar los temas y cargar `ux-craft` cuando el mensaje pide trabajo de UI/UX.
 
-**Consejo nuevo de un autor:** se añade en su guía de `fuentes/` y, resumido con su autor entre paréntesis, en la skill del tema. Un autor nuevo no crea una skill: se reparte por temas.
+**Consejo nuevo de un autor:** se añade en su guía de `fuentes/` y, resumido con su autor entre paréntesis, en el `references/criterio.md` del tema. Un autor nuevo no crea una skill: se reparte por temas.
 
 **Buscar vídeos nuevos** (última revisión: 19/12/2026, hasta los publicados el 17/12): `yt-dlp` reciente en un venv (el del sistema no lista canales) con `--flat-playlist --print '%(id)s|%(title)s' https://www.youtube.com/@<canal>/videos` y comparar los IDs con `fuentes/<autor>/` (por los 4 primeros caracteres); fecha con `--js-runtimes node --print '%(upload_date)s'`; subtítulos con `youtube-transcript-api`. Kole Jain y Tim Gabe no guardan todos los IDs: comparar por fecha de publicación. Vistos y no leídos a propósito: anuncios de Mobbin (a1DB, 9NeX), tutoriales de Figma de UX Peak, Tim Gabe (29 sin subtítulos en su día) y de YC «How To Design In The Agent Era» (P06R) y Susan Kare (YEvL), de agosto.
 

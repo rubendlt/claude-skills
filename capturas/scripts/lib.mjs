@@ -1,10 +1,11 @@
 // Piezas comunes de shots.mjs y variantes.mjs: buscar Playwright, abrir navegadores, arrancar el servidor
 // del proyecto, quitar el banner de cookies y cargar las imágenes diferidas.
 import { createRequire } from "node:module";
-import { readdirSync, existsSync } from "node:fs";
+import { readdirSync, existsSync, readlinkSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { homedir, platform } from "node:os";
 import { execSync, spawn } from "node:child_process";
+import { createServer } from "node:net";
 
 const H = homedir();
 const MAC = platform() === "darwin";
@@ -31,7 +32,8 @@ export function browserPool(pw) {
       if (name === "chromium") {
         const cache = process.env.PLAYWRIGHT_BROWSERS_PATH || (MAC ? join(H, "Library/Caches/ms-playwright") : join(H, ".cache/ms-playwright"));
         const exe = existsSync(cache) && readdirSync(cache).filter((d) => /^chromium-\d+$/.test(d)).sort().reverse()
-          .map((d) => join(cache, d, "chrome-linux64/chrome")).find(existsSync);
+          
+          .flatMap((d) => ["chrome-linux64/chrome", "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing", "chrome-mac/Chromium.app/Contents/MacOS/Chromium"].map((r) => join(cache, d, r))).find(existsSync);
         if (!exe) throw new Error("Sin Chromium: npx -y playwright install chromium");
         browsers[name] = await pw.chromium.launch({ executablePath: exe });
       } else {
@@ -45,20 +47,63 @@ export function browserPool(pw) {
   return { get, closeAll };
 }
 
-/** Devuelve el proceso del servidor si hubo que arrancarlo (para matarlo al acabar), o undefined. */
-export async function ensureServer(cfg, root) {
+/** Puertos abiertos y la carpeta del proceso que los abrió, o null si el sistema no lo dice. */
+function puertos() {
+  const sh = (c) => execSync(c, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  try {
+    if (!MAC) return sh("ss -ltnpH").split("\n").flatMap((l) => {
+      const port = l.match(/:(\d+)\s+\S+:\*/)?.[1];
+      return [...l.matchAll(/pid=(\d+)/g)].flatMap(([, pid]) => { try { return [{ port: +port, cwd: readlinkSync(`/proc/${pid}/cwd`) }]; } catch { return []; } });
+    });
+    const out = []; let pid;
+    for (const l of sh("lsof -nP -iTCP -sTCP:LISTEN -Fpn").split("\n")) {
+      if (l[0] === "p") pid = l.slice(1);
+      else if (l[0] === "n") out.push({ pid, port: +l.split(":").pop() });
+    }
+    const cwd = {};
+    for (const p of new Set(out.map((o) => o.pid))) cwd[p] = sh(`lsof -a -d cwd -p ${p} -Fn`).split("\n").find((l) => l[0] === "n")?.slice(1);
+    return out.map((o) => ({ port: o.port, cwd: cwd[o.pid] })).filter((o) => o.cwd);
+  } catch { return null; }
+}
+
+const responde = async (base, ruta = "/") => {
+  try { const r = await fetch(base + ruta, { signal: AbortSignal.timeout(20000) }); return r.status < 400 && /html/.test(r.headers.get("content-type") ?? ""); } catch { return false; }
+};
+const libre = () => new Promise((ok) => { const s = createServer().listen(0, () => { const { port } = s.address(); s.close(() => ok(port)); }); });
+
+/**
+ * Servidor de ESTE proyecto: { base, server }. `server` solo si hubo que arrancarlo (para pararlo al acabar).
+ * Varios proyectos comparten el puerto 3000, así que se mira de qué carpeta es el proceso antes de fiarse.
+ * Con `soloAbierto`, devuelve null si no hay ninguno abierto en vez de arrancarlo.
+ */
+export async function ensureServer(cfg, root, { soloAbierto = false } = {}) {
   const base = (cfg.baseUrl ?? "http://localhost:3000").replace(/\/$/, "");
-  const up = async () => { try { const r = await fetch(base, { signal: AbortSignal.timeout(3000) }); return r.status < 500; } catch { return false; } };
-  if (await up()) return { base };
+  const url = new URL(base), ruta = (cfg.pages?.find((p) => p.key) ?? cfg.pages?.[0])?.path ?? "/";
+  if (!/^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(url.hostname)) return { base };
+  const dir = realpathSync(root), pref = +url.port || 80;
+  const buscar = async () => {
+    const lista = puertos();
+    if (!lista?.length) return (await responde(base, ruta)) ? base : null; // el sistema no dice de quién es
+    const mios = [...new Set(lista.filter((o) => o.cwd === dir || o.cwd.startsWith(dir + "/")).map((o) => o.port))].sort((a, b) => (b === pref) - (a === pref));
+    for (const p of mios) { const b = `${url.protocol}//localhost:${p}`; if (await responde(b, ruta)) return b; }
+    // Un servidor lanzado desde otra carpeta (Docker, shopify) solo vale si no se sabe de quién es el puerto.
+    return !lista.some((o) => o.port === pref) && (await responde(base, ruta)) ? base : null;
+  };
+  const ya = await buscar();
+  if (ya) return { base: ya };
+  if (soloAbierto) return null;
   if (!cfg.start) die(`${base} no responde y shots.config.json no tiene "start". Arranca el servidor y repite.`);
-  console.log(`Arrancando: ${cfg.start}`);
-  const server = spawn(cfg.start, { cwd: root, shell: true, stdio: "ignore", detached: true });
+  const ocupado = puertos()?.some((o) => o.port === pref);
+  const port = ocupado ? await libre() : pref;
+  console.log(`Arrancando: ${cfg.start}${ocupado ? ` (el puerto ${pref} es de otro proyecto; uso otro)` : ""}`);
+  const server = spawn(cfg.start, { cwd: root, shell: true, stdio: "ignore", detached: true, env: { ...process.env, PORT: String(port) } });
+  const parar = () => { try { process.kill(-server.pid); } catch {} };
+  for (const s of ["SIGINT", "SIGTERM"]) process.once(s, () => { parar(); process.exit(1); });
   const t0 = Date.now();
-  while (!(await up())) {
-    if (Date.now() - t0 > 180000) { process.kill(-server.pid); die(`${base} no respondió en 3 min.`); }
-    await new Promise((r) => setTimeout(r, 1000));
+  for (let b; ; await new Promise((r) => setTimeout(r, 1000))) {
+    if ((b = await buscar())) return { base: b, server };
+    if (Date.now() - t0 > 180000) { parar(); die(`El servidor del proyecto no respondió en 3 min (${cfg.start}).`); }
   }
-  return { base, server };
 }
 
 export const hideCss = (cfg) => "nextjs-portal, [data-nextjs-toast], #vite-error-overlay, #__next-build-watcher { display: none !important; }"

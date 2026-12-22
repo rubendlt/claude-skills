@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect package manager
+        id: pm
+        run: |
+          if [ -f "pnpm-lock.yaml" ]; then echo "manager=pnpm" >> $GITHUB_OUTPUT
+          elif [ -f "bun.lock" ] || [ -f "bun.lockb" ]; then echo "manager=bun" >> $GITHUB_OUTPUT
+          else echo "manager=npm" >> $GITHUB_OUTPUT
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: ${{ steps.pm.outputs.manager == 'npm' && 'npm' || '' }}
+
+      - name: Setup pnpm
+        if: steps.pm.outputs.manager == 'pnpm'
+        uses: pnpm/action-setup@v3
+        with:
+          version: latest
+
+      - name: Install dependencies
+        run: |
+          if [ "${{ steps.pm.outputs.manager }}" = "pnpm" ]; then pnpm install --frozen-lockfile
+          elif [ "${{ steps.pm.outputs.manager }}" = "bun" ]; then bun install --frozen-lockfile
+          else npm ci
+          fi
+
+      - name: Lint
+        run: |
+          if [ "${{ steps.pm.outputs.manager }}" = "pnpm" ]; then pnpm lint
+          elif [ "${{ steps.pm.outputs.manager }}" = "bun" ]; then bun run lint
+          else npm run lint
+          fi
+
+      - name: TypeScript check
+        if: ${{ hashFiles('tsconfig.json') != '' }}
+        run: |
+          if [ "${{ steps.pm.outputs.manager }}" = "pnpm" ]; then pnpm exec tsc --noEmit
+          elif [ "${{ steps.pm.outputs.manager }}" = "bun" ]; then bunx tsc --noEmit
+          else npx tsc --noEmit
+          fi
+
+      - name: Install Playwright browsers
+        run: npx playwright install chromium --with-deps
+
+      - name: Run smoke tests
+        run: |
+          if [ "${{ steps.pm.outputs.manager }}" = "pnpm" ]; then pnpm test:e2e:smoke
+          elif [ "${{ steps.pm.outputs.manager }}" = "bun" ]; then bun run test:e2e:smoke
+          else npm run test:e2e:smoke
+          fi
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/report/
+          retention-days: 7

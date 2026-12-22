@@ -7,6 +7,7 @@ Tú cuentas qué quieres hacer. El agente lee la estrategia de tu proyecto, cons
 - [Cómo se usa](#cómo-se-usa)
 - [Cómo funciona](#cómo-funciona)
 - [Instalación](#instalación)
+- [Tu configuración en varios equipos](#tu-configuración-en-varios-equipos)
 - [Las skills](#las-skills)
 - [Problemas frecuentes](#problemas-frecuentes)
 - [Estructura del repositorio](#estructura-del-repositorio)
@@ -52,13 +53,15 @@ flowchart TD
     H -- Construir --> I[Construye y revisa en capturas]
 ```
 
-**Los avisos son automáticos.** Un script (`global/arnes.py`) reconoce los mensajes de diseño y le recuerda al agente qué leer. Al terminar, si respondió sin consultar la estrategia, NN/g o los referentes, le devuelve la respuesta una vez para que la complete. Funciona con expresiones en español, así que puede no reconocer algún mensaje: en ese caso, escribe `/investigar` delante.
+**Los avisos son automáticos.** Un script (`global/arnes.py`) reconoce los mensajes de diseño y le recuerda al agente qué leer. Es un aviso, no un bloqueo: decide el agente.
 
 **Cuando las fuentes no coinciden**, manda este orden:
 
 1. Tu proyecto: estrategia, público y marca.
 2. La evidencia: NN/g y las normas de Apple, Material y GOV.UK.
 3. El criterio de diseñadores, que se marca como criterio.
+
+**Las capturas de tu proyecto se comparten.** Hay una por pantalla en `.shots/`. Cuando un agente cambia algo que se ve en ella, se rehace al terminar y sustituye a la anterior (con el servidor de desarrollo abierto; si no, la rehace el siguiente que la necesite). Para prepararlo: `/capturas init`.
 
 Lo que decidiste hace tiempo cuenta como contexto, no como regla: si vuelves a preguntar, se vuelve a investigar.
 
@@ -100,7 +103,33 @@ git -C ~/.claude/skills pull --recurse-submodules && python3 ~/.claude/skills/in
 
 ### Desinstalar
 
-Borra `~/.claude/skills`, la línea `@~/.claude/skills/global/CLAUDE.md` de `~/.claude/CLAUDE.md` y los dos hooks con `arnes.py` de `~/.claude/settings.json`.
+Borra `~/.claude/skills`, la línea `@~/.claude/skills/global/CLAUDE.md` de `~/.claude/CLAUDE.md` y los tres hooks con `arnes.py` de `~/.claude/settings.json`.
+
+## Tu configuración en varios equipos
+
+Además de las skills, el repositorio guarda en `mi-claude/` la configuración personal del autor: instrucciones, plantilla de `CLAUDE.md`, hooks, reglas, agentes y ajustes. **El instalador normal no la aplica.** Si quieres usar la tuya, haz un fork y cambia esos archivos.
+
+| Quieres… | Dile al agente |
+|---|---|
+| Traer los últimos cambios a este equipo | «Actualiza mi Claude» |
+| Llevar al repositorio lo que has cambiado aquí | «Guarda mi Claude» |
+| Montarlo en un equipo nuevo | El mensaje de «Equipo nuevo», abajo |
+
+La memoria, las sesiones, el modelo, los permisos concedidos y los conectores se quedan en cada equipo. Lo propio de uno va en su `~/.claude/CLAUDE.md`, debajo de la línea que importa lo común.
+
+### Equipo nuevo
+
+El repositorio es privado, así que ese equipo necesita entrar en GitHub con una cuenta que tenga acceso. Pega esto en Claude Code:
+
+> Monta mi Claude: clona el repositorio privado https://github.com/rubendlt/claude-skills en `~/.claude/skills` y sigue el apartado «Equipo nuevo» de su README. Si ya existe esa carpeta, muévela antes a `~/.claude/skills-antes`, sin borrarla. Si GitHub no te da acceso, instala `gh` y pídeme que ejecute `! gh auth login`.
+
+Pasos para el agente, con el repositorio ya en `~/.claude/skills`:
+
+1. **Herramientas:** hacen falta `git`, `python3` (3.9 o más), `node`, `jq`, `bat`, `rg`, `fd`, `sd` y `eza`. En Mac: `brew install node jq bat ripgrep fd sd eza`, solo las que falten. Si no hay Homebrew o el equipo no deja instalar, di cuáles faltan y sigue.
+2. **Aplicar:** `python3 ~/.claude/skills/mi-claude/sincronizar.py actualiza --primera-vez`. Tarda unos minutos: descarga las guías y el navegador, guarda copia de lo que cambia en `~/.claude/backups/` y conserva los permisos y ajustes propios del equipo. Se puede repetir si algo falla.
+3. **Skills que ya había:** si existe `skills-antes`, copia de ahí las que no estén en el repositorio y añade sus carpetas a `.git/info/exclude`, para que no se suban.
+4. **Instrucciones que ya había:** lee `~/.claude/CLAUDE.md`. Si debajo de la línea importada queda algo que repite o contradice lo común, propón quitarlo.
+5. **Comprobar:** `sincronizar.py estado` dice que no hay cambios. Pide que se abra una sesión nueva.
 
 ## Las skills
 
@@ -121,7 +150,8 @@ Se cargan solas según lo que pidas. También puedes llamarlas por su nombre, co
 | | `maya` | Cuánto innovar sin que el usuario se pierda |
 | **Evidencia** | `nng` | Artículos de Nielsen Norman Group: índice y resúmenes |
 | | `normas` | Compara Apple HIG, Material 3 y GOV.UK (`hig`, `m3`, `govuk`) |
-| **Herramientas** | `capturas` | Ver tu web o app, y comparar antes y después |
+| **Herramientas** | `capturas` | Una captura de cada pantalla de tu web o app, compartida por todos los agentes; antes y después |
+| | `mi-claude` | Llevar tu configuración de un equipo a otro |
 
 Además incluye las [skills de Emil Kowalski](https://github.com/emilkowalski/skills) para animación, gestos y pulido de componentes. El agente las consulta cuando tocan, según `global/emil.md`.
 
@@ -163,6 +193,7 @@ nng/fichas/          Resúmenes de artículos de NN/g ya leídos
 global/              Reglas del flujo, control automático e índice de consejos por tema
 fuentes/             Guías por autor de las que salen los consejos
 vendor/emil/         Skills de Emil Kowalski (submódulo)
+mi-claude/           Configuración personal del autor: instrucciones, plantilla, hooks, reglas y ajustes
 docs/                Mantenimiento
 instalar.py          Instalador
 ```

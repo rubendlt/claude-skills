@@ -1,6 +1,6 @@
 # Copy: marcas de IA en el texto de interfaz
 
-Aplica además las reglas de **Feedback, copy y errores** de `SKILL.md` (mínimo texto, botones con verbo y objeto, errores que dicen cómo arreglarse, estados vacíos que enseñan). Aquí está lo que delata a un texto escrito por IA.
+Aplica además las reglas de **Feedback, copy y errores** de `reglas.md` (mínimo texto, botones con verbo y objeto, errores que dicen cómo arreglarse, estados vacíos que enseñan). Aquí está lo que delata a un texto escrito por IA.
 
 El copy delata tanto como el color. El problema de fondo es el mismo: frases gramaticalmente correctas que valdrían para cualquier producto. **Prueba rápida: si cambias el nombre del producto por el de un competidor y la frase sigue funcionando, es slop.**
 
@@ -28,13 +28,13 @@ El copy delata tanto como el color. El problema de fondo es el mismo: frases gra
 ## Qué hacer
 
 1. **Decir algo que solo este producto puede decir.** Con datos: nombres reales de clases, horarios, cifras reales, el nombre del sitio. "Reserva tu plaza en HIIT de las 18:00" en vez de "Potencia tu entrenamiento".
-2. **Botones, errores y estados vacíos con las reglas de `SKILL.md`.** Ejemplos: "Reservar clase" en vez de "Continuar"; "No hay conexión. Tus cambios se guardarán cuando vuelvas a tenerla." en vez de "Oops! Algo salió mal"; "Aún no has reservado ninguna clase esta semana. Ver horario →" en vez de "Nothing here yet!".
+2. **Botones, errores y estados vacíos con las de `reglas.md`.** Ejemplos: "Reservar clase" en vez de "Continuar"; "No hay conexión. Tus cambios se guardarán cuando vuelvas a tenerla." en vez de "Oops! Algo salió mal"; "Aún no has reservado ninguna clase esta semana. Ver horario →" en vez de "Nothing here yet!".
 3. **Sentence case** en español para títulos y botones.
 4. **Ritmo variado:** no todas las descripciones con la misma longitud y estructura.
 5. **Si no hay datos reales para escribir algo específico**, deja un texto sobrio y descriptivo y señálalo como pendiente. Es mejor "Clases" que "Descubre clases que transformarán tu rutina".
 6. **Ante la duda, borra en vez de reformular.** Un subtítulo genérico no se arregla reescribiéndolo mejor: se quita.
 7. **Cuatro cambios pequeños (Apple, WWDC25; `fuentes/apple/guia.md` § 21):** fuera «simplemente», «rápidamente», «fácilmente», que dan por hecho el contexto del usuario; fuera «¡Ups!», «Lo sentimos» y la exclamación cuando algo va mal; juntar título y cuerpo que dicen lo mismo («Pedido retrasado 10 minutos»); y el porqué delante: «Para recibir avisos de tu reserva, añade tu teléfono».
-8. **Lista de términos** del proyecto (palabra que se usa · las que no · definición), botones incluidos, para que una misma acción tenga siempre el mismo nombre (Apple, WWDC25).
+8. **Lista de términos** del proyecto (palabra que se usa · las que no · definición), botones incluidos, para que una misma acción tenga el mismo nombre (Apple, WWDC25).
 9. **Alertas:** el título pregunta nombrando el objeto y los botones se entienden solos: «¿Cancelar suscripción Platinum?» → «Cancelar suscripción» / «Mantener suscripción». Ojo con «Cancelar» cuando la acción es cancelar algo (Apple, WWDC22).
 10. **Tono según el momento sin perder la voz:** en un aviso serio, claridad al máximo con las cifras exactas; en un logro, más cercanía y ahí sí una exclamación (Apple, WWDC24). Leerlo en voz alta.
 11. **Nombres de funciones y etiquetas (Apple, WWDC26; `fuentes/apple/guia.md` § 24):** que encaje con los nombres de alrededor, que prometa lo que da y que aguante traducido. Donde hay dinero o confianza, la palabra estándar gana a la ingeniosa («Saldo», no «Poder de gasto», que además juzga cuando es bajo); planes con nombre creativo obligan a explicarlos. Nombrar lo que hace por la persona, no la tecnología («Diálogo mejorado», no «Aislar voces»). Prueba: meterlo en una frase dicha a un amigo.

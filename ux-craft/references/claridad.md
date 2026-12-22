@@ -37,9 +37,9 @@ Entre paréntesis va la fuente principal de cada regla; los enlaces están en `f
   - **Un solo primario por vista o sección** (GOV.UK, Material, Fluent, Carbon, Atlassian, Polaris; Apple admite dos). Cabecera, modal y panel lateral pueden tener el suyo.
   - Si hay más de dos acciones con la misma prioridad, ninguna es primaria (Fluent).
   - Si sobran botones, los menores van a un menú de desbordamiento. "Más" vale en una barra llena, no dentro del contenido.
-  - Lo destructivo nunca es el primario ni la acción por defecto de Intro, tampoco en su diálogo de confirmación, donde puede ir en rojo (Apple).
-  - Un botón activo nunca se parece al desactivado de otro.
-  - El primario va donde lo pone la plataforma, y siempre junto al contenido al que afecta.
+  - Lo destructivo no es el primario ni la acción por defecto de Intro, tampoco en su diálogo de confirmación, donde puede ir en rojo (Apple).
+  - Un botón activo no se parece al desactivado de otro.
+  - El primario va donde lo pone la plataforma, junto al contenido al que afecta.
 - **La acción principal se ve sin hacer scroll:** el 57 % del tiempo de visión ocurre por encima del pliegue (NN/g, escritorio).
 - **2–3 bordes de alineación**, no 6.
 - **Lo que orienta va en segundo plano:** barra lateral, cabeceras y metadatos más tenues que el contenido (Linear).
@@ -52,7 +52,7 @@ Entre paréntesis va la fuente principal de cada regla; los enlaces están en `f
 - **Caja o borde solo si el espacio no basta:** las cajas de más recargan y crean falsos finales que cortan el scroll (NN/g, Tufte).
 - **La sangría indica subordinación** (Apple).
 - **Un símbolo y un texto no comparten contenedor**, porque se leen como un solo botón (Apple).
-- **Lo que hace lo mismo se ve y se comporta igual.** Los controles, siempre coherentes; lo que se muestra en cada pantalla puede adaptarse al contexto (Getting Real).
+- **Lo que hace lo mismo se ve y se comporta igual.** Los controles, coherentes; lo que se muestra en cada pantalla puede adaptarse al contexto (Getting Real).
 - **Se agrupa por la tarea del usuario, no por la tecnología:** una sección "IA" no le dice nada a nadie (Intercom).
 
 ## 4. Escaneo y texto
@@ -65,9 +65,9 @@ Entre paréntesis va la fuente principal de cada regla; los enlaces están en `f
 - **Botones de 1 a 3 palabras**, verbo y objeto, sin cortar.
 - **Cifras en número:** "3 reservas".
 - **Frases de menos de 25 palabras**, empezando por el verbo y sin "puedes" ni "hay".
-- **Énfasis escaso:** negrita solo en lo que se escanea y nunca junto con cursiva; mayúsculas solo en etiquetas cortas.
+- **Énfasis escaso:** negrita solo en lo que se escanea y no junto con cursiva; mayúsculas solo en etiquetas cortas.
 - **Prueba de voz alta:** lo que suena raro dicho en voz alta está mal escrito (Apple).
-- Cuánto texto poner, errores y estados vacíos: `SKILL.md` § Feedback, copy y errores, y `copy.md`.
+- Cuánto texto poner, errores y estados vacíos: `reglas.md` § Feedback, copy y errores, y `copy.md`.
 
 ## 5. Legibilidad
 
@@ -96,8 +96,8 @@ Algo parece intuitivo si el usuario ya sabe lo que necesita para usarlo, o si se
 - **Clics sin pensar antes que pocos clics:** no se ahorra un paso a cambio de una elección ambigua (Krug).
 - **Divulgación progresiva de 2 niveles como mucho**, con un acceso que dice qué hay detrás ("Opciones de envío", no "Más"). Nada importante escondido y ningún desplegable dentro de otro.
 - **Nada en blanco sin pista:** un campo o una búsqueda vacíos llevan ejemplos. Una caja de chat vacía no es simple: traslada el trabajo al usuario (Nielsen).
-- **El gesto es un atajo, nunca la única vía** (Apple).
-- **Ayuda en contexto:** breve, junto a lo que explica, solo para quien aún no ha descubierto la función y de una en una. Desaparece al hacer la acción y nunca es promoción (Apple, Krug).
+- **El gesto es un atajo, no la única vía** (Apple).
+- **Ayuda en contexto:** breve, junto a lo que explica, solo para quien aún no ha descubierto la función y de una en una. Desaparece al hacer la acción y no es promoción (Apple, Krug).
 - **Valores por defecto con el caso más probable** (NN/g).
 - **Respuesta proporcional:** toda acción produce un cambio de estado visible; la confirmación explícita se reserva para lo importante (Apple).
 
@@ -125,7 +125,7 @@ Algo parece intuitivo si el usuario ya sabe lo que necesita para usarlo, o si se
 Quien escribió el código lee en él sus intenciones: la claridad se juzga sobre la pantalla renderizada, y la juzga otro. El revisor de IA también se equivoca (bastantes falsos positivos y mal criterio para la gravedad), así que sus hallazgos son hipótesis que hay que comprobar (Anthropic, Nielsen).
 
 1. **Capturas** a 1440 px, 1920 px y 390 px, con datos reales, en los estados normal, vacío, cargando y error. Si el cambio es de estilo o de sistema, en todas las vistas que lo usan (Linear).
-2. **Un subagente nuevo, sin el historial**, recibe solo las capturas, la pregunta y la acción principal de § 1 y las pruebas de abajo; ni el código ni el razonamiento. Devuelve cada hallazgo con su gravedad: bloquea la tarea, la entorpece o es cosmético. Si el cambio es grande, dos revisores, porque encuentran problemas distintos. Si la cuenta no usa subagentes (lo dice el `CLAUDE.md` global o la memoria), hazlo tú: abre solo las capturas, sin volver al código, y pasa las mismas pruebas.
+2. **Mirar solo las capturas**, con la pregunta y la acción principal de § 1 y las pruebas de abajo, sin volver al código. Cada hallazgo, con su gravedad: bloquea la tarea, la entorpece o es cosmético.
 3. **Pruebas:**
    - **Primer vistazo (1 s y 5 s):** ¿qué se ve primero y coincide con la pregunta de la pantalla? Para alguien que no conoce el producto, ¿de qué va la pantalla y qué se puede hacer en ella?
    - **Desenfoque de 5–10 px:** se siguen distinguiendo lo principal, lo secundario y los grupos.
@@ -147,4 +147,4 @@ Quien escribió el código lee en él sus intenciones: la claridad se juzga sobr
 - [ ] ¿Jerga interna, algo que haya que recordar o conceptos sin explicar? ¿Algo de uso diario escondido?
 - [ ] ¿Campos vacíos sin ejemplo? ¿Una X que no deja claro si se guarda?
 - [ ] ¿Tarjetas donde había que comparar? ¿Formulario en varias columnas?
-- [ ] ¿Revisado sobre capturas por un subagente sin historial, con los hallazgos comprobados?
+- [ ] ¿Revisado sobre capturas?

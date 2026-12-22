@@ -28,7 +28,7 @@ async function launch(pw) {
   try { return await pw.chromium.launch(); } catch {
     const cache = process.env.PLAYWRIGHT_BROWSERS_PATH || join(H, process.platform === "darwin" ? "Library/Caches/ms-playwright" : ".cache/ms-playwright");
     const exe = existsSync(cache) && readdirSync(cache).filter((d) => /^chromium-\d+$/.test(d)).sort().reverse()
-      .flatMap((d) => [join(cache, d, "chrome-linux64/chrome"), join(cache, d, "chrome-mac/Chromium.app/Contents/MacOS/Chromium")])
+      .flatMap((d) => ["chrome-linux64/chrome", "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing", "chrome-mac/Chromium.app/Contents/MacOS/Chromium"].map((r) => join(cache, d, r)))
       .find(existsSync);
     if (!exe) throw new Error("Sin Chromium: npx -y playwright install chromium");
     return pw.chromium.launch({ executablePath: exe });

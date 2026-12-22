@@ -3,11 +3,11 @@
 ## 3. Un solo camino de CTA
 
 - **Un objetivo por página** (Self-Made); un CTA principal (Gabe cita Unbounce: 13,5 % con uno, 11,9 % con dos, 10,5 % con tres). **Puede haber diez botones si todos llevan al mismo sitio** (Crawford).
-- **Repetir, siempre al mismo destino:** primario en cabecera, hero y cierre; en cada sección, un enlace discreto al mismo sitio (Crawford). CTA visible en segundos y cada pocos pantallazos (Self-Made).
+- **Repetir, con el mismo destino:** primario en cabecera, hero y cierre; en cada sección, un enlace discreto al mismo sitio (Crawford). CTA visible en segundos y cada pocos pantallazos (Self-Made).
 - **La acción junto a la prueba:** un botón al lado de cada caso (Crawford).
 - **Cerrar con la misma acción del principio**, no con un pie genérico (Crawford).
-- **El texto dice qué pasa y el destino coincide:** verbo concreto («Pedir presupuesto», «Ver obras») > «Hablemos» > «Contactar»; nunca «Saber más» ni «Haz clic aquí» (Crawford, Self-Made, UX Peak § 5: verbo + objeto + cantidad).
-- **El primario salta, el secundario se apaga:** el CTA es lo único saturado de la sección (Gabe); un solo color para botones y nada más con ese color (Self-Made); nunca botón fantasma como acción principal (Self-Made, Jain: el más importante, el más oscuro y lleno).
+- **El texto dice qué pasa y el destino coincide:** verbo concreto («Pedir presupuesto», «Ver obras») > «Hablemos» > «Contactar»; no «Saber más» ni «Haz clic aquí» (Crawford, Self-Made, UX Peak § 5: verbo + objeto + cantidad).
+- **El primario salta, el secundario se apaga:** el CTA es lo único saturado de la sección (Gabe); un solo color para botones y nada más con ese color (Self-Made); no botón fantasma como acción principal (Self-Made, Jain: el más importante, el más oscuro y lleno).
 - **Visitantes de distinta madurez:** primario + secundario + una válvula de baja fricción (Gabe).
 - **Misma intención, varias vías:** formulario, teléfono y email; quien no rellena formularios se va si es la única opción (Crawford). Teléfono, email y dirección se encuentran a la primera, no repartidos por cinco páginas. Prueba: abrir la web en el móvil; si no ves el teléfono enseguida, el cliente tampoco (Crawford, 0Q6m).
 - **El mismo CTA, mismo texto y color, por toda la página** y fijo al bajar; dos botones que llevan a sitios distintos («Abrir» y «Registrarse») se unifican (Koomen, YC § 2).

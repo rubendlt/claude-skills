@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Arnés de diseño: que ninguna decisión de diseño se responda sin leer nada.
+"""Avisos de diseño: recuerdan qué skill usar, sin bloquear la respuesta.
 
   arnes.py aviso      hook UserPromptSubmit: reconoce el encargo y dice qué leer antes de responder
   arnes.py historial  clasifica los mensajes ya escritos, para ver qué se escapa y qué sobra
-  arnes.py comprobar  hook Stop: mira en la transcripción si se leyó; si no, devuelve el turno una vez
+  arnes.py comprobar  hook Stop: pone al día en segundo plano las capturas compartidas (.shots/) que hayan cambiado
+  arnes.py capturas   hook PreToolUse: si el agente va a sacar sus propias capturas del proyecto, le enseña las que hay
 
 Tipos: «decision» (qué pondrías, cómo transmitir, valora…), «opinion» (el usuario propone algo y pregunta qué opinas),
-«ux» (pasada de UX), «web» (web o app entera), «seccion» (hero o sección nueva), «pieza» (construir un componente) y «quiza» (en un proyecto con interfaz, habla de diseño sin
-encajar en lo anterior: decide el agente). Al terminar solo se comprueban «decision» y «opinion».
+«ux» (pasada de UX), «web» (web o app entera), «seccion» (hero o sección nueva), «pieza» (construir un componente) y «quiza» (habla de diseño sin
+encajar en lo anterior: no se avisa, solo sirve para `historial`).
 Los patrones salen de mensajes reales, con sus erratas; al cambiarlos, volver a pasar `arnes.py historial`.
 Ante cualquier fallo no hace nada: nunca debe bloquear una sesión por un error propio.
 """
-import json, os, pathlib, re, sys
+import json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 SIN = re.compile(r'sin investigar|sin leer nada|r[aá]pid[oa]\b|--rapido|de memoria', re.I)
 # Trabajo técnico o sobre el propio agente: no es una decisión de diseño aunque nombre una web o una tabla.
@@ -137,124 +138,87 @@ def documentos(cwd):
 def aviso(e):
     cwd = e.get('cwd') or '.'
     t = tipo(e.get('prompt') or '', con_interfaz(cwd))
-    if not t:
+    if t in (None, 'quiza'):
         return
     docs = documentos(cwd)
     brief = ('lee entero el documento de estrategia que toque (' + ', '.join(docs) + ')') if docs else \
         'busca el brief o la estrategia del proyecto; si no hay, saca público y objetivo de la web y dilo'
     if t == 'decision':
-        m = (f'[ARNÉS] Parece una decisión de diseño. Antes de recomendar nada, invoca la skill investigar y sigue sus pasos: '
-             f'(0) si hay una duda que cambiaría la recomendación y no puedes averiguarla, pregúntala antes de buscar (de 0 a 3, juntas); lo demás, asúmelo; '
-             f'(1) {brief}, mira la página real de hoy y qué se probó antes; '
-             f'(2) NN/g con la skill nng y, si toca un componente, un patrón o el móvil, HIG, Material y GOV.UK con normas; '
-             f'(3) referentes capturados y mirados; (4) di cómo se suele solucionar, qué recomiendan las guías, referencias con '
-             f'enlace y qué recomiendas para este proyecto. Si trae su propia lista de lo que quiere poner, contesta pieza por '
-             f'pieza y busca quién tuvo el mismo problema, aunque sea de otro sector. En una app, lee HIG y Material 3. '
-             f'Si ya se decidió o se investigó, se investiga igual: el usuario pregunta porque quiere que se mire otra vez, y lo '
-             f'decidido es contexto con fecha, no la respuesta. Si piden mejorar la UX de una pantalla entera, el método es ux-craft, con esta misma información delante.')
+        m = (f'[ARNÉS] Parece una decisión de diseño: usa la skill investigar antes de recomendar, aunque ya se decidiera o se '
+             f'investigara. Primero, {brief}. Si piden mejorar una pantalla entera, el método es ux-craft.')
     elif t == 'opinion':
-        m = (f'[ARNÉS] El usuario propone o pregunta por algo de diseño y quiere tu juicio, no que le des la razón. Antes de '
-             f'opinar: {brief} (si no lo has leído ya), mira la página real y consulta la evidencia con la skill nng. Si la '
-             f'decisión pesa (una sección, un patrón, algo que se repite en toda la web), sigue la skill investigar con '
-             f'referentes; si es un ajuste menor, basta con lo anterior. Lo decidido antes es contexto, no la respuesta. Di si estás de acuerdo, por qué y qué harías.')
+        m = (f'[ARNÉS] El usuario quiere tu juicio sobre algo de diseño, no que le des la razón. Antes de opinar, {brief}, mira '
+             f'la página real y consulta la skill nng; si la decisión pesa, sigue investigar. Di si estás de acuerdo, por qué y qué harías.')
     elif t in ('web', 'seccion'):
-        m = (f'[ARNÉS] Parece el encargo de una web, una hero o una sección. El usuario quiere la investigación, no que la '
-             f'construyas: qué hay que poner en este sector y por qué, qué dice NN/g y capturas de referentes. Invoca la skill '
-             f'investigar: (1) {brief}, y si queda una duda que cambiaría la recomendación, pregúntala antes de buscar (de 0 a 3, '
-             f'juntas; lo demás, asúmelo); (2) 6-8 webs del sector capturadas y contadas; (3) NN/g y, si busca que contacten o '
-             f'compren, los temas conversion y prueba-social; (4) entrega el informe con las capturas a la vista y no escribas '
-             f'código. Construye solo si dice «sin investigar» o «constrúyela directamente», si ya vio el informe, o si es '
-             f'mover o retocar algo que ya existe.')
-    elif t == 'quiza':
-        m = ('[ARNÉS] Si este mensaje pide decidir algo de diseño, contenido o textos, usa la skill investigar antes de '
-             'recomendar o de construir. Si es una orden concreta, una duda técnica o de funcionamiento, sigue sin más.')
+        m = (f'[ARNÉS] Parece el encargo de una web, una hero o una sección. El usuario quiere la investigación, no el código: usa '
+             f'la skill investigar y entrega el informe. Primero, {brief}. Se construye si dice «sin investigar» o «constrúyela '
+             f'directamente», si ya vio el informe, o si es retocar algo que existe.')
     elif t == 'ux':
-        m = (f'[UX] Este mensaje pide trabajo de UI/UX. Antes de leer el código o sacar capturas: (1) {brief}; (2) junta los '
-             f'consejos con python3 {AQUI}/global/tema.py <temas> (siempre claridad y slop; el del producto: captación → '
-             f'conversion, tienda → tiendas, panel → paneles, app → apps; y los de lo que se toca; lista con tema.py temas) y '
-             f'lee cada parte entera con Read; (3) invoca la skill ux-craft y sigue su «Pasada de UX completa». '
+        m = (f'[UX] Este mensaje pide trabajo de UI/UX: usa la skill ux-craft, que dice qué temas de tema.py leer. Primero, {brief}. '
              f'En la respuesta, di qué temas y skills usaste.')
     else:
-        m = (f'[ARNÉS] Parece un encargo de construir una pieza de interfaz. Antes de escribir código: (1) {brief}; '
-             f'(2) decide si es la pieza correcta y en qué sitios hace falta de verdad: donde ya hay una etiqueta '
-             f'visible o no aporta nada, no se pone y se dice; (3) mira si hay ficha en {AQUI}/investigar/fichas/; si no la hay, busca la pieza en nng y normas y sigue el '
-             f'apartado «Construir una pieza» de la skill investigar. Usa los componentes y tokens que ya hay, pero no te saltes los pasos 2 y 3. '
-             f'No hace falta para un cambio trivial.')
-    if t != 'quiza':
-        m += ' Si el mensaje no va de diseño, ignora este aviso.'
+        m = (f'[ARNÉS] Parece un encargo de construir una pieza de interfaz: sigue {AQUI}/investigar/references/pieza.md. Primero, '
+             f'{brief}. No hace falta para un cambio trivial.')
+    m += ' Si el mensaje no va de diseño, ignora este aviso.'
     print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': m}}, ensure_ascii=False))
 
 
-def transcripcion(ruta):
-    """(turnos, herramientas de toda la sesión). Cada turno: mensaje del usuario, sus herramientas y el último texto."""
-    turnos, todas = [{'msg': '', 'tools': [], 'texto': ''}], []
-    with open(ruta, encoding='utf-8', errors='replace') as fh:
-        for linea in fh:
-            try:
-                o = json.loads(linea)
-            except ValueError:
-                continue
-            if o.get('isSidechain') or o.get('isCompactSummary') or 'This session is being continued from a previous' in linea[:3000]:
-                continue  # el resumen de una conversación compactada no es un mensaje del usuario
-            c = (o.get('message') or {}).get('content')
-            if o.get('type') == 'user' and not o.get('isMeta'):
-                if isinstance(c, list):
-                    if any(b.get('type') == 'tool_result' for b in c if isinstance(b, dict)):
-                        continue
-                    c = ' '.join(b.get('text', '') for b in c if isinstance(b, dict) and b.get('type') == 'text')
-                c = re.sub(r'<system-reminder>.*?</system-reminder>', '', c or '', flags=re.S).strip()
-                if c:  # un aviso automático o un comando abre turno, pero no pide decidir nada
-                    turnos.append({'msg': '' if c.startswith('<') else c, 'tools': [], 'texto': ''})
-            elif o.get('type') == 'assistant' and isinstance(c, list):
-                for b in c:
-                    if isinstance(b, dict) and b.get('type') == 'tool_use':
-                        x = f"{b.get('name')} {json.dumps(b.get('input'), ensure_ascii=False)}"
-                        todas.append(x)
-                        turnos[-1]['tools'].append(x)
-                    elif isinstance(b, dict) and b.get('type') == 'text' and b.get('text', '').strip():
-                        turnos[-1]['texto'] = b['text']
-    return turnos, todas
+SHOTS = pathlib.Path(__file__).resolve().parent.parent / 'capturas/scripts/shots.mjs'
 
 
-def pregunta_previa(t):
-    """El turno cierra con las preguntas de «Preguntar antes de empezar»: skill cargada, nada investigado y una pregunta."""
-    u = '\n'.join(t['tools'])
-    return ('"skill": "investigar"' in u and not re.search(r'WebSearch|capture\.mjs|apps\.py', u)
-            and bool(re.search(r'¿[^?]{8,}\?', t['texto'])))
+def con_capturas(cwd):
+    """Carpetas con shots.config.json: la de trabajo o una de arriba y, si no, las que cuelgan de ella (monorepos)."""
+    c = pathlib.Path(cwd).resolve()
+    for d in (c, *c.parents):
+        if (d / 'shots.config.json').is_file():
+            return [d]
+        if (d / '.git').exists() or d == pathlib.Path.home():
+            break
+    if c == pathlib.Path.home() or not raiz_de(cwd):
+        return []
+    return sorted({f.parent for p in ('*/shots.config.json', '*/*/shots.config.json') for f in c.glob(p) if 'node_modules' not in f.parts})
 
 
-def comprobar(e):
-    if e.get('stop_hook_active'):
-        return  # ya se devolvió una vez: no insistir
-    if not raiz_de(e.get('cwd') or '.'):
-        return  # carpeta personal o ~/.claude: no hay proyecto que mirar
-    turnos, sesion = transcripcion(e['transcript_path'])
-    ui, turno, piden = con_interfaz(e.get('cwd') or '.'), turnos[-1], ('decision', 'opinion', 'web', 'seccion')
-    t = tipo(turno['msg'], ui)
-    if t not in piden and turno['msg'] and len(turnos) > 1 and pregunta_previa(turnos[-2]):
-        t = tipo(turnos[-2]['msg'], ui)  # contesta a las preguntas: el encargo es el del mensaje anterior
-    if t not in piden or pregunta_previa(turno):
+def refrescar(e):
+    """Rehace en segundo plano las capturas de lo que haya cambiado. Solo si el servidor del proyecto ya está abierto."""
+    node = shutil.which('node')
+    for d in con_capturas(e.get('cwd') or '.') if node else []:
+        if (d / '.shots').is_dir():
+            with open(d / '.shots/.auto.log', 'w') as log:
+                subprocess.Popen([node, str(SHOTS), '--auto'], cwd=d, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+
+
+def capturas(e):
+    """Una vez por sesión: antes de un script propio de capturas del proyecto, decir cuáles hay ya hechas."""
+    i = e.get('tool_input') or {}
+    x, ruta = f"{i.get('command', '')}\n{i.get('content', '')}", i.get('file_path', '')
+    if (not re.search(r'\.screenshot\(|playwright\s+screenshot|--screenshot', x) or not re.search(r'localhost|127\.0\.0\.1|baseURL', x)
+            or re.search(r'(shots|variantes)\.mjs', x) or re.search(r'(^|/)(e2e|tests?)/|\.(spec|test)\.', ruta)):
         return
-    s, u = '\n'.join(sesion), '\n'.join(turno['tools'])
-    falta = []
-    docs = documentos(e.get('cwd') or '.')
-    if docs and not any(pathlib.Path(d).name in s for d in docs):
-        falta.append('leer la estrategia del proyecto (' + ', '.join(docs) + ')')
-    nng = re.search(r'nng/(fichas|index|temas|scripts)|fichas/|index\.tsv|nngroup\.com|leer\.py', u)
-    if t != 'opinion':
-        if not nng:
-            falta.append('consultar NN/g (skill nng: fichas e índice local)')
-        if not (re.search(r'capture\.mjs|apps\.py', u) and re.search(r'^Read .*\.(png|jpe?g|webp)"', u, re.M)):
-            falta.append('capturar referentes con capture.mjs y mirarlos con Read')
-    elif not (nng or 'capture.mjs' in u or re.search(r'skills/(hig|m3|govuk|normas|vendor/emil)|"skill": "(normas|investigar|ux-craft)"|claude-temas/', u)):
-        falta.append('consultar NN/g, normas o referentes')
-    if falta:
-        print(json.dumps({'decision': 'block', 'reason':
-              '[ARNÉS] Has cerrado una decisión de diseño sin: ' + '; '.join(falta) + '. Hazlo ahora y escribe otra vez la '
-              'respuesta completa, porque el usuario leerá solo la última. Que ya esté decidido, implementado o estudiado no es '
-              'motivo para saltártelo. Solo si el mensaje no pedía decidir nada de diseño, o estabas haciendo una pregunta '
-              'imprescindible al usuario, repite tu respuesta tal cual y termina, sin mencionar este aviso.'},
-              ensure_ascii=False))
+    cwd = e.get('cwd') or '.'
+    if m := re.search(r'\bcd\s+["\']?([^\s"\';&|]+)', i.get('command', '')):
+        otro = pathlib.Path(cwd, os.path.expanduser(m[1]))
+        cwd = str(otro) if otro.is_dir() else cwd
+    ds = con_capturas(cwd)
+    if not ds and not (raiz_de(cwd) and con_interfaz(cwd)):
+        return
+    marca = pathlib.Path(tempfile.gettempdir()) / f"arnes-capturas-{re.sub(r'[^A-Za-z0-9-]', '', str(e.get('session_id')))}"
+    if marca.exists():
+        return
+    marca.touch()
+    if ds:
+        hay = []
+        for d in ds:
+            r = subprocess.run(['node', str(SHOTS), '--status', '--all'], cwd=d, capture_output=True, text=True, timeout=8)
+            hay.append(f'{d}:\n{r.stdout.strip()}')
+        que = ('Este proyecto ya tiene capturas compartidas por todos los agentes:\n' + '\n'.join(hay) + '\nLee con Read las que estén al '
+               f'día. Si la que necesitas está vieja o falta: `node {SHOTS} <pagina> [--vp …]`, que sustituye la anterior y sirve a los '
+               f'demás. Para un estado (menú abierto, error) o un antes y después, variantes.mjs de la skill capturas.')
+    else:
+        que = ('Este proyecto no tiene capturas compartidas. Prepáralas con '
+               '~/.claude/skills/capturas/references/init.md, para que este agente y los siguientes usen las mismas.')
+    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny', 'permissionDecisionReason':
+          f'[CAPTURAS] {que} Si de verdad necesitas algo que esto no cubre, repite la orden: no se volverá a parar.'}}, ensure_ascii=False))
 
 
 def historial():
@@ -291,6 +255,7 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['historial']:
         sys.exit(historial())
     try:
-        {'aviso': aviso, 'comprobar': comprobar}[sys.argv[1]](json.load(sys.stdin))
+        entrada = json.load(sys.stdin)
+        {'aviso': aviso, 'comprobar': refrescar, 'capturas': capturas}[sys.argv[1]](entrada)
     except Exception:  # noqa: BLE001
         pass

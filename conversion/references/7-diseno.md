@@ -28,7 +28,7 @@ El diseño de conversión no es que quede bonito: es que el ojo vaya, en orden, 
 **La imagen enseña la oferta**
 - **Producto, obra o equipo reales** antes que stock; capturas reales del producto, algo editadas, convierten más que iconos (Jain § 5); en capturas y vídeos, zoom en lo que importa (YC § 4). Fotos reales aunque imperfectas: el stock despierta «¿qué más no es real?» (Crawford).
 - **La estética cuadra con el público:** «grandes call centers» con la imagen de un móvil parece de consumo; naturaleza para una empresa de limpieza no dice nada (YC § 5). El tono visual sigue al comprador, no al gusto del dueño (Crawford).
-- **Fotos de una misma sesión y color dentro de la paleta** (Self-Made). Texto sobre foto con degradado y contraste medido, nunca sobre fotos que no controlas (Jain § 12, UX Peak § 8).
+- **Fotos de una misma sesión y color dentro de la paleta** (Self-Made). Texto sobre foto con degradado y contraste medido, no sobre fotos que no controlas (Jain § 12, UX Peak § 8).
 
 **Aire y densidad**
 - **Abarrotar comunica desesperación;** huecos por relación: el título más cerca de su texto que del botón (Crawford, Gabe).

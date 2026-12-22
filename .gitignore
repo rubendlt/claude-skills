@@ -14,3 +14,4 @@ __pycache__/
 !/m3/INSTALAR.md
 !/m3/scripts/
 /nng/descripciones.tsv
+.trash/

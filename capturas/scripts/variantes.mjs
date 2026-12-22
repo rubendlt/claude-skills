@@ -9,7 +9,8 @@
 // Salida (por defecto .shots/variantes/): <name>-antes.png y <name>-despues.png (o solo -antes con only: true).
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { spawnSync } from "node:child_process";
 import { die, findPlaywright, browserPool, ensureServer, hideCss, dismissCookies, loadLazy, settleImages } from "./lib.mjs";
 
 const ROOT = process.cwd();
@@ -25,8 +26,19 @@ const cfg = existsSync(cfgPath) ? JSON.parse(readFileSync(cfgPath, "utf8")) : {}
 const viewports = cfg.viewports ?? { movil: { width: 375, height: 812, mobile: true }, desk: { width: 1366, height: 768 } };
 const defaultVp = Object.keys(viewports).find((v) => !viewports[v].mobile) ?? Object.keys(viewports)[0];
 
-const variants = (await import(pathToFileURL(resolve(file)).href)).default.filter((v) => !only || only.includes(v.name));
+let variants = (await import(pathToFileURL(resolve(file)).href)).default.filter((v) => !only || only.includes(v.name));
 if (!variants.length) die("No hay variantes que capturar.");
+
+// Una página tal cual, sin preparar nada, ya es una captura compartida: se usa esa (o se pone al día) en vez de repetirla.
+const compartida = (v) => v.only && !v.prepare && !v.region && cfg.pages?.find((p) => p.path === v.path);
+for (const v of variants.filter(compartida)) {
+  const p = compartida(v), vp = v.vp ?? defaultVp;
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL("./shots.mjs", import.meta.url)), p.name, "--vp", vp], { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });
+  if (r.status) process.exitCode = 1;
+  else console.log(`✓ ${v.name}: es la compartida, léela en .shots/${p.name}-${vp}-1.png`);
+}
+variants = variants.filter((v) => !compartida(v));
+if (!variants.length) process.exit();
 
 const pw = findPlaywright(ROOT) ?? die("No encuentro Playwright: npx -y playwright install chromium");
 const { get, closeAll } = browserPool(pw);
