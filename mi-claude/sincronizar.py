@@ -156,7 +156,13 @@ def actualiza():
         antes = git('rev-parse', 'HEAD')
         r = subprocess.run(['git', '-C', str(REPO), 'pull', '--ff-only', '--recurse-submodules'], capture_output=True, text=True)
         if r.returncode:
-            sys.exit(f'✗ No se ha podido bajar: hay cambios de este equipo sin guardar o sin subir.\n{r.stderr.strip()}')
+            sesion = any(x in r.stderr for x in ('could not read', 'Authentication failed', 'not found', '403'))
+            print('✗ No se ha podido bajar: ' + ('GitHub no da acceso al repositorio privado. Entra con una cuenta que lo tenga: '
+                  'gh auth login, y después gh auth setup-git.' if sesion else 'puede haber cambios de este equipo sin guardar o sin subir.')
+                  + f'\n{r.stderr.strip()}')
+            if not primera:
+                sys.exit(1)
+            print('Sigo con la copia que ya hay en este equipo.')
         print(git('log', '--oneline', f'{antes}..HEAD') or 'El repositorio ya estaba al día.')
         # El script puede haberse actualizado: se sigue con el nuevo
         orden = [sys.executable, __file__, 'actualiza', '--sin-descargar'] + (['--primera-vez'] if primera else [])
