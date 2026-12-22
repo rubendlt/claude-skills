@@ -1,0 +1,16 @@
+# Sincronizado desde claude.ai por la app (no es una skill)
+synced/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Guías de terceros: cada persona las descarga con instalar.py, no se publican
+/hig/*
+!/hig/SKILL.md
+!/hig/INSTALAR.md
+!/hig/scripts/
+/m3/*
+!/m3/SKILL.md
+!/m3/INSTALAR.md
+!/m3/scripts/
+/nng/descripciones.tsv

@@ -1,0 +1,3 @@
+[submodule "vendor/emil"]
+	path = vendor/emil
+	url = https://github.com/emilkowalski/skills.git

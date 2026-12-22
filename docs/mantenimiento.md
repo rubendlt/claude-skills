@@ -1,0 +1,70 @@
+# Mantenimiento
+
+Para quien edita las skills. Para usarlas, basta con el [README](../README.md).
+
+## Dónde vive cada cosa
+
+- **Qué hace cada skill y cuándo se usa:** en su `description`, lo único que el agente ve siempre. Las que se confunden con una vecina acaban con «No: …» para mandar a la correcta. La tabla del README es la copia para personas.
+- **Reglas del flujo** (autoridad, gasto, orden): `global/CLAUDE.md`.
+- **Cuándo usar cada skill de Emil Kowalski:** `global/emil.md`. Lo que añaden otros autores: `global/emil-anexos.md`.
+- **Qué temas junta una pasada de UX:** solo en `ux-craft`.
+- Claude Code lee las skills en carpeta plana (`<nombre>/SKILL.md`), así que no se agrupan en subcarpetas.
+
+## Control automático (`global/arnes.py`)
+
+- `aviso` (hook `UserPromptSubmit`) clasifica el mensaje y dice qué leer. `comprobar` (hook `Stop`) devuelve la respuesta una sola vez si falta la estrategia, NN/g o los referentes. No actúa fuera de un proyecto ni cuando el agente está haciendo sus preguntas previas.
+- `python3 global/arnes.py historial` clasifica tus mensajes anteriores: sirve para ver qué cambia al tocar sus expresiones. Se queda en tu máquina.
+
+## Comprobaciones
+
+```sh
+python3 global/tema.py huecos              # ninguna sección con consejos sin tema (lo pasa el hook de commit)
+claude plugin validate ~/.claude/skills    # formato de todas las skills
+```
+
+## Cómo escribir o tocar una skill
+
+Según la guía oficial de Anthropic (*Skill authoring best practices* y la página de skills de Claude Code), comprobada el 07/12/2026:
+
+- **`description`:** lo que hace y cuándo usarla, con las palabras que diría el usuario al principio (se corta por el final). Máximo 1.024 caracteres; aquí, mejor ≤ 700. Sin listas de autores ni de empresas: no ayudan a activarla y se pagan en cada turno. Acaba con «No: tema (skill)» para las vecinas con las que se confunde.
+- **Cuerpo:** SKILL.md por debajo de 500 líneas, con lo crítico arriba (tras compactar solo se conservan sus primeros ~5.000 tokens). Cada consejo lleva su autor entre paréntesis: es el sitio del crédito.
+- **Referencias:** a un solo nivel desde SKILL.md y con una línea de cuándo leer cada una. Un archivo de más de 100 líneas lleva `## Índice` al principio (el agente a veces lee solo el principio).
+- **Sin repetir:** un consejo vive en una skill; las demás remiten con `skill § N «Título»`. Al renumerar secciones, buscar quién las cita: `rg "§ N «"`.
+- **Al añadir, quitar o renombrar una skill:** su `description`, la tabla del README y, si es de diseño, la línea de capas de tu `~/.claude/CLAUDE.md`.
+
+## Fuentes (`fuentes/`, no son skills)
+
+Guías originales de cada autor, de las que salen las skills de tema. Sirven para comprobar de dónde viene un consejo; no se cargan solas. **Excepción:** `equipos/` y `ycreview/` se leen en cada pasada de UX, siempre por secciones (su índice dice cuáles según el trabajo).
+
+| Carpeta | Autor | Alimenta a |
+|---|---|---|
+| `crawford/` | Sam Crawford (@bycrawford) | conversion, premium, diseno-web, tiendas |
+| `kolejain/` | Kole Jain | diseno-web, premium, apps-moviles |
+| `timgabe/` | Tim Gabe | conversion, apps-moviles, diseno-web, premium |
+| `uxpeak/` | UX Peak | tiendas, conversion, apps-moviles |
+| `selfmade/` | Self-Made Web Designer | diseno-web (layouts, estilos, proceso), conversion |
+| `apple/` | Apple, con `apple-design` de Emil al principio (WWDC y tech talks 2014–2026; desde el 06/12/2026, §§ 18–50: navegación, búsqueda, descubribilidad, textos, alertas, nombres, gráficos, inclusión, Liquid Glass, puntero y hover, pantalla grande, iconos, modo oscuro, sonido, notificaciones, suscripciones, marca, tipografía, IA, privacidad, proceso y prototipos, web) | premium, apps-moviles, movimiento, paneles, tiendas, maya, mobile-native, diseno-web, ux-craft (copy.md, web.md, movil.md) |
+| `equipos/` | Equipos de Linear, Notion, Stripe, Apple, Vercel y Google (vídeos con sus diseñadores); desde el 05/12/2026 también Lenny's Podcast (Dill, Saarinen, Baxley, Zhuo, Vohra, Hische, Rauch), 10 charlas de Config 2026 y el ensayo de Rauno Freiberg | paneles, ux-craft, premium, conversion, diseno-web, movimiento, apps-moviles, maya, break-ui |
+| `ycreview/` | «Design Review» de Y Combinator: responsables de diseño de Stripe, Linear, Cursor, Framer, Figma y Shopify revisando webs reales | conversion, diseno-web, premium, ux-craft (slop, copy), movimiento, apps-moviles |
+| `growthdesign/` | RevenueCat (State of Subscription Apps 2026) y 6 casos de growth.design | apps-moviles (paywalls, prueba, permisos, onboarding, cobros fallidos) |
+| `mobbin/` | Mobbin (@mobbindesign): datos de su biblioteca y tests de empresas | apps-moviles (onboarding, paywalls, baja, rachas), paneles (dashboards), conversion (cómo probar) |
+| `sajid/` | Sajid (@whosajid, iamsajid.com): UI de producto con el CSS que la resuelve | diseno-web (color, profundidad, tipo, espaciado, tarjetas), premium (uniforme de la IA, profundidad), paneles (dashboards, estados), conversion (duda junto al botón), movimiento (recetas CSS) |
+
+Movidas a su skill: casos de Crawford → `conversion/references/casos-crawford.md`; layouts, estilos y proceso de Self-Made → `diseno-web/references/`.
+
+**Consejos por tema (`global/temas.tsv` + `global/tema.py`):** cada sección con consejos de cualquier skill, guía de `fuentes/`, anexo o skill de Emil está asignada a uno o más temas (`micro`, `conversion`, `hero`, `tablas`…). `tema.py <tema>` junta todo lo de ese tema en partes que se leen enteras; la regla «Consejos por tema» de `CLAUDE.md` obliga a usarlo. `tema.py huecos` lista las secciones sin tema y las reglas que ya no casan: lo pasa el hook de commit (`.githooks/pre-commit`; en otra máquina, `git config core.hooksPath .githooks`), así que **una sección nueva no entra sin su fila en `temas.tsv`**. Probado el 19/12/2026 en sesiones nuevas: 10/10 con Sonnet y 4/4 con Opus usaron el tema esperado y leyeron todas las partes enteras. El hook `global/arnes.py aviso` manda juntar los temas y cargar `ux-craft` cuando el mensaje pide trabajo de UI/UX.
+
+**Consejo nuevo de un autor:** se añade en su guía de `fuentes/` y, resumido con su autor entre paréntesis, en la skill del tema. Un autor nuevo no crea una skill: se reparte por temas.
+
+**Buscar vídeos nuevos** (última revisión: 19/12/2026, hasta los publicados el 17/12): `yt-dlp` reciente en un venv (el del sistema no lista canales) con `--flat-playlist --print '%(id)s|%(title)s' https://www.youtube.com/@<canal>/videos` y comparar los IDs con `fuentes/<autor>/` (por los 4 primeros caracteres); fecha con `--js-runtimes node --print '%(upload_date)s'`; subtítulos con `youtube-transcript-api`. Kole Jain y Tim Gabe no guardan todos los IDs: comparar por fecha de publicación. Vistos y no leídos a propósito: anuncios de Mobbin (a1DB, 9NeX), tutoriales de Figma de UX Peak, Tim Gabe (29 sin subtítulos en su día) y de YC «How To Design In The Agent Era» (P06R) y Susan Kare (YEvL), de agosto.
+
+## Actualizar el material de terceros
+
+- **Emil Kowalski:** `git submodule update --remote vendor/emil` y commit. No se edita nada dentro de `vendor/emil`. Si su repositorio añade o quita una skill, se añade o quita su fila en `global/emil.md`.
+- **GOV.UK:** `govuk/scripts/update.sh`.
+- **Apple y Material:** `python3 instalar.py --actualizar`. Si Apple añade o retira páginas, revisar las filas de `normas/SKILL.md`.
+- **NN/g:** `python3 nng/scripts/update.py`, que solo baja los artículos nuevos o cambiados. Su `robots.txt` pide 60 segundos entre páginas: no usar `--full` sin motivo.
+
+## Qué no se publica
+
+El texto de Apple y Google (`hig/`, `m3/`) y las descripciones de NN/g (`nng/descripciones.tsv`) no son nuestros y están en `.gitignore`. Antes de añadir material de otro autor: si tiene licencia que lo permita, va con su `LICENSE`; si no, un resumen con palabras propias y el enlace.

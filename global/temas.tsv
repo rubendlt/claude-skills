@@ -1,0 +1,303 @@
+# archivo	sección (principio del título, o * = archivo entero)	temas (meta = método, no consejo)
+apps-moviles/SKILL.md	1. Onboarding	apps,onboarding
+apps-moviles/SKILL.md	2. Retención	apps,retencion
+apps-moviles/SKILL.md	3. Gamificación	apps,retencion
+apps-moviles/SKILL.md	4. Monetización	apps,paywalls,precios
+apps-moviles/SKILL.md	5. Navegación móvil	apps,navegacion,movil
+apps-moviles/SKILL.md	6. Interacción y confianza	apps,micro
+apps-moviles/SKILL.md	7. Estados	apps,estados
+apps-moviles/SKILL.md	8. Producto con IA	apps,producto-ia
+apps-moviles/SKILL.md	Antes de dar por buena	apps,revisar
+conversion/SKILL.md	Qué leer	meta
+conversion/SKILL.md	Método del encargo amplio	conversion,revisar
+conversion/references/evidencia-b2b.md	*	conversion,precios,prueba-social
+conversion/references/1-decision.md	*	conversion,landing
+conversion/references/confianza-awareness.md	*	conversion,prueba-social,copy,landing
+conversion/references/2-hero.md	*	conversion,hero
+conversion/references/3-cta.md	*	conversion,cta
+conversion/references/4-prueba-social.md	*	conversion,prueba-social
+conversion/references/5-informacion.md	*	conversion,landing
+conversion/references/6-texto.md	*	conversion,copy,hero
+conversion/references/7-diseno.md	*	conversion,layout,claridad,imagenes,cta
+conversion/references/8-paginas.md	*	conversion,landing,formularios
+conversion/references/9-medir.md	*	conversion,revisar
+conversion/references/antipatrones.md	*	conversion,revisar
+conversion/references/casos-crawford.md	*	conversion
+diseno-web/SKILL.md	1. Lo que importa	layout,claridad
+diseno-web/SKILL.md	2. Layout y ritmo	layout
+diseno-web/SKILL.md	3. Tipografía	tipografia
+diseno-web/SKILL.md	4. Color	color
+diseno-web/SKILL.md	5. Espaciado	layout
+diseno-web/SKILL.md	6. Iconos	profundidad
+diseno-web/SKILL.md	7. Imágenes	imagenes
+diseno-web/SKILL.md	8. Componentes web	componentes
+diseno-web/SKILL.md	9. Estilo y proceso	estilo,proceso
+diseno-web/SKILL.md	10. Revisar	revisar
+diseno-web/references/estilos.md	*	estilo
+diseno-web/references/layouts.md	*	layout
+diseno-web/references/proceso.md	*	proceso
+fuentes/apple/guia.md	Initial Response	meta
+fuentes/apple/guia.md	The Core Idea	meta
+fuentes/apple/guia.md	1. 	meta
+fuentes/apple/guia.md	2. 	meta
+fuentes/apple/guia.md	3. 	meta
+fuentes/apple/guia.md	4. 	meta
+fuentes/apple/guia.md	5. 	meta
+fuentes/apple/guia.md	6. 	meta
+fuentes/apple/guia.md	7. 	meta
+fuentes/apple/guia.md	8. 	meta
+fuentes/apple/guia.md	9. 	meta
+fuentes/apple/guia.md	10. 	meta
+fuentes/apple/guia.md	11. 	meta
+fuentes/apple/guia.md	12. 	meta
+fuentes/apple/guia.md	13. 	meta
+fuentes/apple/guia.md	14. 	meta
+fuentes/apple/guia.md	15. 	meta
+fuentes/apple/guia.md	16. 	meta
+fuentes/apple/guia.md	17. 	meta
+fuentes/apple/guia.md	Quick Reference	meta
+fuentes/apple/guia.md	Sources	meta
+fuentes/apple/guia.md	18. 	navegacion,componentes
+fuentes/apple/guia.md	19. 	navegacion,claridad
+fuentes/apple/guia.md	20. 	busqueda-filtros
+fuentes/apple/guia.md	21. 	copy
+fuentes/apple/guia.md	22. 	dashboards
+fuentes/apple/guia.md	23. 	accesibilidad,movimiento
+fuentes/apple/guia.md	24. 	copy
+fuentes/apple/guia.md	25. 	estilo,profundidad
+fuentes/apple/guia.md	26. 	micro,componentes
+fuentes/apple/guia.md	27. 	componentes,accesibilidad
+fuentes/apple/guia.md	28. 	proceso
+fuentes/apple/guia.md	29. 	movil
+fuentes/apple/guia.md	30. 	estilo,premium
+fuentes/apple/guia.md	31. 	proceso
+fuentes/apple/guia.md	32. 	micro
+fuentes/apple/guia.md	33. 	componentes,copy
+fuentes/apple/guia.md	34. 	apps,onboarding
+fuentes/apple/guia.md	35. 	apps,paywalls
+fuentes/apple/guia.md	36. 	estilo
+fuentes/apple/guia.md	37. 	tipografia
+fuentes/apple/guia.md	38. 	copy,accesibilidad
+fuentes/apple/guia.md	39. 	accesibilidad,color
+fuentes/apple/guia.md	40. 	producto-ia
+fuentes/apple/guia.md	41. 	micro
+fuentes/apple/guia.md	42. 	movil
+fuentes/apple/guia.md	43. 	layout
+fuentes/apple/guia.md	44. 	profundidad
+fuentes/apple/guia.md	45. 	color
+fuentes/apple/guia.md	46. 	micro
+fuentes/apple/guia.md	47. 	accesibilidad
+fuentes/apple/guia.md	48. 	apps
+fuentes/apple/guia.md	49. 	proceso
+fuentes/apple/guia.md	50. 	movimiento,accesibilidad
+fuentes/crawford/guia.md	Qué aporta	meta
+fuentes/crawford/guia.md	1. 	conversion,landing
+fuentes/crawford/guia.md	2. 	conversion,hero
+fuentes/crawford/guia.md	3. 	conversion,cta
+fuentes/crawford/guia.md	4. 	conversion,prueba-social,landing
+fuentes/crawford/guia.md	5. 	premium
+fuentes/crawford/guia.md	6. 	claridad,tipografia,color
+fuentes/crawford/guia.md	7. 	movimiento,micro
+fuentes/crawford/guia.md	8. 	movil
+fuentes/crawford/guia.md	9. 	slop
+fuentes/crawford/guia.md	10. 	conversion,copy,landing
+fuentes/crawford/guia.md	11. 	conversion,revisar
+fuentes/crawford/guia.md	12. 	conversion
+fuentes/equipos/guia.md	Cómo leerla	meta
+fuentes/equipos/guia.md	1. 	paneles,apps
+fuentes/equipos/guia.md	2. 	micro
+fuentes/equipos/guia.md	3. 	velocidad,estados
+fuentes/equipos/guia.md	4. 	movimiento
+fuentes/equipos/guia.md	5. 	color
+fuentes/equipos/guia.md	6. 	conversion,landing
+fuentes/equipos/guia.md	7. 	premium,proceso
+fuentes/equipos/guia.md	8. 	proceso
+fuentes/equipos/guia.md	9. 	accesibilidad,componentes
+fuentes/equipos/guia.md	10. 	producto-ia
+fuentes/equipos/guia.md	11. 	gestos,micro
+fuentes/equipos/guia.md	12. 	layout,estados
+fuentes/equipos/guia.md	13. 	estilo,premium
+fuentes/growthdesign/guia.md	1. 	apps,paywalls
+fuentes/growthdesign/guia.md	2. 	apps,onboarding,paywalls,retencion
+fuentes/growthdesign/guia.md	Pendiente	meta
+fuentes/kolejain/guia.md	1. 	color
+fuentes/kolejain/guia.md	2. 	tipografia
+fuentes/kolejain/guia.md	3. 	layout
+fuentes/kolejain/guia.md	4. 	profundidad
+fuentes/kolejain/guia.md	5. 	landing,conversion
+fuentes/kolejain/guia.md	6. 	dashboards,paneles
+fuentes/kolejain/guia.md	7. 	movimiento
+fuentes/kolejain/guia.md	8. 	conversion
+fuentes/kolejain/guia.md	9. 	slop
+fuentes/kolejain/guia.md	10. 	micro
+fuentes/kolejain/guia.md	11. 	claridad
+fuentes/kolejain/guia.md	12. 	hero,conversion
+fuentes/kolejain/guia.md	13. 	componentes
+fuentes/kolejain/guia.md	14. 	apps,paywalls,onboarding
+fuentes/kolejain/guia.md	Pendiente	meta
+fuentes/mobbin/guia.md	Cómo leerla	meta
+fuentes/mobbin/guia.md	1. 	apps,onboarding
+fuentes/mobbin/guia.md	2. 	apps,paywalls
+fuentes/mobbin/guia.md	3. 	apps,paywalls,retencion
+fuentes/mobbin/guia.md	4. 	apps,retencion
+fuentes/mobbin/guia.md	5. 	dashboards,paneles
+fuentes/mobbin/guia.md	6. 	apps,paywalls
+fuentes/mobbin/guia.md	7. 	proceso
+fuentes/sajid/guia.md	Cómo leerla	meta
+fuentes/sajid/guia.md	1. 	color
+fuentes/sajid/guia.md	2. 	profundidad
+fuentes/sajid/guia.md	3. 	tipografia
+fuentes/sajid/guia.md	4. 	layout
+fuentes/sajid/guia.md	5. 	componentes
+fuentes/sajid/guia.md	6. 	claridad,layout
+fuentes/sajid/guia.md	7. 	dashboards,paneles
+fuentes/sajid/guia.md	8. 	premium,slop
+fuentes/sajid/guia.md	9. 	proceso
+fuentes/sajid/guia.md	10. 	layout,movil
+fuentes/sajid/guia.md	11. 	movimiento,micro
+fuentes/sajid/guia.md	12. 	estados,micro,formularios
+fuentes/sajid/guia.md	Choques y matices	color,tipografia,profundidad
+fuentes/selfmade/guia.md	Qué aporta	meta
+fuentes/selfmade/guia.md	1. 	conversion,landing
+fuentes/selfmade/guia.md	2. 	conversion,claridad
+fuentes/selfmade/guia.md	3. 	slop,premium
+fuentes/selfmade/guia.md	4. 	copy,layout
+fuentes/selfmade/guia.md	5. 	conversion,cta
+fuentes/selfmade/guia.md	6. 	imagenes
+fuentes/selfmade/guia.md	7. 	revisar
+fuentes/selfmade/guia.md	Herramientas	proceso
+fuentes/timgabe/guia.md	Cómo usarla	meta
+fuentes/timgabe/guia.md	Las 14 reglas	conversion,layout,tipografia,color,claridad
+fuentes/timgabe/guia.md	Checklist	revisar
+fuentes/timgabe/guia.md	Límites	meta
+fuentes/timgabe/references/conversion-web.md	Conversión	conversion,cta
+fuentes/timgabe/references/conversion-web.md	Primera impresión	conversion,hero,prueba-social
+fuentes/timgabe/references/conversion-web.md	Transparencia	conversion,copy,formularios
+fuentes/timgabe/references/conversion-web.md	Casos de obra	conversion,landing
+fuentes/timgabe/references/gamificacion.md	*	apps,retencion
+fuentes/timgabe/references/monetizacion.md	*	apps,paywalls,precios
+fuentes/timgabe/references/onboarding-retencion.md	Peak-end	formularios,micro
+fuentes/timgabe/references/onboarding-retencion.md	Onboarding	apps,onboarding
+fuentes/timgabe/references/onboarding-retencion.md	Las tres dudas	apps,conversion
+fuentes/timgabe/references/onboarding-retencion.md	Un momento propio	apps,paywalls,retencion
+fuentes/timgabe/references/onboarding-retencion.md	Retención	apps,retencion,micro
+fuentes/timgabe/references/producto-ia.md	Que no parezca	slop
+fuentes/timgabe/references/producto-ia.md	Rediseñar	proceso
+fuentes/timgabe/references/producto-ia.md	Estrategia	apps
+fuentes/timgabe/references/producto-ia.md	Diseñar en la era	proceso
+fuentes/timgabe/references/producto-ia.md	Proceso de los equipos	proceso
+fuentes/timgabe/references/visual-web.md	Tipografía	tipografia
+fuentes/timgabe/references/visual-web.md	Espaciado	layout
+fuentes/timgabe/references/visual-web.md	Color	color
+fuentes/timgabe/references/visual-web.md	Estructura y ritmo	layout
+fuentes/timgabe/references/visual-web.md	Niveles de oficio	premium
+fuentes/timgabe/references/visual-web.md	Secciones y heros	hero,layout
+fuentes/timgabe/references/visual-web.md	Apple: consistencia	premium,claridad
+fuentes/uxpeak/guia.md	Cómo usar	meta
+fuentes/uxpeak/guia.md	1. 	conversion,claridad
+fuentes/uxpeak/guia.md	2. 	tiendas
+fuentes/uxpeak/guia.md	3. 	precios,paywalls,tiendas
+fuentes/uxpeak/guia.md	4. 	prueba-social,conversion
+fuentes/uxpeak/guia.md	5. 	copy
+fuentes/uxpeak/guia.md	6. 	claridad,tipografia
+fuentes/uxpeak/guia.md	7. 	layout,color,profundidad
+fuentes/uxpeak/guia.md	8. 	imagenes,profundidad
+fuentes/uxpeak/guia.md	9. 	busqueda-filtros,tiendas
+fuentes/uxpeak/guia.md	10. 	formularios
+fuentes/uxpeak/guia.md	11. 	navegacion,movil
+fuentes/uxpeak/guia.md	12. 	apps,onboarding,retencion
+fuentes/uxpeak/guia.md	13. 	estados
+fuentes/uxpeak/guia.md	14. 	movimiento,micro
+fuentes/uxpeak/guia.md	15. 	proceso
+fuentes/uxpeak/guia.md	Antipatrones	revisar
+fuentes/ycreview/guia.md	Cómo leerla	meta
+fuentes/ycreview/guia.md	1. 	conversion,copy
+fuentes/ycreview/guia.md	2. 	conversion,cta,formularios
+fuentes/ycreview/guia.md	3. 	conversion,copy,prueba-social
+fuentes/ycreview/guia.md	4. 	conversion,componentes
+fuentes/ycreview/guia.md	5. 	hero,estilo,tipografia
+fuentes/ycreview/guia.md	6. 	slop,premium,revisar
+fuentes/ycreview/guia.md	7. 	movimiento,micro
+fuentes/ycreview/guia.md	8. 	producto-ia
+fuentes/ycreview/guia.md	9. 	proceso
+maya/SKILL.md	*	maya
+maya/references/casos.md	*	maya
+maya/references/evidencia.md	*	maya
+maya/references/donde-buscar.md	Interacción y movimiento	maya,micro
+maya/references/donde-buscar.md	*	maya
+paneles/SKILL.md	0. 	paneles
+paneles/SKILL.md	1. 	paneles,claridad
+paneles/SKILL.md	2. 	paneles,tablas
+paneles/SKILL.md	3. 	paneles,dashboards
+paneles/SKILL.md	4. 	paneles,formularios,estados,micro
+paneles/SKILL.md	5. 	paneles,estados
+paneles/SKILL.md	6. 	paneles,navegacion
+paneles/SKILL.md	7. 	paneles,tablas,estados
+paneles/SKILL.md	8. 	paneles,micro
+paneles/SKILL.md	Antes de dar	paneles,revisar
+premium/SKILL.md	1. 	premium
+premium/SKILL.md	2. 	premium
+premium/SKILL.md	3. 	premium,micro
+premium/SKILL.md	4. 	premium,imagenes
+premium/SKILL.md	5. 	premium,color,tipografia
+premium/SKILL.md	6. 	premium,slop
+premium/SKILL.md	7. 	premium,revisar
+tiendas/SKILL.md	3. 	tiendas,precios
+tiendas/SKILL.md	4. 	tiendas,busqueda-filtros
+tiendas/SKILL.md	6. 	tiendas,prueba-social
+tiendas/SKILL.md	*	tiendas
+ux-craft/SKILL.md	Principios	slop,claridad
+ux-craft/SKILL.md	Referencias	meta
+ux-craft/SKILL.md	Flujo de trabajo	meta
+ux-craft/SKILL.md	UX craft:	meta
+ux-craft/SKILL.md	Reglas comunes	micro,movimiento,velocidad,accesibilidad,formularios,claridad
+ux-craft/SKILL.md	Qué no hacer	slop
+ux-craft/references/claridad.md	1. 	claridad
+ux-craft/references/claridad.md	2. 	claridad
+ux-craft/references/claridad.md	3. 	claridad,layout
+ux-craft/references/claridad.md	4. 	claridad,copy
+ux-craft/references/claridad.md	5. 	claridad,tipografia
+ux-craft/references/claridad.md	6. 	claridad,componentes
+ux-craft/references/claridad.md	7. 	claridad,tablas,formularios
+ux-craft/references/claridad.md	8. 	claridad,revisar
+ux-craft/references/claridad.md	9. 	revisar
+ux-craft/references/copy.md	*	copy
+ux-craft/references/mitos.md	*	claridad
+ux-craft/references/movil.md	1. 	gestos,movil
+ux-craft/references/movil.md	2. 	movimiento,movil
+ux-craft/references/movil.md	3. 	micro,movil
+ux-craft/references/movil.md	4. 	navegacion,movil
+ux-craft/references/movil.md	5. 	componentes,movil,gestos
+ux-craft/references/movil.md	6. 	movil,premium
+ux-craft/references/movil.md	7. 	velocidad,estados,movil
+ux-craft/references/movil.md	8. 	onboarding,movil
+ux-craft/references/movil.md	9. 	accesibilidad,movil
+ux-craft/references/movil.md	10. 	revisar,movil
+ux-craft/references/slop.md	1. 	slop,color
+ux-craft/references/slop.md	2. 	slop,tipografia
+ux-craft/references/slop.md	3. 	slop,layout,componentes
+ux-craft/references/slop.md	6. 	slop,movimiento,micro
+ux-craft/references/slop.md	7. 	slop,imagenes
+ux-craft/references/slop.md	*	slop
+ux-craft/references/web.md	1. 	micro,componentes
+ux-craft/references/web.md	2. 	accesibilidad,micro
+ux-craft/references/web.md	3. 	layout,navegacion
+ux-craft/references/web.md	4. 	estados,velocidad
+ux-craft/references/web.md	5. 	formularios,micro,estados
+ux-craft/references/web.md	6. 	movimiento
+ux-craft/references/web.md	7. 	tipografia,color
+ux-craft/references/web.md	8. 	accesibilidad
+ux-craft/references/web.md	9. 	revisar
+global/emil-anexos.md	emil-design-eng	micro,componentes,estados
+global/emil-anexos.md	Movimiento	movimiento,gestos
+global/emil-anexos.md	break-ui	estados
+global/emil-anexos.md	mobile-native	movil
+global/emil-anexos.md	fix-layout-shift	estados,velocidad
+vendor/emil/skills/emil-design-eng/SKILL.md	*	micro,movimiento,componentes
+vendor/emil/skills/apple-design/SKILL.md	*	gestos,movimiento,micro
+vendor/emil/skills/gestures/SKILL.md	*	gestos
+vendor/emil/skills/animation-performance/SKILL.md	*	movimiento,velocidad
+vendor/emil/skills/review-animations/STANDARDS.md	*	movimiento
+vendor/emil/skills/mobile-native/SKILL.md	*	movil
+vendor/emil/skills/break-ui/CATALOG.md	*	estados
+vendor/emil/skills/fix-layout-shift/SKILL.md	*	estados,velocidad
