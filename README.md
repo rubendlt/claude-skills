@@ -119,9 +119,9 @@ La memoria, las sesiones, el modelo, los permisos concedidos y los conectores se
 
 ### Equipo nuevo
 
-El repositorio es privado, así que ese equipo necesita entrar en GitHub con una cuenta que tenga acceso. Pega esto en Claude Code:
+No hace falta cuenta de GitHub para montarlo ni para actualizarlo; solo para subir cambios. Pega esto en Claude Code:
 
-> Monta mi Claude: clona el repositorio privado https://github.com/rubendlt/claude-skills en `~/.claude/skills` y sigue el apartado «Equipo nuevo» de su README. Si ya existe esa carpeta, muévela antes a `~/.claude/skills-antes`, sin borrarla. Si GitHub no te da acceso, instala `gh` y pídeme que ejecute `! gh auth login`.
+> Monta mi Claude: clona https://github.com/rubendlt/claude-skills en `~/.claude/skills` y sigue el apartado «Equipo nuevo» de su README. Si ya existe esa carpeta, muévela antes a `~/.claude/skills-antes`, sin borrarla.
 
 Pasos para el agente, con el repositorio ya en `~/.claude/skills`:
 

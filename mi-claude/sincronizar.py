@@ -157,7 +157,7 @@ def actualiza():
         r = subprocess.run(['git', '-C', str(REPO), 'pull', '--ff-only', '--recurse-submodules'], capture_output=True, text=True)
         if r.returncode:
             sesion = any(x in r.stderr for x in ('could not read', 'Authentication failed', 'not found', '403'))
-            print('✗ No se ha podido bajar: ' + ('GitHub no da acceso al repositorio privado. Entra con una cuenta que lo tenga: '
+            print('✗ No se ha podido bajar: ' + ('GitHub no da acceso al repositorio. Si vuelve a ser privado, entra con una cuenta que lo tenga: '
                   'gh auth login, y después gh auth setup-git.' if sesion else 'puede haber cambios de este equipo sin guardar o sin subir.')
                   + f'\n{r.stderr.strip()}')
             if not primera:
@@ -256,7 +256,7 @@ def guarda():
     AJUSTES.write_text(vuelca(une(lee(BASE / 'ajustes-de-aqui.json', {}), de_aqui, lee(AJUSTES, {}), '', avisos)), encoding='utf-8')
     anota(de_aqui)
     print(git('status', '--short') or 'Nada que guardar.')
-    print('\nRevisa el diff antes de subir: sin claves ni nada del trabajo.')
+    print('\nRevisa el diff antes de subir: es público. Sin claves ni nada del trabajo.')
 
 
 if __name__ == '__main__':

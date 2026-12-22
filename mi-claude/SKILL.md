@@ -26,9 +26,9 @@ python3 $S guarda      # pasa los cambios de este equipo al repositorio, sin com
 
 ## «Guarda mi Claude»
 
-1. `guarda` y lee el diff entero. El repositorio es privado, pero lo leen dos equipos y una cuenta de trabajo: no entran claves, datos personales, ni nombres de clientes, proyectos o herramientas internas del trabajo. Si aparece algo así, se queda en el `~/.claude/CLAUDE.md` de ese equipo y se dice.
+1. `guarda` y lee el diff entero. **El repositorio es público:** no entran claves, datos personales, ni nombres de clientes, proyectos o herramientas internas del trabajo. Si aparece algo así, se queda en el `~/.claude/CLAUDE.md` de ese equipo y se dice.
 2. Commit convencional, solo con los archivos que tocan, y push. Que pida guardar es el permiso para subirlo.
-3. Si el push falla por permisos (en el trabajo puede ser otra cuenta de GitHub), dilo y deja el commit hecho.
+3. Si el push falla por permisos (en el trabajo puede ser otra cuenta de GitHub), no dejes el commit: impediría traer lo siguiente. Enseña el diff para que el usuario lo lleve al equipo que sí puede subirlo, y deja los cambios en `~/.claude`.
 
 ## Dónde va cada cosa
 
