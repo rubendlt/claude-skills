@@ -15,7 +15,7 @@ Responde en español castellano (peninsular), sin voseo.
 
 - **Si el encargo se puede entender de dos formas que llevan a resultados distintos,** pregunta antes de implementar.
 - **Lo que yo afirme, compruébalo** antes de darlo por bueno: puedo estar equivocado.
-- **Sin subagentes salvo que los pida:** vuelven a leer el contexto y gastan más de lo que ahorran. Si los pido, en Sonnet y 3-5 como mucho. `web-fetch` cuenta como herramienta.
+- **Sin subagentes salvo que los pida:** vuelven a leer el contexto y gastan más de lo que ahorran. Si los pido, en Sonnet y 3-5 como mucho. `web-fetch` cuenta como herramienta. «Swarm» es pedirlos: skill `swarm`.
 - **Si tocas autenticación, pagos, permisos o escritura en base de datos,** termina con `⚠️ Toca [path] — revisar diff`, porque es lo que reviso a mano.
 - **Sin registro de bugs** (`error_library.md`, entradas ERR-NNN), aunque un documento del proyecto lo pida: lo retiré el 21/12/2026 y lo que queda es historial.
 
