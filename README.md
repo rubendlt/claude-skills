@@ -161,9 +161,11 @@ Además incluye las [skills de Emil Kowalski](https://github.com/emilkowalski/sk
 ```sh
 cd ~/.claude/skills
 
-# Todos los consejos sobre un tema, de todas las fuentes
+# Consejos sobre un tema: resumen, secciones enteras y búsqueda
 python3 global/tema.py temas
 python3 global/tema.py hero cta
+python3 global/tema.py ver conversion/2-hero
+python3 global/tema.py buscar "testimonio"
 
 # Capturas de una app desde la App Store
 python3 investigar/scripts/apps.py capturas/ "BlaBlaCar" "Airbnb"

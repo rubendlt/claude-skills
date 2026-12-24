@@ -1,6 +1,6 @@
 # Preparar un proyecto (`/capturas init`)
 
-1. Detectar el stack por `package.json` y los archivos, y escribir `shots.config.json` en la raíz:
+1. Detecta el stack y escribe `shots.config.json` en la raíz:
 
 | Stack | `baseUrl` | `start` |
 |---|---|---|
@@ -11,12 +11,12 @@
 | Expo | `http://localhost:8081` | `npx expo start --web --port 8081` |
 | Shopify (Liquid) | `http://127.0.0.1:9292` | sin `start`: `shopify theme dev` pide login, que lo arranque el usuario (`! shopify theme dev`) |
 
-2. **Páginas clave**: de 6 a 10, las que más se preguntan y las que llevan al objetivo (home, listados, una ficha o detalle de cada tipo, contacto o conversión). Sacar las rutas y los slugs reales del código, no inventados. Las marcadas `"key": true` se capturan por defecto; el resto, bajo demanda.
-3. **Viewports**: dos clave (móvil y escritorio). Si el `CLAUDE.md` del proyecto define una matriz, usar sus medidas y añadir el resto sin `key`.
-4. Añadir `.shots/` al `.gitignore`. Las capturas no se suben al repo.
-5. Añadir al `CLAUDE.md` del proyecto, en Pruebas: «Para ver la web, skill `capturas`: consultar `.shots/` antes de capturar; al cerrar una tarea visual, `shots.mjs`».
-6. **Vite con rutas (React Router):** añadir a cada página `"entry": "src/modulos/clientes/Clientes.tsx"`, su componente, cargado con `lazy`. Sin `entry`, cualquier cambio deja viejas todas. En Next.js se deduce de la ruta.
-7. Primera pasada: `shots.mjs` sin argumentos, todas las principales aunque la pregunta sea de una: son para todos los agentes. Después, comprobar en `.shots/index.md` que no hay fallos.
+2. **Páginas clave**: 6-10, las que más se preguntan y las que llevan al objetivo (home, listados, un detalle de cada tipo, contacto o conversión), con rutas y slugs reales del código. Las de `"key": true` se capturan por defecto; el resto, bajo demanda.
+3. **Viewports**: dos `key` (móvil y escritorio). Si el `CLAUDE.md` del proyecto define una matriz, usa todas sus medidas; `key`, solo esos dos.
+4. Añade `.shots/` al `.gitignore`.
+5. Añade al `CLAUDE.md` del proyecto, en Pruebas: «Para ver la web, skill `capturas`: consultar `.shots/` antes de capturar; al cerrar una tarea visual, `shots.mjs`».
+6. **Vite con rutas (React Router):** en cada página, `"entry": "src/modulos/clientes/Clientes.tsx"`: su componente, cargado con `lazy`. Sin `entry`, cualquier cambio las deja viejas todas. En Next.js se deduce de la ruta.
+7. Primera pasada: `shots.mjs` sin argumentos: todas las principales, aunque se pregunte por una, porque son para todos los agentes. Comprueba en `.shots/index.md` que no hay fallos.
 
 Ejemplo:
 
@@ -38,4 +38,4 @@ Ejemplo:
 }
 ```
 
-`hideSelectors`: elementos que ensucian la captura (chat flotante, distintivo de entorno). `browser`: `chromium` (por defecto) o `webkit`, que es Safari de iPhone; sin WebKit instalado se usa Chromium.
+`hideSelectors`: lo que ensucia la captura (chat flotante, distintivo de entorno). `browser`: `chromium` (por defecto) o `webkit`, que es Safari de iPhone; sin WebKit instalado se usa Chromium.

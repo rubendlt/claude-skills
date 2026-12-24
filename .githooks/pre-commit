@@ -1,3 +1,4 @@
 #!/bin/bash
-# Cada sección con consejos tiene que estar en algún tema de global/temas.tsv.
-out=$(python3 -I "$(git rev-parse --show-toplevel)/global/tema.py" huecos) || { echo "$out"; echo "→ Añade esas secciones a global/temas.tsv (o quita las reglas que ya no casan)."; exit 1; }
+# Cada sección con consejos tiene que estar en algún tema de global/temas.tsv, y cada tema, resumido con citas que abran.
+out=$(python3 -I "$(git rev-parse --show-toplevel)/global/tema.py" huecos) || { echo "$out"; echo "→ Añade esas secciones a global/temas.tsv (o quita las reglas que ya no casan) o arregla el resumen en global/resumenes/."; exit 1; }
+out=$(python3 "$(git rev-parse --show-toplevel)/global/test_tema.py" 2>&1) || { echo "$out"; exit 1; }

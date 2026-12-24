@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
-"""Junta todos los consejos de un tema, de todas las skills y fuentes, en partes que se leen enteras.
+"""Consejos por tema, de todas las skills y fuentes: primero el resumen y después solo las secciones que hagan falta.
 
-  python3 ~/.claude/skills/global/tema.py temas            lista de temas, con qué cubren y su tamaño
-  python3 ~/.claude/skills/global/tema.py micro [cta ...]  escribe las partes y dice cuáles leer
-  python3 ~/.claude/skills/global/tema.py huecos           secciones con consejos que no están en ningún tema
+  tema.py claridad copy        resumen de cada tema: las reglas que más pesan y la sección de donde sale cada una
+  tema.py ver conversion/3-cta sajid:5   esas secciones enteras
+  tema.py indice claridad      todas las secciones del tema, con su tamaño
+  tema.py buscar etiqueta label formularios   secciones con alguno de esos textos; sin tema, en todas
+  tema.py temas                lista de temas
+  tema.py todo claridad        el tema entero, en archivos (miles de palabras)
+  tema.py huecos               para mantener las skills: secciones sin tema, resúmenes que faltan o citas rotas
 
-El índice es temas.tsv (mismo directorio): archivo, principio del título de la sección (o *), temas.
+El reparto está en temas.tsv (archivo, principio del título de la sección o *, temas) y los resúmenes, en resumenes/<tema>.md.
 """
-import pathlib, re, sys, tempfile
+import difflib, pathlib, re, sys, tempfile, unicodedata
 
 H = pathlib.Path.home() / '.claude/skills'
 TSV = H / 'global/temas.tsv'
+RESUMENES = H / 'global/resumenes'
+YO = 'python3 ~/.claude/skills/global/tema.py'
 OUT = pathlib.Path(tempfile.gettempdir()) / 'claude-temas'
 PARTE = 40000  # caracteres por parte: cabe entera en una lectura
+LIMITE = 14000  # bytes por salida: a partir de unos 15 KB, Claude Code la corta y solo enseña el principio
+LIMITE_BUSCAR = 6000  # bytes: se suelen encadenar varias búsquedas en una llamada
+LIMITE_RESUMEN = 2300  # bytes: así caben seis temas en una salida
 
 TEMAS = {
     'micro': 'microinteracciones: estados de cada control, feedback al pulsar, hover, foco, toasts, el detalle que «se siente bien»',
@@ -115,12 +124,150 @@ def corpus():
         yield r
 
 
+def clave(rel):
+    """Nombre corto y legible de un archivo: «conversion/2-hero», «sajid», «emil/gestures»."""
+    r = re.sub(r'\.md$', '', rel)
+    r = re.sub(r'^vendor/emil/skills/', 'emil/', r)
+    r = re.sub(r'^(fuentes|global)/', '', r)
+    r = r.replace('/references/', '/')
+    if r.startswith('emil/'):
+        return r.removesuffix('/SKILL')
+    return re.sub(r'/(criterio|guia)$', '', r)
+
+
+def slug(titulo):
+    t = unicodedata.normalize('NFKD', titulo).encode('ascii', 'ignore').decode().lower()
+    return re.findall(r'[a-z0-9]+', t)
+
+
+def ids():
+    """{id: (archivo, título, texto)} de cada sección con tema. «archivo:N» si va numerada; si no, sus primeras palabras."""
+    asig, _ = asignar()
+    out = {}
+    for f in dict.fromkeys(f for f, _ in asig):
+        secs = [(t, txt) for t, txt in secciones(f) if (f, t) in asig]
+        for t, txt in secs:
+            num = re.match(r'(\d+)\.', t)
+            if len(secs) == 1:
+                base = clave(f)
+            elif num:
+                base = f'{clave(f)}:{num[1]}'
+            else:
+                base = f'{clave(f)}:{"-".join(slug(t)[:3])}'
+            i, n = base, 2
+            while i in out:
+                i, n = f'{base}-{n}', n + 1
+            out[i] = (f, t, txt)
+    return out
+
+
+def comprobar_temas(temas):
+    for t in temas:
+        if t not in TEMAS:
+            cerca = difflib.get_close_matches(t, TEMAS, 3, 0.5)
+            sys.exit(f'Tema desconocido: {t}.' + (f' ¿Querías {" o ".join(cerca)}?' if cerca else '') + f' Lista: {YO} temas')
+
+
+def del_tema(temas):
+    asig, _ = asignar()
+    return {i: v for i, v in ids().items() if any(x in asig[v[:2]] for x in temas)}
+
+
+def imprimir(bloques, resto):
+    """Imprime los bloques [(nombre, texto)] que caben enteros y dice cómo pedir los demás."""
+    usado, fuera = 0, []
+    for nombre, txt in bloques:
+        n = len(txt.encode()) + 2
+        if fuera or (usado and usado + n > LIMITE):
+            fuera.append(nombre)
+            continue
+        print(txt + '\n')
+        usado += n
+    if fuera:
+        print(f'NO HA CABIDO TODO. Falta: {YO} {resto}{" ".join(fuera)}')
+    return fuera
+
+
+def cmd_resumen(temas):
+    comprobar_temas(temas)
+    temas = list(dict.fromkeys(temas))
+    bloques = []
+    for t in temas:
+        f = RESUMENES / f'{t}.md'
+        bloques.append((t, f.read_text().strip() if f.exists() else f'# {t}\n\nSin resumen: {YO} indice {t}'))
+    if not imprimir(bloques, ''):
+        print(f'Entre corchetes, la sección de donde sale cada regla. Antes de aplicarla o citarla, abre las que toquen a este '
+              f'encargo: {YO} ver <id> [<id>…]. Todas las del tema: {YO} indice {temas[0]}')
+
+
+def cmd_indice(temas):
+    comprobar_temas(temas)
+    bloques = []
+    for t in dict.fromkeys(temas):
+        lineas = [f'{i}  ({len(txt.split())})  {"archivo entero" if tit == "*" else tit}'[:150] for i, (_, tit, txt) in del_tema([t]).items()]
+        bloques.append((t, f'# {t}: id (palabras) título\n' + '\n'.join(lineas)))
+    if not imprimir(bloques, 'indice '):
+        print(f'Leer: {YO} ver <id> [<id>…]')
+
+
+def cmd_ver(pedidos):
+    todos = ids()
+    bloques, malos = [], []
+    for p in dict.fromkeys(pedidos):
+        hit = [p] if p in todos else [i for i in todos if i.startswith(p + ':')]
+        if not hit:
+            cerca = difflib.get_close_matches(p, todos, 4, 0.5)
+            malos.append(f'No existe la sección {p}.' + (f' ¿Querías {", ".join(cerca)}?' if cerca else ''))
+        for i in hit:
+            f, _, txt = todos[i]
+            bloques.append((i, f'<!-- {i} · {f} -->\n{txt.strip()}'))
+    imprimir(bloques, 'ver ')
+    if malos:
+        sys.exit('\n'.join(malos) + f'\nBúscala con {YO} buscar <texto>')
+
+
+def cmd_buscar(args):
+    """Cada argumento es un tema, si existe, o un texto. Primero, las secciones que contienen más textos distintos."""
+    temas = [x for x in args[1:] if x in TEMAS]
+    textos = [t.strip() for x in args[:1] + [x for x in args[1:] if x not in TEMAS] for t in re.split(r'\\?\|', x) if t.strip()]
+    if not textos:
+        sys.exit(f'Falta el texto. Ejemplo: {YO} buscar "etiqueta" "label" formularios')
+    llano = lambda s: unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    buscados = [re.compile(r'(?<![a-z0-9])' + re.escape(llano(t))) for t in textos]  # desde el principio de una palabra
+    hits = []
+    for i, (_, _, txt) in (del_tema(temas) if temas else ids()).items():
+        ls = [(sum(bool(b.search(llano(l))) for b in buscados), l.strip()) for l in txt.split('\n')]
+        ls = sorted((x for x in ls if x[0]), key=lambda x: -x[0])
+        if ls:
+            hits.append((sum(bool(b.search(llano(txt))) for b in buscados), len(ls), i, [l for _, l in ls]))
+    dicho = ' o '.join(f'«{t}»' for t in textos)
+    if not hits:
+        print(f'Nada con {dicho}' + (f' en {", ".join(temas)}; prueba sin tema' if temas else '') +
+              '. Busca texto literal: usa una raíz corta, un sinónimo o la palabra en inglés (varias secciones lo están).')
+        return
+    hits.sort(key=lambda h: (-h[0], -h[1]))
+    usado, fuera = 0, 0
+    for _, n, i, ls in hits:
+        txt = f'{i} ({n})\n' + '\n'.join('  ' + (l if len(l) <= 260 else l[:260] + '…') for l in ls[:2])
+        if fuera or usado + len(txt.encode()) > LIMITE_BUSCAR:
+            fuera += 1
+            continue
+        print(txt)
+        usado += len(txt.encode()) + 1
+    print(f'\n{len(hits)} secciones con {dicho}' + (f'; faltan {fuera}, las que menos coinciden: acota con un tema o un texto más concreto' if fuera else '') + f'. Leer entera: {YO} ver <id>')
+
+
 def cmd_temas():
     asig, _ = asignar()
     for t, d in TEMAS.items():
         n = sum(len(txt.split()) for f in {f for (f, _) in asig}
                 for (tt, txt) in secciones(f) if t in asig.get((f, tt), []))
         print(f'{t:17s} {n:6d} palabras  {d}')
+    print(f'\nResumen: {YO} <tema> [<tema>…]')
+
+
+def citas(txt):
+    return [c.strip() for g in re.findall(r'\[([^\]\n]+)\]', txt) for c in g.split(',')]
 
 
 def cmd_huecos():
@@ -138,14 +285,24 @@ def cmd_huecos():
                 print(f'TEMA DESCONOCIDO «{x}» en {f} § {t[:50]}'); malos += 1
     for f, p in sobran:
         print(f'REGLA QUE NO CASA  {f}\t{p}'); malos += 1
+    todos = ids()
+    for t in TEMAS:
+        r = RESUMENES / f'{t}.md'
+        if not r.exists():
+            print(f'SIN RESUMEN  global/resumenes/{t}.md'); malos += 1
+            continue
+        txt = r.read_text()
+        if len(txt.encode()) > LIMITE_RESUMEN:
+            print(f'RESUMEN LARGO  {t}: {len(txt.encode())} bytes, máximo {LIMITE_RESUMEN}'); malos += 1
+        for c in citas(txt):
+            if c not in todos:
+                print(f'CITA ROTA  {c} en global/resumenes/{t}.md'); malos += 1
     print('Sin huecos.' if not malos else f'{malos} problemas.')
     return malos
 
 
-def cmd_juntar(temas):
-    for t in temas:
-        if t not in TEMAS:
-            sys.exit(f'Tema desconocido: {t}. Lista: python3 {__file__} temas')
+def cmd_todo(temas):
+    comprobar_temas(temas)
     asig, _ = asignar()
     orden = []
     for f, _, _ in reglas():
@@ -174,18 +331,23 @@ def cmd_juntar(temas):
         ruta.write_text(f'# Tema {nombre}: parte {i} de {len(partes)}\n\n' + p)
         rutas.append(ruta)
     pal = sum(len(p.split()) for p in partes)
-    print(f'{len(bloques)} secciones, {pal} palabras, {len(partes)} partes. Lee CADA parte entera con Read (sin offset ni limit):')
+    print(f'{len(bloques)} secciones, {pal} palabras, {len(partes)} partes:')
     for r in rutas:
         print(f'  {r}')
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    con_temas = {'indice': cmd_indice, 'todo': cmd_todo, 'ver': cmd_ver}
     if not a or a[0] in ('-h', '--help'):
         print(__doc__)
     elif a[0] == 'temas':
         cmd_temas()
     elif a[0] == 'huecos':
         sys.exit(1 if cmd_huecos() else 0)
+    elif a[0] in con_temas or a[0] == 'buscar':
+        if len(a) < 2:
+            sys.exit(f'Falta qué {a[0]}. Ayuda: {YO} --help')
+        cmd_buscar(a[1:]) if a[0] == 'buscar' else con_temas[a[0]](a[1:])
     else:
-        cmd_juntar(a)
+        cmd_resumen(a)

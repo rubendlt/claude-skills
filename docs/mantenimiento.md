@@ -18,7 +18,8 @@ Para quien edita las skills. Para usarlas, basta con el [README](../README.md).
 ## Comprobaciones
 
 ```sh
-python3 global/tema.py huecos              # ninguna sección con consejos sin tema (lo pasa el hook de commit)
+python3 global/tema.py huecos              # secciones sin tema, resúmenes que faltan, citas rotas (lo pasa el hook de commit)
+python3 global/test_tema.py                # que las salidas quepan y las citas abran (también en el hook)
 claude plugin validate ~/.claude/skills    # formato de todas las skills
 ```
 
@@ -57,7 +58,15 @@ Guías originales de cada autor, de las que salen los `references/criterio.md` d
 
 Movidas a su skill: casos de Crawford → `conversion/references/casos-crawford.md`; layouts, estilos y proceso de Self-Made → `diseno-web/references/`.
 
-**Consejos por tema (`global/temas.tsv` + `global/tema.py`):** cada sección con consejos de cualquier skill, guía de `fuentes/`, anexo o skill de Emil está asignada a uno o más temas (`micro`, `conversion`, `hero`, `tablas`…). `tema.py <tema>` junta todo lo de ese tema en partes que se leen enteras; la regla «Consejos por tema» de `CLAUDE.md` obliga a usarlo. `tema.py huecos` lista las secciones sin tema y las reglas que ya no casan: lo pasa el hook de commit (`.githooks/pre-commit`; en otra máquina, `git config core.hooksPath .githooks`), así que **una sección nueva no entra sin su fila en `temas.tsv`**. Probado el 19/12/2026 en sesiones nuevas: 10/10 con Sonnet y 4/4 con Opus usaron el tema esperado y leyeron todas las partes enteras. El hook `global/arnes.py aviso` manda juntar los temas y cargar `ux-craft` cuando el mensaje pide trabajo de UI/UX.
+**Consejos por tema (`global/tema.py`):** cada sección con consejos de cualquier skill, guía de `fuentes/`, anexo o skill de Emil está asignada en `global/temas.tsv` a uno o más temas (`micro`, `conversion`, `hero`, `tablas`…). El agente la recibe por capas, como recomienda Anthropic en [Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) y [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents):
+
+1. `tema.py <tema>…`: el resumen, `global/resumenes/<tema>.md`. Entre 8 y 13 reglas, cada una con el id de su sección, y qué abrir según el caso.
+2. `tema.py ver <id>…`: esas secciones enteras. `indice` las lista y `buscar` encuentra una palabra.
+3. `tema.py todo <tema>`: el tema entero, en archivos.
+
+Ninguna salida pasa de 14 KB, porque Claude Code corta las de más de unos 15 y solo enseña el principio; si algo no cabe, la salida dice qué pedir después. Hasta el 24/12/2026 se mandaba leer el tema entero (34.000 palabras en una pasada de UX); en cinco revisiones de prueba ningún agente lo hizo.
+
+**Al añadir o cambiar consejos:** una sección nueva necesita su fila en `temas.tsv`. Si cambia una regla que cita un resumen (`rg '<id>' global/resumenes`), o la nueva pesa más que alguna de las que hay, actualízalo. `tema.py huecos` avisa de secciones sin tema, reglas que no casan, resúmenes que faltan o pasan de 2.300 bytes y citas a secciones que ya no existen; lo pasa, con las pruebas, el hook de commit (`.githooks/pre-commit`; en otra máquina, `git config core.hooksPath .githooks`). El hook `global/arnes.py aviso` manda cargar `ux-craft` cuando el mensaje pide trabajo de UI/UX.
 
 **Consejo nuevo de un autor:** se añade en su guía de `fuentes/` y, resumido con su autor entre paréntesis, en el `references/criterio.md` del tema. Un autor nuevo no crea una skill: se reparte por temas.
 

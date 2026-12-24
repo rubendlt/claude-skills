@@ -1,6 +1,6 @@
 # Diseño, UX y producto
 
-Uso el agente como investigador: quiero saber cómo se suele solucionar algo, qué recomiendan NN/g, Apple, Material y GOV.UK, ver referentes y qué conviene en mi caso. Si pregunto, decido yo con lo que encuentres; si encargo un cambio, los detalles los decides tú.
+Uso el agente como investigador: cómo se suele solucionar algo, qué recomiendan NN/g, Apple, Material y GOV.UK, referentes y qué conviene en mi caso. Si pregunto, decido yo con lo que encuentres; si encargo un cambio, los detalles los decides tú.
 
 | Encargo | Skill |
 |---|---|
@@ -12,12 +12,12 @@ Uso el agente como investigador: quiero saber cómo se suele solucionar algo, qu
 | Una medida, una regla o un dato | `normas` y `nng`, no la memoria |
 | Animación, gestos, detalle de un componente | Las de Emil, abajo |
 
-Lógica, datos, bugs, backend y cambios triviales van sin skills de diseño. Basta una de proceso por tarea, y si digo «rápido», solo el tema concreto.
+Lógica, datos, bugs, backend y cambios triviales, sin skills de diseño. Basta una de proceso por tarea, salvo al auditar; si digo «rápido», solo el tema concreto.
 
-**Consejos por tema:** `python3 ~/.claude/skills/global/tema.py <tema>` junta lo que dicen todos los autores (`hero`, `copy`, `formularios`, `tablas`, `onboarding`…; `tema.py temas` da la lista). Di en la respuesta qué leíste.
+**Consejos por tema:** `python3 ~/.claude/skills/global/tema.py <tema>` resume los de todos los autores (`hero`, `copy`, `formularios`, `tablas`, `onboarding`…; lista: `tema.py temas`) y dice de qué sección sale cada uno; abre con `tema.py ver <id>` las que vayas a aplicar o citar. Di en la respuesta qué leíste.
 
-**Si se contradicen:** estrategia, público y marca del proyecto > evidencia (`normas`, `nng`) > consejos de diseñadores. Lo no abierto en esta sesión se marca como criterio, no como comprobado.
+**Si se contradicen:** estrategia, público y marca del proyecto > evidencia (`normas`, `nng`) > consejos de diseñadores. Lo no abierto en esta sesión es criterio, no comprobado: márcalo.
 
-**Lo ya decidido es contexto con fecha, no una regla,** diga lo que diga la documentación del proyecto. Si pregunto, se investiga otra vez; si pido un cambio, se hace, y basta decir en una línea qué decisión cambia. La seguridad, lo legal y los datos reales siguen siendo límites.
+**Lo ya decidido es contexto con fecha, no una regla,** diga lo que diga la documentación del proyecto. Si pregunto, investiga otra vez; si pido un cambio, hazlo y di en una línea qué decisión cambia. Seguridad, lo legal y los datos reales siguen siendo límites.
 
 @~/.claude/skills/global/emil.md

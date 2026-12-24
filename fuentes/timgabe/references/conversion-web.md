@@ -20,7 +20,7 @@ CTA único, copy de resultado, primera impresión, transparencia y cómo contar 
 ## Transparencia y palabras que convierten (sYRh, puldme)
 - **Decir qué pasa después y cuándo** convierte: Blinkist añadió una línea con cuándo y qué se cobraba: +23 % de conversión, −55 % de quejas, mismo abandono. Aplicable al formulario: «te llamamos en X horas, sin compromiso», visible junto al botón.
 - **Certeza mejor que rango** (Uber: un precio estimado en vez de un intervalo, y subió el uso). Plazos y cifras concretos.
-- **El marco de la palabra importa:** «guest pass» en vez de «trial» dio +7 % de altas. Cuidar el verbo del botón y de la promesa (el proyecto ya fija «Contactar»).
+- **El marco de la palabra importa:** «guest pass» en vez de «trial» dio +7 % de altas. Cuidar el verbo del botón y de la promesa.
 - Un formulario largo solo se justifica si personaliza o filtra compradores; si no, corto. Mostrar «paso 2 de 5» ayuda, pero no enseñar 12 pasos de golpe.
 
 ## Casos de obra, oficio y referentes
