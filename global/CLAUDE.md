@@ -1,6 +1,6 @@
 # Diseño, UX y producto
 
-Uso el agente como investigador: quiero saber cómo se suele solucionar algo, qué recomiendan NN/g, Apple, Material y GOV.UK, ver referentes y qué conviene en mi caso. Decido yo.
+Uso el agente como investigador: quiero saber cómo se suele solucionar algo, qué recomiendan NN/g, Apple, Material y GOV.UK, ver referentes y qué conviene en mi caso. Si pregunto, decido yo con lo que encuentres; si encargo un cambio, los detalles los decides tú.
 
 | Encargo | Skill |
 |---|---|

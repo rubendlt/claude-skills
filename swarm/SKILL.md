@@ -1,9 +1,8 @@
 ---
 name: swarm
 description: >-
-  Dirige varios agentes para avanzar solo en un proyecto grande: plan, specs, código, comprobación y unión, parte a parte
-  hasta acabar. USAR con «swarm», «swarm it», «continúa con agentes» o «hazlo todo tú con agentes». No: una tarea que
-  cabe en una conversación, o si no se han pedido agentes.
+  Ayuda a decidir si un trabajo grande merece varios agentes y a dirigirlos sin gastar de más: cuándo repartir, cómo, qué
+  revisar y cuándo parar. USAR con «swarm», «swarm it», «continúa con agentes» o «hazlo todo tú con agentes».
 argument-hint: "[qué construir | continúa | solo una parte]"
 ---
 
@@ -11,32 +10,36 @@ argument-hint: "[qué construir | continúa | solo una parte]"
 
 **Encargo:** $ARGUMENTS
 
-Tú diriges: decides, repartes, compruebas y unes. El código lo escriben los agentes, para que tu contexto aguante hasta el final. Termina cuando todas las partes del plan están unidas y comprobadas, o cuando lo que queda depende de una respuesta del usuario. Hasta entonces, al acabar una tanda empieza la siguiente sin preguntar.
+Esto es una ayuda, no un procedimiento: son valores por defecto con su motivo, y tú decides cuáles sirven aquí. Solo «Límites» es fijo. Cuándo preguntar y cuánto probar lo dice el `CLAUDE.md` general.
 
-## 1. El plan
+## Antes de repartir
 
-El estado vive en `docs/PLAN.md` (o donde el proyecto tenga el suyo), no en la conversación: así se puede parar y seguir con «continúa». Si existe, compruébalo contra el código y sigue por donde va. Si no, lee el proyecto y escríbelo:
+- **¿Hace falta?** Casi siempre basta con hacerlo tú, seguido, aunque haya dicho «swarm»: dilo y empieza. Cada agente vuelve a leer el proyecto y gasta por su cuenta. Compensan si hay trozos de verdad independientes, que en código son menos de los que parece, o si el trabajo no cabe en una conversación.
+- **¿Cuánto merece?** Di en dos líneas las partes, el tiempo aproximado y qué dejarías fuera en una versión corta, y empieza. Si los arreglos se comen ese tiempo, recorta alcance en vez de alargar.
+- **¿Qué puede tumbar el plan?** Un límite de tamaño, un permiso, una API que no hace lo que se supone. Va lo primero, porque descubrirlo a mitad obliga a rehacer.
 
-- **Normas que ya sigue el código,** con un módulo bueno como ejemplo a imitar.
-- **Partes**, cada una con: qué hace, de cuáles depende, qué archivos toca, cómo se comprueba y estado (pendiente, en curso, unida, bloqueada). Una parte cabe en un agente y se puede probar sola.
-- **Preguntas para el usuario** y **decisiones tomadas**, con su porqué.
+## Repartir
 
-Una regla de negocio que no esté en el código ni en los documentos (impuestos, redondeos, permisos, estados de una factura) no se inventa: se apunta como pregunta, esa parte queda bloqueada y se sigue con las demás. Lo técnico y reversible lo decides tú y lo apuntas. Al empezar un plan nuevo, haz juntas las preguntas que bloqueen más partes; si no hay nadie para contestar, sigue con lo que no dependa de ellas.
+- **Por archivos, no por funciones.** Lo que toca los mismos archivos es una sola parte o va seguido con el mismo agente. Dos a la vez suelen bastar.
+- **El encargo de cada agente** cabe en media página: qué tiene que conseguir, qué no puede romper, qué módulo imitar, cómo se comprueba y qué devolver. El cómo es suyo. Cuéntale las decisiones que le afecten, porque no ha visto la conversación.
+- **Cada uno en su copia** (`isolation: "worktree"`), sobre una rama de integración `swarm/<tema>`.
+- **Lo pequeño hazlo tú.** Reactivar a un agente con mucho contexto cuesta más que un arreglo de pocas líneas.
+- **El estado, en el plan del proyecto** solo si puede pasar de una conversación, para seguir con «continúa».
 
-## 2. Cada tanda
+## Revisar
 
-Todo va a una rama de integración, `swarm/<tema>`. La principal no se toca: unirla es del usuario.
+- **Lees tú el diff de cada parte** y pasas todos los tests una vez, al unir.
+- **Un agente revisor es caro:** uno en todo el encargo, si hay permisos, dinero, datos personales o migraciones. No puede haber escrito esa parte, y se le dice qué daño te preocupa. Con una lista de casos raros encontrará algo en todos y habrá que atenderlo.
+- **Con una ronda suele valer,** y el arreglo lo compruebas tú. Si algo falla dos veces, el problema suele ser el planteamiento.
 
-1. **Elige** hasta 3 partes sin dependencias pendientes y que no toquen los mismos archivos. Las migraciones, de una en una, y en una base de datos local o de pruebas.
-2. **Escribe su spec** corto en `docs/specs/<parte>.md`: comportamiento, qué pasa si falla, fuera de alcance y criterios comprobables. Haz commit en la rama de integración para que los agentes lo vean.
-3. **Lanza un agente por parte,** a la vez, con `isolation: "worktree"`. Solo sabe lo que le digas: ruta del spec, módulo a imitar, comandos de comprobación y esto:
-   - Crea tu rama desde la de integración: `git switch -c swarm/<tema>-<parte> swarm/<tema>`.
-   - Escribe tests de los criterios del spec, no de cómo está hecho el código. No se cambia ni se borra un test ajeno para que pase.
-   - Haz commit y devuelve: rama, qué has comprobado con su salida, y dudas. Si falta una regla de negocio, para y dilo.
-4. **Comprueba con otro agente** (`code-reviewer`) que no haya escrito esa parte: spec y diff, pasa los tests y busca un caso real que falle. Solo frena un fallo que se pueda enseñar; lo demás se apunta. Dinero, permisos, autenticación y migraciones los lees además tú.
-5. **Los fallos** vuelven al mismo agente (`SendMessage`). Si a la segunda sigue mal, la parte está mal planteada: rehaz el spec o divídela.
-6. **Une** de una en una y pasa todos los tests después de cada unión. Actualiza el plan, haz commit y quita el worktree y sus ramas ya unidas (`git branch -d`).
+## Al parar
 
-## 3. Al parar
+En corto: qué funciona y cómo probarlo, qué queda apuntado, las preguntas con tu recomendación y la rama. Quita las copias y ramas ya unidas.
 
-En corto: qué está unido y con qué prueba, qué queda, las preguntas pendientes con tu respuesta recomendada, y la rama. Señala con `⚠️` lo que toque dinero, permisos, autenticación o base de datos, para que lo revise a mano. Sin desplegar ni subir nada, salvo que se haya pedido.
+## Límites
+
+- La rama principal, desplegar y subir son del usuario, y sus cambios sin guardar no se tocan.
+- Una regla de negocio que no esté escrita (precios, impuestos, permisos) se pregunta.
+- Las migraciones, de una en una y nunca en producción.
+- Un test no se debilita ni se borra para que pase.
+- Se dice lo que no se ha comprobado.

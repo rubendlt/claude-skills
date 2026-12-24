@@ -140,7 +140,7 @@ Se cargan solas según lo que pidas. También puedes llamarlas por su nombre, co
 | **Proceso** | `investigar` | Investigar y recomendar, con referentes y fuentes. Es la principal |
 | | `ux-craft` | Construir, revisar o pulir una pantalla |
 | | `spec` | Escribir qué debe hacer una función antes de programarla |
-| | `swarm` | Dirigir varios agentes para avanzar solo en un proyecto grande, con plan, specs y comprobación |
+| | `swarm` | Decidir si un trabajo grande merece varios agentes y dirigirlos sin gastar de más |
 | | `best-of-n` | Varias versiones de una sección en paralelo (apagada) |
 | **Criterio** | `conversion` | Que el visitante contacte o pida presupuesto |
 | | `diseno-web` | Layout, tipografía, color, espaciado e imágenes |

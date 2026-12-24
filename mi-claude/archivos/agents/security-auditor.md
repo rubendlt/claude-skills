@@ -1,6 +1,6 @@
 ---
 name: security-auditor
-description: "Audita la seguridad de auth, datos, APIs y permisos. Usar solo si el usuario pide un agente o subagente de seguridad."
+description: "Audita la seguridad de auth, datos, APIs y permisos."
 tools: Read, Glob, Grep
 model: sonnet
 ---

@@ -4,9 +4,8 @@ description: >-
   Investigador de diseño y producto: cómo se suele solucionar algo, qué recomiendan NN/g, Apple HIG, Material y GOV.UK,
   referentes reales capturados y qué conviene en este caso. USAR ante cualquier pregunta que pida juicio o referencias
   (¿cómo se suele hacer?, ¿qué pondrías aquí?, ¿qué te parece?, ¿cuál es mejor?, ¿qué hacen los mejores?), antes de
-  hacer una web, pantalla o sección nueva, o una pieza (tooltip, modal, tabla), y en copy y conversión; también en SEO,
-  arquitectura, librerías o seguridad si la evidencia cambiaría la respuesta. No: ajustes mecánicos, bugs con causa
-  clara, pasada de UX de una pantalla ya hecha (ux-craft).
+  hacer una web, pantalla o sección nueva, o una pieza (tooltip, modal, tabla), y en copy y conversión; también en SEO
+  si la evidencia cambiaría la respuesta. No: backend, ajustes mecánicos, bugs con causa clara, pasada de UX de una pantalla ya hecha (ux-craft).
 argument-hint: "[pregunta o encargo] [--rapido]"
 ---
 

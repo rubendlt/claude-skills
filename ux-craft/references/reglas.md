@@ -36,7 +36,7 @@
 - **Esquinas concéntricas:** radio interior = radio exterior − relleno. El hijo no tiene más radio que el padre (Apple WWDC25, Vercel).
 - **Alturas e iconos en tamaños fijos:** los controles que comparten fila (botón, input, select) miden lo mismo, y los iconos van en 2–3 tamaños (p. ej. 16, 20, 24) según el texto al que acompañan.
 - **La única excepción es el ajuste óptico** de ±1 px cuando la geometría no coincide con lo que se percibe (`web.md` § 7). Es una corrección puntual, no un paso nuevo de la escala.
-- **Se comprueba con inventario, no a ojo:** lista los valores distintos de cada propiedad en lo que se revisa (`p-*`, `gap-*`, `rounded-*` y valores arbitrarios `[13px]` en Tailwind; `padding`, `margin`, `gap`, `borderRadius`, `height` en estilos). Cada valor fuera de la escala, o distinto para el mismo papel, es un **Corregir**. Si la escala no existe, se crea en el archivo de tokens (paso 7) en vez de arreglar valor a valor.
+- **Se comprueba con inventario, no a ojo:** lista los valores distintos de cada propiedad en lo que se revisa (`p-*`, `gap-*`, `rounded-*` y valores arbitrarios `[13px]` en Tailwind; `padding`, `margin`, `gap`, `borderRadius`, `height` en estilos). Cada valor fuera de la escala, o distinto para el mismo papel, es un **Corregir**. Si la escala no existe, se crea en el archivo de tokens en vez de arreglar valor a valor.
 
 ### Tipografía y color
 - **Cifras tabulares** en números que cambian o se comparan; **color con significado fijo** y no como único portador de información. El resto (escala, interlineado, paleta, modo oscuro): skill `diseno-web`.

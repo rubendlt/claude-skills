@@ -136,5 +136,5 @@ Su modelo (divulgativo, no científico) para ordenar decisiones:
   - comercio en móvil: Commerce Cream, ecom.design; portfolios: Killer Portfolio;
   - por color (hex): Design Inspiration; para romper reglas: Brutalist Websites;
   - generales: muz.li, Land-book, Minimal Gallery, Site of Sites, One Page Love, Awwwards, CSSDA, Savee, Cosmos; fuera de la web: typographicposters.com, Brand New (marcas).
-- **Animación** (si el proyecto la admite: skill `movimiento`): Spline, Unicorn Studio, GSAP. Vídeo que avanza con el scroll: GSAP + ScrollyVideo (precarga los fotogramas; el navegador solo da tirones). Si el fondo del vídeo no casa con el de la web (cada pantalla gradúa el color distinto), **máscara degradada en los bordes** con CSS.
+- **Animación** (si el proyecto la admite: skills de Emil, `~/.claude/skills/global/emil.md`): Spline, Unicorn Studio, GSAP. Vídeo que avanza con el scroll: GSAP + ScrollyVideo (precarga los fotogramas; el navegador solo da tirones). Si el fondo del vídeo no casa con el de la web (cada pantalla gradúa el color distinto), **máscara degradada en los bordes** con CSS.
 - **Imágenes con IA:** dar referencias, un boceto aunque sea malo, primer y último fotograma; cuando una sale cerca, usarla de referencia para el resto; si se atasca, dibujar encima en vez de discutir con palabras.

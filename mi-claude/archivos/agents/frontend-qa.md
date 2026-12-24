@@ -1,6 +1,6 @@
 ---
 name: frontend-qa
-description: "Prueba una interfaz en sus estados, tamaños y casos extremos. Usar solo si el usuario pide un agente o subagente de QA."
+description: "Prueba una interfaz en sus estados, tamaños y casos extremos."
 tools: Read, Glob, Grep, Bash
 model: sonnet
 ---

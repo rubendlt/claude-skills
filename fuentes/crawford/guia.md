@@ -150,7 +150,7 @@ Y para cada decisión: **«¿Ayuda a la persona correcta a hacer la acción corr
 - **Pruebas:** pausar la animación, ¿la página sigue explicando la oferta? En un dispositivo lento, ¿llegas al CTA sin esperar?
 - **Malo:** scroll secuestrado, parallax, transiciones largas, slider rápido con texto. «Impuesto de velocidad y de paciencia.»
 - **Bueno, para él:** microinteracciones (hover que responde, campo que confirma), la puerta de coche que cierra con un golpe sólido.
-- Sus fundidos al scroll y carruseles automáticos chocan con proyectos sin movimiento: manda el proyecto. Cómo animar: skill `movimiento`.
+- Sus fundidos al scroll y carruseles automáticos chocan con proyectos sin movimiento: manda el proyecto. Cómo animar: skills de Emil (`~/.claude/skills/global/emil.md`).
 
 ## 8. Móvil
 

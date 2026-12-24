@@ -4,7 +4,7 @@ MAYA se busca en tres capas: **aspecto**, **interacción y movimiento**, y **fun
 
 ## Interacción y movimiento
 
-Cómo construirlo es cosa de la skill `movimiento`; aquí solo se decide si avanzar y cuánto. Si el proyecto prohíbe que algo se mueva solo (por ejemplo, «nada se mueve si no lo mueve el usuario»), solo valen las respuestas a lo que hace el usuario.
+Cómo construirlo es cosa de las skills de Emil (`~/.claude/skills/global/emil.md`); aquí solo se decide si avanzar y cuánto. Si el proyecto prohíbe que algo se mueva solo (por ejemplo, «nada se mueve si no lo mueve el usuario»), solo valen las respuestas a lo que hace el usuario.
 
 | Elemento | Norma del sector (web corporativa típica) | Norma fuera del sector (Apple, Google, Linear, Stripe, Vercel) | Idea avanzada | Ancla | Trampa (se ha pasado) |
 |---|---|---|---|---|---|

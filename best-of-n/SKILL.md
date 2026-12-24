@@ -12,7 +12,7 @@ Encargo: **$ARGUMENTS**
 
 ## Antes de empezar
 
-- **¿Se pueden usar subagentes en esta cuenta?** Si el `CLAUDE.md` global o la memoria dicen que no, no sigas: usa la skill `prototype` (variantes en el mismo árbol, sin subagentes) y dilo en una línea.
+- **¿Ha pedido el usuario esta skill o usar subagentes?** Invocar `best-of-n` ya es pedirlos. Si no ha pedido ninguna de las dos cosas, no sigas: usa la skill `prototype` (variantes en el mismo árbol, sin subagentes) y dilo en una línea.
 - **¿Pieza pequeña?** Un componente suelto va con `prototype`; esta skill es para secciones o páginas donde las variantes necesitan su propio servidor.
 
 ## Protocolo
