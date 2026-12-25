@@ -126,7 +126,7 @@ To make it easier for users to drag and drop files, we’ve made the drop zone:
 - visible at all times
 - more visually responsive to user interactions
 
-We’ve also changed the ‘Choose file’ button to be more consistent with the secondary button in the [Button component](/components/button).
+We’ve also changed the ‘Choose file’ button to be more consistent with the secondary button in the [Button component](/components/button/).
 
 Service teams can change the text on the button and in the ‘No file chosen’ message. We decided to make this text changeable for translation purposes and to let teams be specific about the file to upload. However, teams should aim to keep the text as short as possible for accessibility purposes. For example, screen reader users might find it difficult to use the component if the text is too long.
 
@@ -138,7 +138,7 @@ Users of Dragon, a speech recognition tool, [cannot activate their browser’s n
 
 With the improved File upload component, users can say commands for interacting with web page controls to choose files.
 
-However, due to [browser security features](https://developer.mozilla.org/en-US/docs/Web/Security/User_activation), this may not work right away or on subsequent interactions on the same page. If users cannot interact with the component, they'll first need to perform another action, such as a mouse click.
+However, due to [browser security features](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/User_activation), this may not work right away or on subsequent interactions on the same page. If users cannot interact with the component, they'll first need to perform another action, such as a mouse click.
 
 ## Research on this component
 

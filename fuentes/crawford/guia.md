@@ -31,7 +31,7 @@ description: >-
 - 11. Revisar, probar y medir (antes de rediseñar)
 - 12. Tensiones dentro del canal (decidir con el proyecto)
 
-Criterio de Sam Crawford (@bycrawford), leído entero por subtítulos: **los 42 vídeos** del canal: 40 leídos el 22/11/2026, «The Art of Boring Websites» (pPrO) el 05/12/2026 y «How To Build A Website SO Good Clients Chase You» (0Q6m) el 13/12/2026. Detalle por vídeo en `references/fuentes.md`; los rediseños con su antes y después, en `conversion/references/casos-crawford.md`. Agrupado **por problema, no por vídeo**.
+Criterio de Sam Crawford (@bycrawford), leído entero por subtítulos: **los 43 vídeos** del canal: 40 leídos el 22/11/2026, «The Art of Boring Websites» (pPrO) el 05/12/2026, «How To Build A Website SO Good Clients Chase You» (0Q6m) el 13/12/2026 y «SEO in 2027» (r0fH) el 25/12/2026. Detalle por vídeo en `references/fuentes.md`; los rediseños con su antes y después, en `conversion/references/casos-crawford.md`. Agrupado **por problema, no por vídeo**.
 
 **Cómo leerlo:**
 - **Es criterio, no investigación.** Todos los vídeos acaban vendiendo su agencia o su comunidad, y las cifras casi nunca tienen fuente («casi la mitad se va con más de 3 s», «30-50 % más leads», «-7 % por segundo»). Sus resultados (su hero con formulario: de ~2 a ~10 consultas al día; Home Builder AI: de 1 a 39 consultas de alto valor) son anécdotas suyas, y él mismo avisa de que no se pueden atribuir solo al diseño. Con fuente reconocible: primera impresión en ~50 ms (Lindgaard 2006), pico-final (Kahneman), ley de Fitts, efecto pratfall, búsquedas sin clic ~60 % (SEMrush 2025), Ley Europea de Accesibilidad desde el 28/06/2025. Para evidencia, skill `nng`.
@@ -210,6 +210,7 @@ Fijar los criterios antes de mirar la segunda versión, para no cambiarlos porqu
 
 - **No rediseñar sin diagnosticar.** Un rediseño completo es la forma más cara de arreglar un problema no identificado. Encontrar dónde abandonan, arreglar esa fuga y después decidir.
 - **¿Te encuentran?** (0Q6m) Buscar en Google «servicio + ciudad» y preguntar a ChatGPT a quién contratar; si no sales en la primera página o no te nombra, no llegan.
+- **¿Falla la web o falta gente?** (r0fH) Visitas del mes frente a contactos: muchas visitas y pocos contactos, el problema es la web; pocas visitas que sí contactan, falta tráfico.
 - **Recorrer la ruta de cada tipo de cliente** desde su página de entrada hasta la acción: cada enlace dice qué encontrarás y la página lo da.
 - **Formulario:** dejar vacío un campo obligatorio (¿dice cuál falta?); enviar una prueba y comprobar que llega a la bandeja que se lee; la confirmación dice que se envió y qué pasa después.
 - **Teclado:** Tab por toda la página, ¿se ve el foco?, ¿se llega al CTA? Zoom. Accesibilidad en el brief y en los componentes desde el principio: parchearla al final es caro.

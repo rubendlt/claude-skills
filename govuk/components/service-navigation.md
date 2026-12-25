@@ -43,7 +43,7 @@ The Help users to navigate a service pattern includes some guidance on ‘[Addin
 
 ### Adding language navigation
 
-If you use the [trial Language navigation component](/components/language-navigation) and provide your whole service in more than one language, you can use the 'end' slot to show language options within the Service navigation and align it with navigation items.
+If you use the [trial Language navigation component](/components/language-navigation/) and provide your whole service in more than one language, you can use the 'end' slot to show language options within the Service navigation and align it with navigation items.
 
 ### Align the end slot with the navigation items
 
@@ -59,7 +59,7 @@ If you use Nunjucks:
 1. Place the custom HTML code in the `html` option of the `end` slot.
 2. Set the `align` option of the `end` slot to `"inline"`.
 
-This can help save space when showing tools users expect to see in that area, like a [language navigation](/components/language-navigation), or authentication and account links.
+This can help save space when showing tools users expect to see in that area, like a [language navigation](/components/language-navigation/), or authentication and account links.
 
 ### Make sure the ‘aria-label’ is accurate for users of assistive technology
 

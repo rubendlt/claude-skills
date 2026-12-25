@@ -5,6 +5,7 @@
 - **No rediseñar sin diagnosticar:** encontrar dónde abandonan y arreglar esa fuga (Crawford). Dos preguntas: ¿la página me convence?, ¿el registro me hace echarme atrás? (Koomen, YC § 2). Y la conversión no se arregla solo en la landing: ¿el anuncio prometía otra cosa?, ¿qué pasa tras el botón? (Dill, YC § 2).
 - **Una décima de segundo vale dinero** (con fuente): Deloitte para Google, 37 marcas, móvil 0,1 s más rápido = +8,4 % de conversión en retail. Antes de tocar nada, apuntar el valor de un cliente nuevo y los contactos por cada 100 visitas, y medir cada cambio contra eso (Crawford § 11).
 - **¿Te encuentran?** Buscar en Google «servicio + ciudad» y preguntar a ChatGPT a quién contratar; si no sales en la primera página o no te nombra, no llegan. El servicio, con el nombre que busca el cliente (Crawford, 0Q6m).
+- **¿Falla la web o falta gente?** Visitas del mes frente a contactos: muchas visitas y pocos contactos, arreglar la web; pocas visitas que sí contactan, traer tráfico (Crawford, r0fH).
 - **Recorrer la ruta de cada tipo de cliente**, y al revés desde la confirmación, buscando callejones y frenos (Crawford, Self-Made).
 - **Probar el formulario:** campo obligatorio vacío, envío real que llega a la bandeja que se lee, confirmación clara (Crawford).
 - **Teclado y zoom:** Tab por toda la página, foco visible, se llega al CTA (Crawford). Señales de abandono: sin HTTPS, © viejo, noticias paradas, enlaces rotos.

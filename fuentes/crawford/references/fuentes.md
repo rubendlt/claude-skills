@@ -1,6 +1,6 @@
 # Fuentes: vídeos leídos
 
-Vídeos de [@bycrawford](https://www.youtube.com/@bycrawford) (Sam Crawford, agencia by Crawford) leídos enteros por subtítulos automáticos en inglés: los 42 vídeos públicos del canal a 13/12/2026 (40 el 22/11, pPrO el 05/12, 0Q6m el 13/12). Abreviatura = primeros 4 caracteres del ID. Los subtítulos de 4xx9 y LaWw llegan traducidos automáticamente (calidad menor, ideas claras). Los 16 últimos se bajaron con `youtube-transcript-api` porque yt-dlp recibía HTTP 429.
+Vídeos de [@bycrawford](https://www.youtube.com/@bycrawford) (Sam Crawford, agencia by Crawford) leídos enteros por subtítulos automáticos en inglés: los 43 vídeos públicos del canal a 25/12/2026 (40 el 22/11, pPrO el 05/12, 0Q6m el 13/12, r0fH el 25/12). Abreviatura = primeros 4 caracteres del ID. Los subtítulos de 4xx9 y LaWw llegan traducidos automáticamente (calidad menor, ideas claras). Los 16 últimos se bajaron con `youtube-transcript-api` porque yt-dlp recibía HTTP 429.
 
 | Abrev. | Vídeo | Vistas | Usado en |
 |---|---|---|---|
@@ -46,3 +46,4 @@ Vídeos de [@bycrawford](https://www.youtube.com/@bycrawford) (Sam Crawford, age
 | Rq4Y | [The Most Valuable Web Design Advice You'll Ever Hear](https://www.youtube.com/watch?v=Rq4YEmDwV_g) | 5,8 K | §5, §11; casos asesoría y Home Builder AI |
 | pPrO | [The Art of Boring Websites](https://www.youtube.com/watch?v=pPrOvXERhO0) (29/11/2026, leído el 05/12) | — | §11 (velocidad, Deloitte; medir antes de cambiar) |
 | 0Q6m | [How To Build A Website SO Good Clients Chase You](https://www.youtube.com/watch?v=0Q6msJrK4go) (06/12/2026, leído el 13/12) | — | §3 (contacto a la primera), §4 (logos solos), §11 (¿te encuentran?); el resto repite o es negocio de agencia |
+| r0fH | [SEO in 2027: NEW Secrets, Tips & Strategies](https://www.youtube.com/watch?v=r0fHcR1Nqus) (24/12/2026, leído el 25/12; patrocinado por Weglot) | — | §11 (¿web o tráfico?); el resto es SEO básico y traducción del patrocinador |

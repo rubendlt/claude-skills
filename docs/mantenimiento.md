@@ -72,7 +72,7 @@ Ninguna salida pasa de 14 KB, porque Claude Code corta las de más de unos 15 y 
 
 **Consejo nuevo de un autor:** se añade en su guía de `fuentes/` y, resumido con su autor entre paréntesis, en el `references/criterio.md` del tema. Un autor nuevo no crea una skill: se reparte por temas.
 
-**Buscar vídeos nuevos** (última revisión: 19/12/2026, hasta los publicados el 17/12): `yt-dlp` reciente en un venv (el del sistema no lista canales) con `--flat-playlist --print '%(id)s|%(title)s' https://www.youtube.com/@<canal>/videos` y comparar los IDs con `fuentes/<autor>/` (por los 4 primeros caracteres); fecha con `--js-runtimes node --print '%(upload_date)s'`; subtítulos con `youtube-transcript-api`. Kole Jain y Tim Gabe no guardan todos los IDs: comparar por fecha de publicación. Vistos y no leídos a propósito: anuncios de Mobbin (a1DB, 9NeX), tutoriales de Figma de UX Peak, Tim Gabe (29 sin subtítulos en su día) y de YC «How To Design In The Agent Era» (P06R) y Susan Kare (YEvL), de agosto.
+**Buscar vídeos nuevos** (última revisión: 25/12/2026, hasta los publicados el 24/12): `yt-dlp` reciente en un venv (el del sistema no lista canales) con `--flat-playlist --print '%(id)s|%(title)s' https://www.youtube.com/@<canal>/videos` y comparar los IDs con `fuentes/<autor>/` (por los 4 primeros caracteres); fecha con `--js-runtimes node --print '%(upload_date)s'`; subtítulos con `youtube-transcript-api`. Kole Jain y Tim Gabe no guardan todos los IDs: comparar por fecha de publicación. Vistos y no leídos a propósito: anuncios de Mobbin (a1DB, 9NeX), tutoriales de Figma de UX Peak, Tim Gabe (29 sin subtítulos en su día) y de YC «How To Design In The Agent Era» (P06R) y Susan Kare (YEvL), de agosto.
 
 ## Actualizar el material de terceros
 

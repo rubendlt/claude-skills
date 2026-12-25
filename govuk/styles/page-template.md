@@ -174,11 +174,11 @@ Add a class to the container. This is useful if you want to make the page wrappe
 Add other attributes than `class` to the container element. Add each attribute and its value in the `containerAttributes` object.
 
 Add content after the opening `<div class=”govuk-width-container”>` element that limits the width of the page.
-For example: the [Back link component](/components/back-link), [Breadcrumbs component](/components/breadcrumbs).
+For example: the [Back link component](/components/back-link/), [Breadcrumbs component](/components/breadcrumbs/).
 
 Deprecated - Use [`containerStart`](#containerstart-block) instead.
 Add content that needs to appear outside the `<main>` element.
-For example: the [Back link component](/components/back-link), [Breadcrumbs component](/components/breadcrumbs).
+For example: the [Back link component](/components/back-link/), [Breadcrumbs component](/components/breadcrumbs/).
 
 Add content just before the closing `</div>` of the width container.
 

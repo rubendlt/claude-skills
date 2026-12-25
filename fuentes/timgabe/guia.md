@@ -11,7 +11,7 @@ description: >-
 
 # Tim Gabe: diseño web y de producto por problema
 
-Tips de **45 vídeos** de @TimGabe (diseñador de producto, ex-Spotify, agencia Sipsap), leídos por subtítulos y agrupados **por problema, no por vídeo**. Es **criterio de un diseñador**, no investigación: las cifras (85 %, ×2, +23 %…) son reglas de bolsillo o datos que él cita (Baymard, Unbounce, Adapty, RevenueCat) y no están contrastados. Para evidencia de usabilidad, skill `nng`.
+Tips de **47 vídeos** de @TimGabe (diseñador de producto, ex-Spotify, agencia Sipsap), leídos por subtítulos y agrupados **por problema, no por vídeo**. Es **criterio de un diseñador**, no investigación: las cifras (85 %, ×2, +23 %…) son reglas de bolsillo o datos que él cita (Baymard, Unbounce, Adapty, RevenueCat) y no están contrastados. Para evidencia de usabilidad, skill `nng`.
 
 ## Cómo usarla
 

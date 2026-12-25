@@ -12,7 +12,7 @@ Help users understand:
 - the order they should complete tasks in
 - when they've completed tasks
 
-Complete multiple tasks pages use a [Task list component](/components/task-list) for each group of tasks on the page.
+Complete multiple tasks pages use a [Task list component](/components/task-list/) for each group of tasks on the page.
 
 ## When to use this pattern
 
@@ -120,4 +120,4 @@ This pattern was previously named ‘Task list’ and was [developed by a team a
 
 It was then iterated by a cross-government collaboration and published as a new [Task list component](/components/task-list/) with updated guidance and research.
 
-See the [research on the Task list component](/components/task-list#research-on-this-component) for details of research done, and known issues and gaps.
+See the [research on the Task list component](/components/task-list/#research-on-this-component) for details of research done, and known issues and gaps.

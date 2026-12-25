@@ -1,20 +1,20 @@
 # NN/g por temas
 
-1750 artículos en 45 temas. Cada línea: `slug` · título · actualizado.
+1752 artículos en 45 temas. Cada línea: `slug` · título · actualizado.
 
 - [Accessibility](#accessibility) (33)
 - [Agile](#agile) (33)
 - [Analytics & Metrics](#analytics-and-metrics) (52)
 - [Application Design](#applications) (91)
-- [Artificial Intelligence](#ai) (140)
+- [Artificial Intelligence](#ai) (142)
 - [B2B Websites](#b2b-websites) (15)
 - [Behavior Patterns](#behavior-patterns) (62)
 - [Branding](#branding) (22)
 - [Content Strategy](#content-strategy) (61)
 - [Corporate Websites](#corporate-websites) (18)
 - [Customer Journeys](#customer-journeys) (54)
-- [Design Patterns](#design-patterns) (101)
-- [Design Process](#ux-design-process) (149)
+- [Design Patterns](#design-patterns) (102)
+- [Design Process](#ux-design-process) (150)
 - [Ecommerce](#e-commerce) (92)
 - [Email](#email) (24)
 - [Eyetracking](#eyetracking) (30)
@@ -32,13 +32,13 @@
 - [Personas](#personas) (18)
 - [Persuasive Design](#persuasive-design) (41)
 - [Prototyping](#prototyping) (21)
-- [Psychology and UX](#psychology-and-ux) (77)
+- [Psychology and UX](#psychology-and-ux) (78)
 - [Remote UX Work](#remote-ux-work) (16)
 - [Research Methods](#research-methods) (191)
 - [Search](#search) (42)
 - [Social Media](#social-media) (20)
 - [Strategy](#strategy) (125)
-- [Study Guides](#study-guide) (33)
+- [Study Guides](#study-guide) (34)
 - [UX Careers](#careers-ux) (40)
 - [UX Humor](#ux-humor) (12)
 - [UX Teams](#ux-teams) (75)
@@ -271,7 +271,11 @@
 
 ## Artificial Intelligence <a id="ai"></a>
 
-- `raw-data-vs-synthesized-data` · Can AI Generate Good Designs from Raw User Data? · 2026-11-21
+- `ai-ux-getting-started` · AI for UX: Getting Started with 6 Core Proficiencies · 2026-12-14
+- `top-articles-2026` · Top 10 UX Articles of 2026 · 2026-12-14
+- `top-guides-2026` · Top 10 UX Study Guides and Glossaries: 2026 Edition · 2026-12-11
+- `dogfooding` · Dogfooding vs. QA vs. User Research · 2026-11-24
+- `raw-data-vs-synthesized-data` · Can AI Generate Good Designs from Raw User Data? · 2026-11-22
 - `research-in-the-loop` · Research-In-The-Loop: How UXR Adapts to Development at AI Speed · 2026-11-16
 - `ai-work-study-guide` · Using AI for UX Work: Study Guide · 2026-11-12
 - `ux-vs-experience-design` · Experience Design: Dropping the “User” from “User Experience” · 2026-11-09
@@ -297,7 +301,6 @@
 - `vague-prototyping` · Prompt to Design Interfaces · 2026-08-19
 - `ai-prototyping` · AI Prototyping in Real Design Contexts · 2026-08-19
 - `prove-framework` · How to Decide When an AI Tool Is Worth Keeping · 2026-08-07
-- `dogfooding` · Dogfooding vs. QA vs. User Research · 2026-08-07
 - `ux-context-design` · UX-Context Design: Using UX Knowledge to Inform AI-Generated Design · 2026-07-24
 - `dimensions-of-ai-chatbots` · The 5 Dimensions of Site-Specific AI Chatbots · 2026-07-09
 - `crafting-ai-explanations` · Crafting AI Explanations for Every Role in Your Enterprise · 2026-07-02
@@ -399,7 +402,6 @@
 - `ai-prompt-structure` · Prompt Structure in Conversations with Generative AI · 2024-01-30
 - `ai-articulation-barrier` · Overcoming the Articulation Barrier in Generative AI Using Hybrid Interfaces · 2024-01-30
 - `ai-tools-productivity-gains` · AI Improves Employee Productivity by 66% · 2024-01-30
-- `ai-ux-getting-started` · AI for UX: Getting Started · 2024-01-26
 - `chatgpt-productivity` · ChatGPT Lifts Business Professionals’ Productivity and Improves Work Quality · 2024-01-26
 - `mental-model-ai-assistants` · Mental Models for Intelligent Assistants · 2023-06-07
 - `intelligent-assistants-poor-usability-high-adoption` · The Paradox of Intelligent Assistants: Poor Usability, High Adoption · 2023-06-07
@@ -497,7 +499,7 @@
 
 ## Branding <a id="branding"></a>
 
-- `design-systems-101` · Design Systems 101 · 2026-08-27
+- `design-systems-101` · Design Systems 101 · 2026-12-06
 - `design-systems-vs-style-guides` · Design Systems vs. Style Guides · 2026-04-21
 - `3-cs-microcopy` · The 3 C’s of Informational Microcopy · 2026-03-20
 - `intranet-merger-or-acquisition` · Intranet Design After a Merger or Acquisition · 2026-01-14
@@ -664,6 +666,7 @@
 
 ## Design Patterns <a id="design-patterns"></a>
 
+- `top-articles-2026` · Top 10 UX Articles of 2026 · 2026-12-14
 - `design-pattern-guidelines` · Design-Pattern Guidelines: Study Guide · 2026-09-14
 - `tabs-used-right` · Tabs, Used Right · 2026-09-02
 - `skeleton-screens` · Skeleton Screens 101 · 2026-09-02
@@ -768,6 +771,9 @@
 
 ## Design Process <a id="ux-design-process"></a>
 
+- `ux-research-cheat-sheet` · UX Research Cheat Sheet · 2026-12-14
+- `top-articles-2026` · Top 10 UX Articles of 2026 · 2026-12-14
+- `design-systems-101` · Design Systems 101 · 2026-12-06
 - `journey-mapping-101` · Journey Mapping 101 · 2026-11-14
 - `surveys-design-cycle` · How to Run Surveys at Every Stage of the Design Cycle · 2026-11-10
 - `ux-agentic-software-factories` · The Role of UX in Agentic Software Factories · 2026-10-29
@@ -778,7 +784,6 @@
 - `ux-deliverables-glossary` · UX Deliverables: Glossary · 2026-09-09
 - `problem-statements` · Problem Statements in UX Discovery · 2026-09-02
 - `user-need-statements` · User Need Statements · 2026-09-02
-- `design-systems-101` · Design Systems 101 · 2026-08-27
 - `vague-prototyping` · Prompt to Design Interfaces · 2026-08-19
 - `ai-prototyping` · AI Prototyping in Real Design Contexts · 2026-08-19
 - `how-might-we-questions` · Using “How Might We” Questions · 2026-08-19
@@ -832,7 +837,6 @@
 - `design-thinking-study-guide` · Design Thinking: Study Guide · 2024-03-20
 - `scenario-mapping-personas` · Scenario Mapping: Design Ideation Using Personas · 2024-02-13
 - `design-principles` · Design Principles to Support Better Decision Making · 2024-02-13
-- `ux-research-cheat-sheet` · UX Research Cheat Sheet · 2024-02-13
 - `roadmap-types` · 3 Types of Roadmaps in UX and Product Design · 2024-02-07
 - `discovery-in-agile` · Discovery in Agile · 2024-02-06
 - `design-risk-management` · Design Risks: How to Assess, Mitigate, and Manage Them · 2024-02-02
@@ -1942,6 +1946,8 @@
 
 ## Psychology and UX <a id="psychology-and-ux"></a>
 
+- `top-guides-2026` · Top 10 UX Study Guides and Glossaries: 2026 Edition · 2026-12-11
+- `common-ground` · Common Ground and UX · 2026-12-08
 - `aesthetic-usability-effect` · The Aesthetic-Usability Effect · 2026-09-01
 - `mental-models` · Mental Models and User Experience Design · 2026-09-01
 - `psychology-study-guide` · Psychology for UX: Study Guide · 2026-08-27
@@ -1976,7 +1982,6 @@
 - `information-scent` · Information Scent: How Users Decide Where to Go Next · 2024-01-24
 - `information-foraging` · Information Scent: How Users Decide Where to Go Next · 2024-01-24
 - `power-law-learning` · The Power Law of Learning: Consistency vs. Innovation in User Interfaces · 2023-09-15
-- `common-ground` · Common Ground and UX · 2023-04-12
 - `principle-closure` · Principle of Closure in Visual Design · 2023-03-08
 - `common-region` · The Principle of Common Region: Containers Create Groupings · 2023-03-06
 - `efficiency-vs-expectations` · Don’t Prioritize Efficiency Over Expectations · 2023-01-18
@@ -2041,6 +2046,9 @@
 
 ## Research Methods <a id="research-methods"></a>
 
+- `ux-research-cheat-sheet` · UX Research Cheat Sheet · 2026-12-14
+- `usability-testing-101` · Usability Testing 101 · 2026-11-30
+- `dogfooding` · Dogfooding vs. QA vs. User Research · 2026-11-24
 - `qual-research-methods` · Qualitative User-Research Methods: An Overview · 2026-11-21
 - `research-in-the-loop` · Research-In-The-Loop: How UXR Adapts to Development at AI Speed · 2026-11-16
 - `surveys-design-cycle` · How to Run Surveys at Every Stage of the Design Cycle · 2026-11-10
@@ -2055,10 +2063,8 @@
 - `measuring-perceived-usability` · Beyond NPS: SUS, NASA-TLX, and the Single Ease Question · 2026-08-19
 - `user-interviews` · User Interviews 101 · 2026-08-12
 - `prove-framework` · How to Decide When an AI Tool Is Worth Keeping · 2026-08-07
-- `dogfooding` · Dogfooding vs. QA vs. User Research · 2026-08-07
 - `rating-scales` · Rating Scales in UX Research: Likert or Semantic · 2026-08-07
 - `selection-criteria` · Selection Criteria: How to Pick Your Participants · 2026-07-27
-- `usability-testing-101` · Usability (User) Testing 101 · 2026-07-15
 - `survey-bots` · Kick the Bots Out of Your Survey Data · 2026-06-26
 - `diary-study-incentives` · Incentive Structures for Diary Studies · 2026-06-18
 - `convenience-vs-probability-sampling` · Convenience vs. Probability Sampling in UX Research · 2026-05-25
@@ -2109,7 +2115,6 @@
 - `ux-benchmarking-repository` · Documenting a UX-Benchmarking Study · 2024-02-17
 - `the-funnel-technique-in-qualitative-user-research` · The Funnel Technique in Qualitative User Research · 2024-02-13
 - `critical-incident-technique` · The Critical Incident Technique in UX · 2024-02-13
-- `ux-research-cheat-sheet` · UX Research Cheat Sheet · 2024-02-13
 - `why-field-study-sessions-go-wrong` · Why Field-Study Sessions Go Wrong: 5 Recommendations · 2024-02-08
 - `field-studies-done-right-fast-and-observational` · Field Studies Done Right: Fast and Observational · 2024-02-08
 - `field-studies` · Field Studies · 2024-02-06
@@ -2303,7 +2308,7 @@
 
 ## Strategy <a id="strategy"></a>
 
-- `design-systems-101` · Design Systems 101 · 2026-08-27
+- `design-systems-101` · Design Systems 101 · 2026-12-06
 - `research-recommendations-roadmap` · How to Get Research Recommendations on the Roadmap · 2026-05-29
 - `mvp-definition` · Minimum Viable Product (MVP): Definition · 2026-04-09
 - `ux-strategy` · UX Strategy: Definition and Components · 2026-04-09
@@ -2431,6 +2436,7 @@
 
 ## Study Guides <a id="study-guide"></a>
 
+- `top-guides-2026` · Top 10 UX Study Guides and Glossaries: 2026 Edition · 2026-12-11
 - `ai-work-study-guide` · Using AI for UX Work: Study Guide · 2026-11-12
 - `ai-functionality-study-guide` · How AI Works and How Users Think About It: Study Guide · 2026-09-23
 - `designing-ai-study-guide` · Designing AI Products and Features: Study Guide · 2026-09-17
@@ -2525,6 +2531,7 @@
 
 ## UX Teams <a id="ux-teams"></a>
 
+- `common-ground` · Common Ground and UX · 2026-12-08
 - `empathy-mapping` · Empathy Mapping: The First Step in Design Thinking · 2026-10-06
 - `user-need-statements` · User Need Statements · 2026-09-02
 - `affinity-diagram` · Affinity Diagramming for Sorting UX Findings and Ideas · 2026-08-19
@@ -2567,7 +2574,6 @@
 - `factors-ux-maturity` · Four Factors in UX Maturity · 2023-06-29
 - `day-0-calls` · Day-0 Calls: Avoid UX-Workshop Disasters by Aligning on the Basics in Advance · 2023-05-23
 - `using-empathy-maps` · When to Empathy Map: 3 Options · 2023-04-25
-- `common-ground` · Common Ground and UX · 2023-04-12
 - `designops-team-structures` · 5 DesignOps Team Structures · 2022-11-14
 - `designops-roles-partnerships` · Who Does DesignOps? Common DesignOps Roles and Partnerships · 2022-08-31
 - `start-designops` · 3 Steps for Getting Started with DesignOps · 2022-07-20
@@ -2603,13 +2609,13 @@
 
 ## User Testing <a id="user-testing"></a>
 
+- `usability-testing-101` · Usability Testing 101 · 2026-11-30
+- `dogfooding` · Dogfooding vs. QA vs. User Research · 2026-11-24
 - `qual-research-methods` · Qualitative User-Research Methods: An Overview · 2026-11-21
 - `usability-101-introduction-to-usability` · Usability 101: Introduction to Usability · 2026-11-06
 - `aesthetic-usability-effect` · The Aesthetic-Usability Effect · 2026-09-01
 - `which-ux-research-methods` · When to Use Which User-Experience Research Methods · 2026-08-20
 - `affinity-diagram` · Affinity Diagramming for Sorting UX Findings and Ideas · 2026-08-19
-- `dogfooding` · Dogfooding vs. QA vs. User Research · 2026-08-07
-- `usability-testing-101` · Usability (User) Testing 101 · 2026-07-15
 - `parallel-and-iterative-design` · Parallel & Iterative Design + Competitive Testing = High Usability · 2026-06-24
 - `user-panels-101` · Internal User Panels · 2026-06-19
 - `user-panels-fail` · Why User Panels Fail · 2026-04-28

@@ -36,6 +36,7 @@ Criterio de diseñadores, salvo donde se cita un estudio. Cada consejo lleva su 
 - **Un enfoque por pantalla** (Hick) y prueba social en vivo si es real (Gabe).
 - **Monetizar tras el valor**, con mejoras contextuales y no muros (Gabe, Tinder).
 - **Un momento propio en tres sitios:** antes de cobrar, el trabajo hecho con sus datos (Juno junta sus medicinas y síntomas en «tu coach» justo antes del paywall); en la primera victoria, unos segundos de anticipación (la caja fuerte de Freecash gira ~6 s); en el hábito que se repite, un pequeño ritual en vez del toast genérico (Documented firma al sellar un registro). El tono según el público (Gabe, FaXA).
+- **Atar la app a un momento del día que ya existe** (Stoic, mañana y noche) y, si ese momento desaparece, ofrecer otro. Variar los avisos: el que siempre es igual deja de verse (Gabe, 7yFN).
 - **Aversión a la pérdida** en avisos de límite: enseñar qué se pierde en concreto, sin cuentas atrás falsas ni botones que avergüenzan (UX Peak § 12).
 
 ## 3. Gamificación (con cuidado)

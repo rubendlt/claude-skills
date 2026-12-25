@@ -22,7 +22,7 @@ Avoid opening links in a new tab or window. It can be disorienting - and [can ca
 
 If you need a link to open in a new tab, include the words ‘opens in new tab’ as part of the link. A use case example is to stop the user losing information they’ve entered into a form. There's no need to tell the user the new tab opens in a new window as this is the default behaviour for most browsers.
 
-Include `rel="noreferrer noopener"` along with `target="_blank"` to reduce the risk of [reverse tabnabbing](https://owasp.org/www-community/attacks/Reverse_Tabnabbing). The following example shows how to do this in HTML.
+Include `rel="noreferrer noopener"` along with `target="_blank"` to reduce the risk of [reverse tabnabbing](https://community.owasp.org/attacks/Reverse_Tabnabbing). The following example shows how to do this in HTML.
 
 If you're displaying lots of links together and want to save space and avoid repetition, consider doing both of the following:
 

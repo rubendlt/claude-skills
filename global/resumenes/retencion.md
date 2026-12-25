@@ -3,6 +3,7 @@
 Decide qué hace volver: valor, hábito, rachas y avisos. Las cifras de rachas miden volver a la app, no formar el hábito.
 
 - **Primero que el trabajo salga rápido y bien;** el diseño emocional va después y puntual. [timgabe/onboarding-retencion:retencion-habito-y]
+- **Ata la app a un momento del día que ya existe;** si desaparece, ofrece otro. [timgabe/onboarding-retencion:atar-el-habito]
 - **Deja congelar y recuperar la racha** (Duolingo: congelar, +0,38 % de usuarios diarios): diseña para volver tras fallar. [mobbin:4]
 - **Pedir poco para mantenerla** (una lección) subió un 40 % las rachas de 7 días, aunque otro dato de Duolingo no vio más usuarios activos. [mobbin:4, ux-craft/movil:8]
 - **Puntos, insignias y rankings solos no bastan;** un ranking, en un grupo pequeño donde se pueda ganar. [timgabe/gamificacion]

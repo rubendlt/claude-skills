@@ -72,11 +72,11 @@ Black includes a ‘primary’ black, with tints to show greys. White has no var
 
 ## Organisation colours
 
-You can find brand colours for government departments and organisations in the [\_colours-organisations file in GOV.UK Frontend](https://github.com/alphagov/govuk-frontend/blob/main/packages/govuk-frontend/src/govuk/settings/_colours-organisations.scss).
+You can find brand colours for government departments and organisations in the [`$govuk-colours-organisations` Sass map in GOV.UK Frontend](https://frontend.design-system.service.gov.uk/sass-api-reference/#govuk-colours-organisations).
 
 This file is maintained on a best effort basis and is assembled from a number of sources, including:
 
 - [UK Government brand resource centre](https://brand.gov.uk/)
 - Cabinet Office branding team
-- [Design102](https://design102.co.uk/), the government's in-house design studio
+- [Design102](https://d102.co.uk/), the government's in-house design studio
 - Communications teams from individual organisations

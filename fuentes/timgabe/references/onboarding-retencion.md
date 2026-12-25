@@ -28,6 +28,11 @@ Peak-end, primeras sesiones, retención y diseño emocional. Para productos con 
 - **En el hábito que se repite, un pequeño ritual** en vez del toast genérico: Documented añade una firma al sellar un registro; rápido, porque se repite.
 - **El tono depende del público:** la caja fuerte de juego quitaría seriedad a una app para padres.
 
+## Atar el hábito a un momento del día (7yFN, 14/12/2026)
+Los estudios los cita él sin enlazarlos; sin contrastar.
+- **Un momento que ya existe:** Stoic, mañana y noche. Si el momento desaparece, el hábito cae aunque la app no cambie (los pódcast en la hora de ir al trabajo, -23 % al cerrar las oficinas en 2020): cuando alguien deja de venir, ofrecer otro momento antes que insistir en el mismo.
+- **Variar el aviso y decir qué pasa:** el que siempre es igual deja de verse. En un estudio de avisos de seguridad, a las dos semanas se seguía el 76 % de los que cambiaban de aspecto y el 55 % de los fijos.
+
 ## Retención, hábito y emoción (Tinder, D9SX, uoLp, AnL4, Du2l)
 - **Tres capas:** (1) base de experiencia (que el trabajo se haga rápido y bien; antes de cualquier visual, mapear el flujo central y pantallas), (2) interfaz como insignia de confianza, (3) diseño emocional puntual.
 - **Tinder, 5 principios:** micro-recompensas frecuentes (deslizar); valor en <60 s; **diseño a prueba de rechazo** (doble ciego: nadie sabe quién rechazó); visualizar la victoria (match = pantalla de celebración, además se comparte); **monetizar tras el valor**, con mejoras contextuales y no muros.

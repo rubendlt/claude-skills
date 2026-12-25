@@ -206,5 +206,6 @@ Tips de **32 de sus 55 vídeos** leídos por subtítulos (B2Fr, el 19/12/2026) (
 ## Pendiente
 
 - Los 12 vídeos antes bloqueados ya están leídos, salvo «Create A Portfolio With No Experience», «Prototyping Professional Load Animations in Figma: Part 1» e «I spent a week gamifying apps» (no aplican a webs corporativas).
+- «Why everyone can tell you’re a vibe coder» (NHOC, 20/11/2026) está leído: es el § 9.
 - 21 vídeos con subtítulos descargados y sin leer (Figma paso a paso, macOS, móvil, dashboards básicos, micro-animaciones, recursos, precios freelance, rediseños de Spotify/Google/finanzas/skincare). Repetir la lectura si hace falta más detalle.
 - Descarga de subtítulos: `yt-dlp` reciente en un venv + `--cookies-from-browser firefox --ignore-no-formats-error`. Sin cookies, YouTube devuelve 429.

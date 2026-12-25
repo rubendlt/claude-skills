@@ -1,5 +1,13 @@
 slug	titulo	publicado	actualizado	temas	lastmod
-raw-data-vs-synthesized-data	Can AI Generate Good Designs from Raw User Data?	2026-11-20	2026-11-21	"[[""ai"", ""Artificial Intelligence""]]"	2026-11-21
+ux-research-cheat-sheet	UX Research Cheat Sheet	2026-12-04	2026-12-14	"[[""research-methods"", ""Research Methods""], [""ux-design-process"", ""Design Process""]]"	2026-12-14
+ai-ux-getting-started	AI for UX: Getting Started with 6 Core Proficiencies	2026-12-11	2026-12-14	"[[""ai"", ""Artificial Intelligence""]]"	2026-12-14
+top-articles-2026	Top 10 UX Articles of 2026	2026-12-18	2026-12-14	"[[""ai"", ""Artificial Intelligence""], [""ux-design-process"", ""Design Process""], [""design-patterns"", ""Design Patterns""]]"	2026-12-14
+top-guides-2026	Top 10 UX Study Guides and Glossaries: 2026 Edition	2026-12-11	2026-12-11	"[[""study-guide"", ""Study Guides""], [""ai"", ""Artificial Intelligence""], [""psychology-and-ux"", ""Psychology and UX""]]"	2026-12-11
+common-ground	Common Ground and UX	2021-05-09	2026-12-08	"[[""ux-teams"", ""UX Teams""], [""psychology-and-ux"", ""Psychology and UX""]]"	2026-12-07
+design-systems-101	Design Systems 101	2026-12-04	2026-12-06	"[[""ux-design-process"", ""Design Process""], [""strategy"", ""Strategy""], [""branding"", ""Branding""]]"	2026-12-06
+usability-testing-101	Usability Testing 101	2026-11-27	2026-11-30	"[[""user-testing"", ""User Testing""], [""research-methods"", ""Research Methods""]]"	2026-11-30
+dogfooding	Dogfooding vs. QA vs. User Research	2026-08-07	2026-11-24	"[[""research-methods"", ""Research Methods""], [""user-testing"", ""User Testing""], [""ai"", ""Artificial Intelligence""]]"	2026-11-24
+raw-data-vs-synthesized-data	Can AI Generate Good Designs from Raw User Data?	2026-11-20	2026-11-22	"[[""ai"", ""Artificial Intelligence""]]"	2026-11-22
 qual-research-methods	Qualitative User-Research Methods: An Overview	2026-11-20	2026-11-21	"[[""research-methods"", ""Research Methods""], [""user-testing"", ""User Testing""]]"	2026-11-21
 research-in-the-loop	Research-In-The-Loop: How UXR Adapts to Development at AI Speed	2026-11-13	2026-11-16	"[[""research-methods"", ""Research Methods""], [""ai"", ""Artificial Intelligence""]]"	2026-11-16
 journey-mapping-101	Journey Mapping 101	2026-11-13	2026-11-14	"[[""customer-journeys"", ""Customer Journeys""], [""ux-design-process"", ""Design Process""]]"	2026-11-14
@@ -47,7 +55,6 @@ breadcrumbs	Breadcrumbs: 11 Design Guidelines for Desktop and Mobile	2018-12-23	
 ai-empathy-mapping	AI Can't Replace Real Research in Empathy Mapping	2026-08-28	2026-08-27	"[[""ai"", ""Artificial Intelligence""], [""research-methods"", ""Research Methods""]]"	2026-08-27
 psychology-study-guide	Psychology for UX: Study Guide	2024-01-10	2026-08-27	"[[""psychology-and-ux"", ""Psychology and UX""], [""study-guide"", ""Study Guides""], [""persuasive-design"", ""Persuasive Design""], [""behavior-patterns"", ""Behavior Patterns""]]"	2026-08-27
 user-journeys-vs-user-flows	User Journeys vs. User Flows	2023-04-16	2026-08-27	"[[""customer-journeys"", ""Customer Journeys""]]"	2026-08-27
-design-systems-101	Design Systems 101	2021-04-11	2026-08-27	"[[""ux-design-process"", ""Design Process""], [""strategy"", ""Strategy""], [""branding"", ""Branding""]]"	2026-08-27
 user-story-mapping	Mapping User Stories in Agile	2021-01-24	2026-08-27	"[[""agile"", ""Agile""]]"	2026-08-27
 eval-ai-output	One AI Output Is an Example, Not an Evaluation	2026-08-14	2026-08-21	"[[""ai"", ""Artificial Intelligence""]]"	2026-08-21
 artificial-intelligence-glossary	Artificial Intelligence: Glossary	2026-08-21	2026-08-20	"[[""ai"", ""Artificial Intelligence""]]"	2026-08-20
@@ -66,7 +73,6 @@ psychological-ownership	Psychological Ownership: Own the Right Things	2026-08-14
 photos-as-web-content	Photos as Web Content	2010-11-01	2026-08-13	"[[""visual-design"", ""Visual Design""], [""eyetracking"", ""Eyetracking""], [""web-usability"", ""Web Usability""], [""content-strategy"", ""Content Strategy""]]"	2026-08-13
 user-interviews	User Interviews 101	2023-09-17	2026-08-12	"[[""research-methods"", ""Research Methods""]]"	2026-08-12
 prove-framework	How to Decide When an AI Tool Is Worth Keeping	2026-08-07	2026-08-07	"[[""ai"", ""Artificial Intelligence""], [""research-methods"", ""Research Methods""]]"	2026-08-07
-dogfooding	Dogfooding vs. QA vs. User Research	2026-08-07	2026-08-07	"[[""research-methods"", ""Research Methods""], [""user-testing"", ""User Testing""], [""ai"", ""Artificial Intelligence""]]"	2026-08-06
 state-switch-buttons	"State-Switch Controls: The Case of the ""Mute"" Button"	2020-10-18	2026-08-07	"[[""applications"", ""Application Design""], [""design-patterns"", ""Design Patterns""], [""interaction-design"", ""Interaction Design""]]"	2026-08-07
 rating-scales	Rating Scales in UX Research: Likert or Semantic	2020-06-07	2026-08-07	"[[""research-methods"", ""Research Methods""], [""analytics-and-metrics"", ""Analytics & Metrics""]]"	2026-08-07
 dot-voting	Dot Voting: A Decision-Making Technique in UX	2019-07-07	2026-08-07	"[[""ux-design-process"", ""Design Process""], [""ux-teams"", ""UX Teams""]]"	2026-08-07
@@ -78,7 +84,6 @@ product-sense-definition	A Concrete Definition of “Product Sense” (and How t
 selection-criteria	Selection Criteria: How to Pick Your Participants	2026-05-01	2026-07-27	"[[""research-methods"", ""Research Methods""]]"	2026-07-27
 ux-context-design	UX-Context Design: Using UX Knowledge to Inform AI-Generated Design	2026-07-24	2026-07-24	"[[""ai"", ""Artificial Intelligence""]]"	2026-07-24
 dropdown-list	Does Your Form Really Need a Dropdown List?	2026-07-17	2026-07-16	"[[""web-usability"", ""Web Usability""], [""design-patterns"", ""Design Patterns""]]"	2026-07-16
-usability-testing-101	Usability (User) Testing 101	2019-12-01	2026-07-15	"[[""user-testing"", ""User Testing""], [""research-methods"", ""Research Methods""]]"	2026-07-15
 service-blueprints-definition	Service Blueprints: Definition	2017-08-27	2026-07-15	"[[""ux-design-process"", ""Design Process""], [""customer-journeys"", ""Customer Journeys""], [""ux-management"", ""Managing UX Teams""]]"	2026-07-15
 design-thinking	Design Thinking 101	2016-07-31	2026-07-15	"[[""ux-design-process"", ""Design Process""], [""ux-teams"", ""UX Teams""], [""ux-management"", ""Managing UX Teams""], [""ux-ideation"", ""Ideation""]]"	2026-07-15
 design-system-maturity	Design-System Maturity: A 6-Dimension Framework	2026-07-10	2026-07-11	"[[""ux-design-process"", ""Design Process""], [""ux-teams"", ""UX Teams""]]"	2026-07-10
@@ -506,7 +511,6 @@ scenario-mapping-personas	Scenario Mapping: Design Ideation Using Personas	2021-
 design-principles	Design Principles to Support Better Decision Making	2020-08-02	2024-02-13	"[[""ux-design-process"", ""Design Process""], [""ux-teams"", ""UX Teams""]]"	2024-02-13
 critical-incident-technique	The Critical Incident Technique in UX	2020-01-26	2024-02-13	"[[""research-methods"", ""Research Methods""]]"	2024-02-13
 match-system-real-world	Match Between the System and the Real World (Usability Heuristic #2)	2018-07-01	2024-02-13	"[[""heuristic-evaluation"", ""Heuristic Evaluation""]]"	2024-02-13
-ux-research-cheat-sheet	UX Research Cheat Sheet	2017-02-12	2024-02-13	"[[""research-methods"", ""Research Methods""], [""ux-design-process"", ""Design Process""]]"	2024-02-13
 why-does-a-design-look-good-part2	The Anatomy of a Good Design: An Analysis of 4 Sites	2023-03-05	2024-02-08	"[[""visual-design"", ""Visual Design""]]"	2024-02-08
 visual-design-in-ux-study-guide	Visual Design in UX: Study Guide	2022-11-06	2024-02-08	"[[""study-guide"", ""Study Guides""], [""visual-design"", ""Visual Design""]]"	2024-02-08
 why-field-study-sessions-go-wrong	Why Field-Study Sessions Go Wrong: 5 Recommendations	2022-10-09	2024-02-08	"[[""research-methods"", ""Research Methods""]]"	2024-02-07
@@ -619,7 +623,6 @@ formative-vs-summative-evaluations	Formative vs. Summative Evaluations	2019-07-2
 prioritization-matrices	Using Prioritization Matrices to Inform UX Decisions	2018-05-27	2024-01-29	"[[""ux-design-process"", ""Design Process""], [""strategy"", ""Strategy""], [""ux-ideation"", ""Ideation""]]"	2024-01-29
 ux-ideation	Ideation for Everyday Design Challenges	2017-01-15	2024-01-29	"[[""ux-ideation"", ""Ideation""], [""ux-design-process"", ""Design Process""]]"	2024-01-29
 icon-usability	Icon Usability	2014-07-27	2024-01-29	"[[""visual-design"", ""Visual Design""], [""navigation"", ""Navigation""]]"	2024-01-29
-ai-ux-getting-started	AI for UX: Getting Started	2023-11-03	2024-01-26	"[[""ai"", ""Artificial Intelligence""]]"	2024-01-25
 chatgpt-productivity	ChatGPT Lifts Business Professionals’ Productivity and Improves Work Quality	2023-04-02	2024-01-26	"[[""ai"", ""Artificial Intelligence""], [""human-computer-interaction"", ""Human Computer Interaction""]]"	2024-01-25
 personas-study-guide	Personas: Study Guide	2022-10-09	2024-01-26	"[[""personas"", ""Personas""], [""study-guide"", ""Study Guides""]]"	2024-01-26
 usability-heuristics-complex-applications	10 Usability Heuristics Applied to Complex Applications	2021-08-15	2024-01-26	"[[""heuristic-evaluation"", ""Heuristic Evaluation""], [""design-patterns"", ""Design Patterns""], [""web-usability"", ""Web Usability""]]"	2024-01-26
@@ -735,7 +738,6 @@ revising-personas	Are Your Personas Outdated? Know When It’s Right To Revise	2
 democratize-user-research	Democratize User Research in 5 Steps	2022-06-12	2023-04-28	"[[""ux-management"", ""Managing UX Teams""]]"	2023-04-28
 using-empathy-maps	When to Empathy Map: 3 Options	2023-02-12	2023-04-25	"[[""ux-design-process"", ""Design Process""], [""ux-teams"", ""UX Teams""]]"	2023-04-25
 3-ia-mistakes	3 Common IA Mistakes (that Are All Due to Low Information Scent)	2023-04-16	2023-04-17	"[[""information-architecture"", ""Information Architecture""], [""navigation"", ""Navigation""]]"	2023-04-17
-common-ground	Common Ground and UX	2021-05-09	2023-04-12	"[[""ux-teams"", ""UX Teams""], [""psychology-and-ux"", ""Psychology and UX""]]"	2023-04-12
 touch-target-size	Touch Targets on Touchscreens	2019-05-05	2023-04-11	"[[""mobile-and-tablet-design"", ""Mobile & Tablet""], [""interaction-design"", ""Interaction Design""]]"	2023-04-11
 ux-internship-tips	5 Tips for UX-Internship Applicants	2023-04-09	2023-04-10	"[[""careers-ux"", ""UX Careers""]]"	2023-04-10
 donations-nonprofit-charity-online	5 Tips to Get Donations on Nonprofit and Charity Websites	2014-06-29	2023-04-10	"[[""non-profit-websites"", ""Non-Profit Websites""]]"	2023-04-10
