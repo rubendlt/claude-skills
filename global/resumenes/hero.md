@@ -6,7 +6,7 @@ Decide qué se ve en la primera pantalla para que el visitante sepa si es para �
 - **Junta cuatro piezas:** titular con la oferta, contexto, una prueba relevante y un CTA claro. [conversion/2-hero]
 - **Titula en afirmación clara, no en pregunta ni eslogan:** nombra la categoría y el problema del cliente, no tus premios. Guía: unas 7 palabras y 14 de subtítulo. [crawford:2, kolejain:12]
 - **Enseña en la imagen la oferta o el resultado,** sin contar otra historia; mejor producto, obra o equipo reales que stock. [conversion/7-diseno]
-- **Si hay texto sobre foto, pon degradado detrás y mide el contraste;** no tapes el centro. [kolejain:12, conversion/7-diseno]
+- **Si hay texto sobre foto, pon degradado detrás y mide el contraste;** no tapes el centro. [kolejain:12, diseno-web:7]
 - **No ocupes el 100 % del alto:** que asome la sección siguiente, sin escribir «haz scroll». [ycreview:5]
 - **Da el siguiente paso con la menor fricción;** un formulario corto ahí es una opción, no una ley. [crawford:2]
 - **Si el público pide más información arriba, dásela:** el minimalismo no es dogma (un caso, anecdótico). [crawford:2]

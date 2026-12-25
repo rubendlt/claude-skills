@@ -10,7 +10,7 @@ Decide qué necesita creer el visitante para contactar o pedir, y en qué orden.
 - **Cubre capacidad, integridad y benevolencia;** suele faltar la tercera, y prometerla sin cumplirla es peor. [conversion/confianza-awareness:confianza-capacidad-integridad]
 - **Explica por qué hace falta alguien como tú,** no solo qué haces. [conversion/confianza-awareness:ensenar-por-que]
 - **En empresas pequeñas, haz una página de entrada por intención y nivel de conocimiento,** en vez de contenido que cambia según el visitante. [conversion/confianza-awareness:personalizacion-intencion-siguiente]
-- **Pon la oferta y lo decisivo arriba:** el 80 % de la mirada queda sobre el pliegue. [conversion/7-diseno]
+- **Pon la oferta y lo decisivo arriba:** el 57 % de la mirada queda sobre el pliegue. [conversion/7-diseno]
 - **Partes:** primera pantalla, tema `hero`; botones, `cta`; pruebas, `prueba-social`; orden de secciones, `landing`; textos, `copy`; importes, `precios`.
 
-**Abre además:** auditar una web → [conversion/auditoria:metodo]; lista de fallos y arreglos → [conversion/antipatrones]; diseño que guía el ojo → [conversion/7-diseno]; caso de empresa industrial con tienda y presupuesto → [conversion/casos-crawford:flowcorp-instrumentos-de].
+**Abre además:** auditar una web → [conversion/auditoria:metodo]; diseño que guía el ojo → [conversion/7-diseno]; caso de empresa industrial con tienda y presupuesto → [conversion/casos-crawford:flowcorp-instrumentos-de].

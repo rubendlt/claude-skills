@@ -1,6 +1,6 @@
-# Los 6 estilos de web y las tendencias
+# Los 6 estilos de web
 
-De N1Cl (estilos) y waHu (tendencias 2026). Su tesis: casi toda web memorable cae en uno de seis estilos; reconocerlo ayuda a elegir el que pide el cliente y a ejecutarlo bien. Los nombres de famosos son su forma de recordarlos.
+De N1Cl. Su tesis: casi toda web memorable cae en uno de seis estilos; reconocerlo ayuda a elegir el que pide el cliente y a ejecutarlo bien. Los nombres de famosos son su forma de recordarlos.
 
 ## Qué estilo pide el cliente
 
@@ -14,23 +14,3 @@ De N1Cl (estilos) y waHu (tendencias 2026). Su tesis: casi toda web memorable ca
 | **Christopher Nolan** | «Quiero un efecto wow» | Algo se mueve o se transforma en los tres primeros segundos; interacción en cada tramo | Exige diseño, UX y código serio; suele hacerlo un equipo. Spline o Unicorn Studio acortan camino |
 
 **Uso con criterio:** el estilo sale del negocio y del público, no del gusto del diseñador. Una web corporativa sobria cae casi siempre entre Steve Jobs y Jensen Huang; Nolan y Zendaya chocan con «que contacte». Para medir cuánta novedad admite cada parte, la skill `maya`.
-
-## Tendencias que ve para 2026
-
-> Foto de finales de 2025 (Self-Made). Caduca: a partir de 2027, contrastar con referentes actuales (`investigar`) antes de usarla.
-
-Su regla para todas: **¿encaja con la marca y con el objetivo de la web?** Si no, la empeora por muy bonita que sea. «Los clientes no necesitan webs que ganen premios, sino webs que ayuden a su negocio».
-
-| Tendencia | Qué es | Si encaja, cómo probarla |
-|---|---|---|
-| Interfaz casi invisible | Sans finas, layouts desnudos, paleta mínima, gráficos por todas partes (copia de OpenAI, Perplexity) | Menos colores, una familia, más aire |
-| Maximalismo (con asterisco) | Fuentes enormes, colores vivos; frenado por el minimalismo de la IA | Titular más grande de lo cómodo y un toque de color fuera de paleta |
-| Toque humano (wabi-sabi) | Flechas y subrayados a mano, fotos de móvil sin pulir, texturas de papel o tinta, bocetos | Uno o dos elementos imperfectos. Humano, no desordenado |
-| Paleta de colegio | Colores básicos con matices; mucho naranja (a veces rojizo). El neón se cansa rápido | Paletas sencillas y asentadas |
-| Manual de nave espacial | Estilo plano técnico, líneas que señalan, etiquetas mono diminutas, productos «despiezados» | Encaja si el proyecto es mínimamente técnico. Poco basta |
-| Animación avanzada al alcance | WebGL y 3D con Spline, Unicorn Studio | Solo si cuenta la historia; poder hacerlo no obliga |
-| Nostalgia de internet | Cursores propios discretos, iconos pixelados, interfaces tipo Windows antiguo | Un solo momento nostálgico |
-| Sonido | Microsonidos al pulsar | Diminuto, y que el usuario elija si lo oye |
-| Degradado «tech» | Morados, azules, turquesas con brillo; el uniforme del SaaS | Si lo usas, busca combinaciones o formas propias |
-
-Estas tendencias son una foto de 2025-2026 vista por él, no un dato. Contrastarlas con referentes reales del sector del proyecto (`investigar`) antes de proponerlas.

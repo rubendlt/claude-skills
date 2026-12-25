@@ -16,4 +16,4 @@ Decide cómo auditar una pantalla o web antes de darla por buena.
 - **Prueba con alguien de fuera** que piense en voz alta y haga una tarea real. [selfmade:7, conversion/9-medir]
 - **Antes de tocar una web de captación, apunta contactos por 100 visitas** y compara cada cambio con eso. [conversion/9-medir, crawford:11]
 
-**Abre además:** web de captación → [conversion/auditoria:metodo, conversion/antipatrones]; app o su móvil → [apps-moviles:antes-de-dar, ux-craft/movil:10]; panel → [paneles:antes-de-dar]; web en escritorio → [ux-craft/web:9]; puntuar si parece cara → [premium:7].
+**Abre además:** web de captación → [conversion/auditoria:metodo]; app o su móvil → [apps-moviles:antes-de-dar, ux-craft/movil:10]; panel → [paneles:antes-de-dar]; web en escritorio → [ux-craft/web:9]; puntuar si parece cara → [premium:7].

@@ -16,4 +16,4 @@ Decide ficha, precio, listado y pago. La evidencia (Baymard, NN/g) manda sobre l
 - **Di junto al botón qué pasa después y cuándo** (envío, cobro). [tiendas:3]
 - **En catálogo B2B sin carrito,** conserva el catálogo entero y ordenado, y no hagas de la portada un muro de referencias. [tiendas:5]
 
-**Abre además:** catálogo B2B sin carrito → [tiendas:5]; suscripción, prueba gratis o paywall → [uxpeak:3]; detalles de ficha que convierten → [uxpeak:2]; repaso rápido de fallos → [tiendas:antipatrones-rapidos-ux].
+**Abre además:** catálogo B2B sin carrito → [tiendas:5]; suscripción, prueba gratis o paywall → [uxpeak:3]; detalles de ficha que convierten → [uxpeak:2].

@@ -8,7 +8,7 @@ Decide cómo se toca y se ve en el teléfono, en app o web. Manda el móvil real
 - **`100dvh` en apps y `100svh` en heroes**, no `100vh`. [emil/mobile-native:the-fixes]
 - **`viewport-fit=cover` y `env(safe-area-inset-*)`** en barras, sheets y toasts. [emil/mobile-native:the-fixes]
 - **`:hover` solo en `@media (hover: hover) and (pointer: fine)`**, y `:active` propio. [emil/mobile-native:the-fixes]
-- **Acciones críticas abajo**, al alcance del pulgar. [uxpeak:11]
+- **Acciones críticas abajo**, grandes y fáciles de alcanzar. [apps-moviles:5]
 - **Reordena, no encojas:** titular y CTA antes que la imagen; lo importante, fuera de carruseles. [crawford:8]
 - **Texto al 200 % sin romperse:** lo que va en fila pasa a columna. [ux-craft/movil:9]
 - **Un panel cada vez**, sin contenido largo dentro. [ux-craft/movil:5]

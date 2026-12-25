@@ -55,11 +55,9 @@ Y las 10 heurísticas aplicadas a apps complejas (NN/g): estado del sistema visi
 
 ## 4. Edición, guardar y errores
 
-- **Deshacer mejor que confirmar:** modal solo para lo irreversible (envío masivo, pagos) (Jain § 10; NN/g heurística 3).
 - **Guardado explícito por defecto; automático solo en controles de efecto inmediato** (interruptores, controles segmentados). No mezclar los dos en un formulario ni en una página. Al fallar, conservar lo escrito (GitHub Primer, *saving*). Jain propone autoguardado: vale cuando hay historial para deshacer, si no, manda Primer.
 - **Historial de versiones** para volver atrás (NN/g: restaurar versiones anteriores).
 - **Vista previa de lo que verá el público** antes de publicar, en un CMS de cliente (NN/g regla 1: ver el resultado sin esperar al final).
-- **Valores por defecto, chips en vez de texto libre, recientes arriba** (UX Peak § 10).
 - **Cada control con sus estados** (normal, hover, pulsado, desactivado; foco, error, aviso) y microfeedback («Guardado», «Copiado») (Jain § 10).
 - **Errores que dicen qué pasó y cómo arreglarlo**, junto al campo; se conserva lo escrito (NN/g heurística 9; comportamiento de campos y errores en `normas`).
 
@@ -67,22 +65,18 @@ Y las 10 heurísticas aplicadas a apps complejas (NN/g): estado del sistema visi
 
 - **Esperas de más de 10 s:** porcentaje o pasos hechos y tiempo restante; una animación en bucle no basta (NN/g, *designing-for-waits*).
 - **Nombrar el paso exacto** («Sincronizando facturas de marzo…») y el progreso real compra paciencia incluso en esperas de 3 s; «0 resultados» por una errata es pereza: sugerir resultados (Sajid § 6).
-- **Cinco versiones de cada pantalla con datos:** cargando, vacía, error, desbordada y cargada (Sajid § 12). Al cargar, mantener la página y cambiar solo la caja de los datos; spinner tras 500 ms y al menos 200 ms visible; esqueleto con las medidas del contenido real; al refrescar, filas viejas atenuadas en vez de esqueleto; `null` mientras carga y `[]` solo si el servidor dijo cero.
+- **Cinco versiones de cada pantalla con datos:** cargando, vacía, error, desbordada y cargada (Sajid § 12). Al cargar, mantener la página y cambiar solo la caja de los datos; spinner sin parpadeo (tiempos en `ux-craft/references/reglas.md` § Velocidad percibida); esqueleto con las medidas del contenido real; al refrescar, filas viejas atenuadas en vez de esqueleto; `null` mientras carga y `[]` solo si el servidor dijo cero.
 - **Romper solo la caja que falla** y dar la cifra del fallo parcial («1 de 5 cuentas sin sincronizar») con su botón y una marca que se queda, porque el toast se va (Sajid § 12). Error con qué falló y de quién es la culpa, «Reintentar» y un ID copiable.
 - **Actualización optimista** solo en lo que casi nunca falla (marcar, archivar), con deshacer y aviso si falla; no en pagos ni borrados. Botón que envía: mismo ancho, spinner dentro, sin dobles clics (Sajid § 12).
 - **Procesos largos en segundo plano** y aviso al terminar con contexto de qué terminó (NN/g).
-- **Ningún estado vacío muerto:** qué va a haber ahí y el botón que lo llena (UX Peak § 13; Jain § 6; NN/g *empty states*).
 - **Filas de ejemplo en una tabla vacía:** cinco filas de muestra explican qué va a haber mejor que una; engañan un poco y Notion lo discutió, pero lo mantuvo (`fuentes/equipos/guia.md` § 1).
 - **Cargas que respetan el hueco final** (sin saltos) y aguantar datos reales: nombres largos, listas vacías, miles de filas (UX Peak § 13). Para forzarlo: `break-ui`.
 
 ## 6. Navegación de una app
 
-- **Respetar convenciones:** navegación arriba o a la izquierda, acción principal visible (Jain § 6).
 - **Cada sustantivo que tiene página es enlace** (proyecto, responsable), con vista previa al pasar el ratón; una IA convierte cada petición en una página suelta colgada del menú lateral (Jain § 9).
 - **Submenús tolerantes** al movimiento en diagonal (Jain § 10).
 - **Apple en pantalla grande (`fuentes/apple/guia.md` § 43):** barra lateral con el contenido al lado en vez de pantallas completas que dejan hueco; en ella, arriba los destinos principales y debajo listas del usuario en secciones plegables, atajos y no toda la app (las jerarquías profundas se recorren en el contenido). Renombrar y filtrar en línea, junto a lo que cambian, mejor que en modales o popovers sin contexto. Menús por frecuencia, agrupados, con atajos de teclado, y **atenuar opciones según el contexto en vez de ocultarlas** (se rompe la memoria espacial). Más densidad si sigue siendo legible (Files mostró casi 3× más). Al redimensionar, nada se reordena para siempre.
-- **Design system = decisiones a las que atenerse**, no cientos de componentes (Jain § 6).
-- **Principios que salen del trabajo hecho**, no objetivos escritos al empezar; los ejemplos son el vocabulario y los principios la gramática. Componentes ya programados, porque ingeniería rechaza lo que no tiene código; salir del sistema solo con propósito (Google, Material; `fuentes/equipos/guia.md` § 9).
 
 ## 7. Cómo lo resuelven GitHub, IBM y Atlassian (sistemas de diseño, leídos el 23/11/2026)
 
@@ -129,17 +123,11 @@ Criterio de quien hace herramientas de uso diario, no evidencia. Detalle y fuent
 - **Cerrar lo abierto alrededor del uso real:** un cuadro «pide lo que quieras» se cambió por la tarea que todos hacían, con botones (Notion).
 - **Velocidad como base:** datos en local y sincronización en segundo plano, sin pantallas de carga; todas las acciones (botón, menú, teclado) por el mismo sistema (Linear). En un ERP con técnicos sin cobertura, esto es la app offline.
 - **Animar solo lo que explica** (arrastrar a otro estado enseña adónde va); «todo animado = árbol de Navidad» (Linear).
-- **Temas desde 3 variables** (acento, fondo, contraste) → unos 80–90 colores derivados (Linear, ver § 7).
 - **Juego pequeño sí, si no roba tiempo:** serpiente al vaciar la bandeja, difícil a propósito para volver al trabajo (Linear).
-- **Calidad de oficio:** un arreglo de calidad por ingeniero y semana, cero bugs en 7 días, usar el producto a diario (Linear).
 - **Hecho para alguien, no plataforma configurable:** nombre y foco que filtran al público; otros pueden usarlo, pero no se diseña para ellos. Al cambiar de herramienta de trabajo hay inercia: hay que ser mucho mejor, no un poco (Linear, *Conversations on Quality*).
 - **La intuición se comprueba con entrevistas:** preguntar «¿qué haces?, ¿qué te falla?», no «¿qué quieres?», y no convertir las respuestas en una lista de funciones (Linear). Diseñar para ti si usas el producto a diario: Notion Mail tiene letra compacta porque sus fundadores despachan mucho correo. Palabra sencilla salvo que el concepto sea nuevo de verdad (Notion).
-- **Pocos bloques genéricos y conceptos unidos:** lista, tabla, tablero y enlace con los que cada uno monta lo suyo; si cinco marcas hacen lo mismo (bandera, destacado, carpeta…), una sola (Notion). Atajos de flujo real: una lista de puntos de reunión se convierte en tareas de un golpe (Linear). Al crecer, no cambiarlo todo: primero ver qué funcionó (Linear).
-- **Cambios de una IA o de un agente explicados por intención,** agrupados por tema y con el tamaño que importa, no como lista de archivos (Linear).
 - **Cada consulta a soporte es un fallo de diseño:** en Stripe preguntaban en qué estado estaba una factura porque el botón era bonito pero poco claro; al arreglarlo bajaron los contactos. Leer los tickets como lista de fallos (Katie Dill; `fuentes/equipos/guia.md` § 7).
 - **El escritorio no es una pantalla grande:** la app vive junto a otras herramientas; Spotify vio que un tercio controlaba la música con teclas multimedia y convirtió el «picture-in-picture» en una ventana redimensionable (grande: controles al pasar el ratón; pequeña: lo esencial), con control por teclado. Coherencia no es lo mismo en cada plataforma (Spotify, § 12).
-- **Hacer cumplir el sistema de diseño:** de la documentación que se ignora al lint que bloquea; un contador de usos de lo obsoleto que solo puede bajar; los agentes esquivan reglas, así que el camino correcto tiene que ser el fácil; regresión visual automática en cambios masivos (Notion, § 8).
-- **Una acción principal destacada y escasa** por pantalla, con acento; el resto con el mismo peso (origen del botón flotante de Material, Google). Salir del sistema de diseño solo con propósito, y los componentes en código para que se adopten.
 
 ## Antes de dar por bueno un panel
 

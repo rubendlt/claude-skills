@@ -202,7 +202,7 @@ La IA añade estas técnicas por inercia cuando se le pide algo "premium" o "est
 |---|---|---|
 | **Paleta de comandos ⌘K** | Herramienta de uso diario con muchas entidades y usuarios avanzados | App con 5 pantallas, usuarios ocasionales o móvil |
 | **Atajos de teclado (G+tecla, `[`, `?`)** | Mismo caso; y con descubribilidad (ayuda con `?`) | Nadie los va a descubrir ni usar |
-| **Skeletons** | La carga es perceptible (>300 ms) y la forma del contenido es estable | Datos mock/locales que cargan al instante; skeleton que no se parece al contenido final |
+| **Skeletons** | La carga es perceptible y la forma del contenido es estable | Datos mock/locales que cargan al instante; skeleton que no se parece al contenido final |
 | **Toasts** | Confirmación de una acción que no cambia la vista (guardado en segundo plano, deshacer) | Errores de validación (van junto al campo); confirmaciones redundantes con un cambio ya visible |
 | **Botón con estados loading → éxito ✓** | Acciones lentas con resultado incierto | Acciones instantáneas; animación de "éxito" en cada clic |
 | **Tablas ordenables + filtros + búsqueda** | Tablas con decenas o cientos de filas | Listas de 6 elementos |

@@ -4,7 +4,7 @@ Decide qué se percibe como rápido: respuesta, carga, saltos y fotogramas.
 
 - **Límites:** 0,1 s se siente instantáneo, 1 s no rompe el hilo, desde 10 s pide barra de progreso. [ux-craft/reglas]
 - **Carga:** nada si baja de ~1 s; esqueleto para pantalla completa, spinner para un bloque. [ux-craft/movil:7]
-- **Sin parpadeos:** retrasa el indicador unos 150-300 ms y, si sale, mantenlo al menos 300-500. [ux-craft/reglas]
+- **Sin parpadeos:** el indicador sale a los 300 ms y dura al menos 500. [ux-craft/reglas]
 - **El esqueleto copia el contenido final**; no acorta la espera percibida. [ux-craft/reglas]
 - **Optimista con marcha atrás** en lo que casi nunca falla; en pagos o plazas, pendiente. [ux-craft/movil:7]
 - **Adelanta trabajo:** precarga lo probable y sube datos mientras se rellena. [ux-craft/movil:7, ux-craft/web:4]

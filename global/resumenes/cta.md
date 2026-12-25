@@ -11,7 +11,7 @@ Decide qué acción se pide, cómo se llama, cuántas veces aparece y por qué v
 - **Ofrece formulario, teléfono y email:** quien no rellena formularios se va si es la única vía. [crawford:3]
 - **Deja el campo o formulario abierto en la página,** no tras un botón o popup (test contado por la empresa). [ycreview:2]
 - **Antes de pedir una demo, ofrece un paso menor:** capturas o vídeo de 2 minutos. [ycreview:2]
-- **En móvil, ponlo grande, al alcance del pulgar** y sin enlaces apiñados. [conversion/7-diseno]
+- **En móvil, ponlo grande, abajo y fácil de alcanzar** y sin enlaces apiñados. [conversion/7-diseno]
 - **Pon la acción junto a la prueba,** por ejemplo un botón al lado de cada caso. [crawford:3]
 - **Contesta bajo el botón la duda previa** («Sin tarjeta»). [ycreview:2]
 

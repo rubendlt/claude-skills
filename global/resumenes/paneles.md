@@ -7,7 +7,7 @@ Decide cómo es una herramienta de trabajo según quién la usa. Detalle: temas 
 - **Muestra lo frecuente y baja un nivel lo raro**, sin quitar capacidad. [paneles:1]
 - **Abre el detalle en panel lateral o expandible** para no perder el contexto. [paneles:1]
 - **Usa tabla para comparar**, con filtros visibles que se note que están activos. [paneles:2]
-- **Deshaz mejor que confirmar;** modal solo para lo irreversible. [paneles:4]
+- **Deshaz mejor que confirmar;** modal solo para lo irreversible. [ux-craft/reglas]
 - **Guarda de forma explícita;** automático en controles de efecto inmediato o si hay historial para deshacer, sin mezclar los dos. [paneles:4]
 - **Diseña carga, vacío, error y datos extremos;** con esperas de más de 10 s, enseña porcentaje o pasos y tiempo restante. [paneles:5]
 - **Atenúa las opciones de menú que no aplican en vez de ocultarlas**, para conservar la memoria espacial. [paneles:6]

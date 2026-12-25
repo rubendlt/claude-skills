@@ -24,7 +24,6 @@ Por encima del criterio de los demás apartados cuando choquen.
 
 - **¿Qué modelo mental trae?** Compra por impulso, comparación analítica o tarea repetida: cambia densidad, tamaño de foto y controles (UX Peak § 1).
 - **¿Qué duda le frena justo antes de la acción?** Responderla al lado del botón (UX Peak § 1).
-- **¿Le hacemos escribir o pulsar lo que podríamos ofrecer?** Defaults, chips, recientes (UX Peak § 1).
 
 ## 2. Ficha de producto
 
@@ -81,15 +80,3 @@ Por encima del criterio de los demás apartados cuando choquen.
 - **Carrito vacío que enseña** qué hacer y lleva a la acción (UX Peak § 13).
 - **Post-compra:** confirmación rotunda, contacto en un toque y línea de tiempo de estados; es el tramo de más incertidumbre (UX Peak § 13).
 - Campos, errores y confirmación del checkout: skill `normas`.
-
-## Antipatrones rápidos (UX Peak)
-
-| Antipatrón | Arreglo |
-|---|---|
-| «Pagar» o «Confirmar» sin importe | Verbo + objeto + total |
-| Rango de precio | Precio exacto |
-| Variantes cortas en `<select>` | Chips visibles con muestra |
-| Un filtro por pantalla, «Ver resultados» a ciegas | Panel único con recuentos |
-| Banner «Descubre…» hacia otra pantalla | El contenido a la vista |
-| Texto o iconos sueltos sobre foto variable | Datos fuera de la foto o con contenedor |
-| «No hay productos» | Estado vacío con acción |

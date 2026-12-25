@@ -71,7 +71,6 @@ Fuente de toda la sección: [developer.apple.com/videos/play/wwdc2018/803](https
 - **Deep links con un historial de pantallas fabricado:** al abrir `/reservas/123` desde una notificación, "atrás" lleva al listado, no fuera de la app. [Android](https://developer.android.com/guide/navigation/principles) (`initialRouteName` o `unstable_settings` en expo-router)
 - **Navegación adaptativa:** barra abajo en el móvil y barra lateral estrecha en tablet o ventanas grandes. [Android](https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation)
 - **Push para bajar en la jerarquía, modal para tareas cortas y cerradas** con una forma clara de salir.
-- **Instagram reordena sus pestañas según el uso real:** Reels y mensajes delante, Crear arriba. Las pestañas son una decisión basada en datos, se revisan.
 
 ## 5. Sheets, modales y menús contextuales
 
@@ -154,7 +153,7 @@ Fuente principal: los criterios de Apple para las etiquetas de accesibilidad de 
 - [ ] ¿Alguna acción muy frecuente animada? → quitar la animación.
 - [ ] ¿Acciones dentro de la barra de pestañas? ¿Un historial por pestaña? ¿Pulsar la pestaña activa vuelve arriba?
 - [ ] ¿Toda subpantalla tiene la flecha de volver arriba a la izquierda, fija al hacer scroll? ¿La primera pantalla de un modal lleva X y no flecha? ¿El gesto pregunta lo mismo que la flecha?
-- [ ] ¿Algún panel encima de otro? ¿El CTA al alcance del pulgar y dentro del contenido?
+- [ ] ¿Algún panel encima de otro? ¿El CTA fácil de alcanzar y dentro del contenido?
 - [ ] ¿Zonas táctiles ≥ 44 pt? ¿`borderCurve: 'continuous'`? ¿Cifras tabulares?
 - [ ] ¿Rellenos, márgenes, radios y alturas salen de la escala? ¿El mismo papel lleva el mismo valor en todas las pantallas? (`reglas.md` § Medidas)
 - [ ] ¿Reserva o pago optimista sin marcha atrás, o sobre un recurso escaso?

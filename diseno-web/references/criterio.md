@@ -11,7 +11,6 @@ Criterio de diseñadores, no evidencia. Cada consejo lleva su autor; guías comp
 - **Convenciones aburridas en lo que debe ser invisible** (logo a inicio, menú donde se espera); originalidad en las ideas (Crawford, ley de Jakob; Self-Made: el primer «amigo» solo quiere sentirse a salvo).
 - **Diseñar para cada contexto, no encoger el escritorio** (Self-Made, Crawford § 8).
 - **Cada web es un reparto de prioridades** (SEO, conversión, rendimiento, accesibilidad, marca): decidir qué manda en este proyecto y a veces en cada sección (Self-Made).
-- **Nada se añade por defecto:** sombras, skeleton, halos o 3D solo si resuelven algo en esa pantalla (UX Peak).
 - **No intentar ser original de cero:** tomar lo que funciona y adaptarlo al contexto (Self-Made). Originalidad en dosis pequeñas: color, tipo, una microinteracción, cómo cargan las imágenes (Sajid).
 - **Empezar por la función clave, no por la cabecera:** a menudo un titular, un campo y un botón; lo demás se construye alrededor. Con el contenido final, no con lorem ipsum (Sajid).
 
@@ -41,7 +40,7 @@ Criterio de diseñadores, no evidencia. Cada consejo lleva su autor; guías comp
 - **Interlineado:** títulos 1,1-1,3; cuerpo 1,4-1,6; baja cuanto mayor el texto (Gabe, Jain, UX Peak).
 - **Interletrado:** títulos grandes −1 a −3 %; cuerpo sin tocar; mayúsculas con algo de espacio (Gabe, Jain, Self-Made).
 - **50-75 caracteres por línea** (~600-700 px); más de 3 líneas, a la izquierda; sin mezclar centrado e izquierda en un bloque (Gabe, Self-Made).
-- **Opacidad para la jerarquía del texto:** titular 100 %, subtítulo ~60-80 % (Gabe, Self-Made, Jain). Contraste AA; gris claro sobre blanco cansa: medirlo (Crawford).
+- **Jerarquía del texto con 2-3 colores sólidos** como tokens, no con opacidad, que cambia el contraste según el fondo (`ux-craft/references/claridad.md` § 2). Contraste AA; gris claro sobre blanco cansa: medirlo (Crawford).
 - **Texto grande como elemento visual** una o dos veces por página (Jain). Display solo en textos cortos (Self-Made).
 - **Tipografía fluida sin breakpoints** con `clamp()` (Jain § 2).
 - **Enfatizar restando:** si el título no destaca, atenuar lo demás antes que agrandarlo; orden: color, peso, tamaño. Grande y grueso que se siente duro: bajar el peso, no el tamaño. Etiqueta HTML por jerarquía del documento, estilo por jerarquía visual (Sajid § 3).
@@ -71,8 +70,6 @@ Criterio de diseñadores, no evidencia. Cada consejo lleva su autor; guías comp
 - **Por relación:** lo que va junto, junto; al menos el doble entre grupos que dentro (Gabe, Self-Made, Jain, Crawford).
 - **Rejilla de 4/8** en todo (Gabe, Jain). Padding de sección fijo, no a ojo (Crawford).
 - **Más aire, menos contenedores, menos líneas** (Gabe, Jain § 3). Cuando una tarjeta basta, quitar la tarjeta (Jain § 11).
-- **Márgenes constantes:** 16 aquí y 22 allí transmite descuido (UX Peak § 7).
-- **Esquinas anidadas:** radio interior = exterior − distancia; un radio por tipo de componente (Jain).
 - **Escala en pasos de 0,25 rem; empezar grande (1,5 rem) y bajar.** El espacio interior, como mucho igual que el exterior (hueco icono-texto ≤ padding del botón; gap entre tarjetas = su padding). Padding horizontal de botón 2-3× el vertical por peso óptico. Tres valores (~0,5 / 1 / 1,5-2 rem) bastan para casi todo; la consistencia gana a la exactitud (Sajid § 4).
 - **Grupos del bloque de hero:** subtítulo a 8 px del titular, etiqueta superior a 12 px, botones a 32 px (Jain § 12).
 
@@ -83,7 +80,6 @@ Criterio de diseñadores, no evidencia. Cada consejo lleva su autor; guías comp
 - **Sombras grandes y tenues** (4-8 % de opacidad, mucho blur) o ninguna; sobre color, teñidas (UX Peak § 7, Jain). Si las tarjetas se lavan, mejor borde que sombra (Jain).
 - **Degradados:** variación del mismo color o ninguno (Jain); si lo primero que dicen es «qué degradado», sobra (Crawford).
 - **Separadores suaves** o solo espacio (UX Peak). Alinear a bordes: texto a la izquierda, cifras a la derecha (Jain § 11).
-- **Tablas y listas:** números a la derecha, chips para valores finitos, truncar lo largo, atenuar filas inactivas (Jain § 4).
 - **Iconos y glifos (Apple, WWDC17; `fuentes/apple/guia.md` § 44):** como familia, mismo peso óptico (agrandar los que tienen menos superficie), mismo grosor de trazo y a juego con la tipografía de al lado; centrado óptico (el play, un poco a la derecha) metido en el propio archivo; metáfora universal (un corazón, no una hamburguesa). Favicon e icono de app: probarlos pequeños, entre otros y entrecerrando los ojos, y no cambiarlos en cada versión.
 - **Símbolo antes que explicación:** si algo no se entiende, añadir texto lo empeora; arreglar la estructura o usar un icono universal (Jain § 11).
 - **Profundidad barata (Sajid § 2):** 3-4 tonos del mismo color, lo más claro encima (página `bg-dark`, secciones `bg`, interactivos `bg-light`); con capas sobran los bordes; highlight (borde o `inset` claro arriba) como luz cenital; sombras dobles (oscura corta + clara larga); lo seleccionado se eleva, una pista o una tabla se hunde (inset oscuro arriba, claro abajo). En oscuro la sombra no se ve: tono más claro + filete.
@@ -109,9 +105,6 @@ Criterio de diseñadores, no evidencia. Cada consejo lleva su autor; guías comp
 - **Chips** no son botones: más finos, sin color de CTA (Jain).
 - **Carrusel:** indicador de posición y contraste sobre cualquier foto (Jain); manual y que deje ver el siguiente (Crawford, caso Renew); lo importante, fuera del carrusel en móvil (Crawford § 8). Se arrastra con el trackpad, no solo con botones; si avanza solo, para con el ratón encima y no arranca antes de verse; las pestañas casi nadie las pulsa, mejor que avancen con el scroll (Koomen, van Dijk, Schwaibold, YC § 4).
 - **Menú con imágenes** en el desplegable da contexto (Jain § 5); menú de 4 elementos mejor que 9 (Crawford).
-- **Cada botón con 4 estados** y campos con foco, error y aviso (Jain § 10).
-- **Submenús tolerantes:** triángulo invisible hacia el submenú para que no se cierre en diagonal (Jain § 10).
-- **Contenido real, no perfecto:** nombres largos, textos que truncan, listas vacías (Jain, UX Peak § 13). Para forzarlo: skill `break-ui`.
 
 ## 9. Estilo y proceso
 
@@ -119,8 +112,6 @@ Criterio de diseñadores, no evidencia. Cada consejo lleva su autor; guías comp
 - **La estética cuadra con el público:** mensaje de «grandes call centers» con la foto de un móvil y una persona parece de consumo; un público no técnico busca confianza, no una web espectacular, y se reconoce en páginas por cliente o caso de uso con caras como la suya (van Dijk, Saarinen, YC § 5).
 - **Mismo layout, otra sensación:** amistoso (cálido, esquinas redondas, botones grandes) frente a profesional (esquinas menores, imágenes sobrias) (Jain § 12).
 - **Frankenstein wireframe:** apilar secciones de referentes reales y diseñar encima a tu manera (Gabe, Jain). Referentes con evidencia: skill `investigar`.
-- **Primer borrador malo a propósito**, de arriba abajo, sin atascarse en una sección (`proceso.md` § 4).
-- **Probar versiones muy distintas** de lo importante antes de pulir una (Self-Made).
 - **Referentes de producción, no de escaparate:** pantallas reales filtradas por sector y pieza, y la competencia; Dribbble y Behance traen diseños sin probar (Sajid § 9).
 - **La web es tu manifiesto:** dice qué cuidas por los colores, la letra y los detalles que pules. Se rehace cuando cambia el negocio, no solo cuando envejece el diseño; si ha crecido sección sobre sección, perdió el relato (Stripe). «El diseño web es un 90 % texto» (Vercel). La web, el registro, el primer uso y el panel no deben parecer dos mitades distintas (Vercel). `fuentes/equipos/guia.md` § 6.
 - **Reducir antes de enseñar al que decide:** Stripe mira un rango amplio y lleva solo las que recomienda; lo que funciona en un tablero cambia en contexto, así que estáticos primero y 5 variantes antes de programar (Stripe). Para verlas renderizadas: skill `prototype`.

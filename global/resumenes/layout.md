@@ -9,10 +9,10 @@ Decide cómo se reparte el espacio: jerarquía, rejilla, espaciado y ritmo. En a
 - **Una idea protagonista por sección**. [diseno-web:2, diseno-web/layouts:para-que-sirve]
 - **Varía el layout con motivo** según lo que el usuario piensa ahí; no repitas imagen-texto. [diseno-web:2]
 - **Rejilla de 12/8/4 columnas**; en móvil se reordena (1 columna casi siempre), no se encoge. [diseno-web/layouts:la-rejilla]
-- **El 80 % de la mirada queda sobre el pliegue**: pon arriba lo que hace bajar, sin hero al 100 % de alto. [conversion/7-diseno]
+- **El 57 % de la mirada queda sobre el pliegue**: pon arriba lo que hace bajar, sin hero al 100 % de alto. [conversion/7-diseno, diseno-web:2]
 - **Antes que contenedores y líneas, aire**. [kolejain:3, diseno-web:5]
 - **Densidad según lo que el usuario decide**: menos elementos no es más simple. [sajid:6]
 - **Prueba textos largos, cortos y listas vacías**. [equipos:12, diseno-web/layouts:cuatro-columnas]
-- **Un radio por tipo de componente**; en esquinas anidadas, interior = exterior − distancia. [diseno-web:5, kolejain:3]
+- **Un radio por tipo de componente**; en esquinas anidadas, interior = exterior − distancia. [ux-craft/reglas, kolejain:3]
 
 **Abre además:** elegir composición de una sección → [diseno-web/layouts:dos-columnas, diseno-web/layouts:tres-columnas]; pie, navegación o muchos enlaces → [diseno-web/layouts:cinco-o-mas]; CSS responsive sin media queries → [sajid:10]; app de escritorio o iPad con barra lateral → [apple:43]; barra lateral, detalle y estado en la URL → [ux-craft/web:3]; errores vistos en webs reales → [diseno-web/layouts:errores-que-senala].

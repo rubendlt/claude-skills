@@ -7,7 +7,7 @@ Decide qué se ve cuando no está el caso ideal: carga, vacío, error y datos ex
 - **`[]` solo si el servidor dijo cero;** ni la carga ni el error son una lista vacía. [sajid:12]
 - **Cambia solo la caja de los datos** y, al refrescar, deja las filas viejas atenuadas. [sajid:12]
 - **Por debajo de 1 s no muestres nada;** más de 10 s, barra con progreso y en segundo plano. [paneles:7]
-- **Evita el parpadeo:** el indicador espera 150-500 ms antes de salir y, si sale, dura al menos 200-500 ms (las fuentes dan cifras distintas). [ux-craft/reglas, sajid:12]
+- **Evita el parpadeo:** el indicador sale a los 300 ms y dura al menos 500. [ux-craft/reglas]
 - **Esqueleto solo si la carga se nota** y calca el contenido final. [ux-craft/reglas]
 - **Di qué falló, cómo arreglarlo y ofrece «Reintentar»;** rompe solo la caja afectada. [sajid:12]
 - **Optimista solo si casi nunca falla,** con marcha atrás; en pagos, plazas o borrados, estado pendiente. [sajid:12, ux-craft/reglas]

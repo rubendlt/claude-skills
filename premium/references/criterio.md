@@ -22,16 +22,12 @@ Criterio de diseñadores, no evidencia. Cada consejo lleva su autor; guías comp
 ## 3. Microdetalle
 
 - **La contención decide qué entra; el detalle cuida lo que se queda.** Contenida pero descuidada sigue pareciendo barata: botón descentrado, huecos desiguales, gráficos a sangre que no casan (Crawford, caso Prova).
-- **Medidas de una escala, el mismo valor para el mismo papel:** márgenes distintos en la misma pantalla transmiten descuido aunque nadie sepa por qué (UX Peak § 7; reglas en `ux-craft` § Medidas).
 - **Niveles de oficio:** pocas palabras, ≤ 4 tamaños y 2 pesos, color fuerte en 2-3 sitios con sentido, todo en múltiplos de 4/8 (Gabe). Distancia entre un 6 y un 10 = detalle, no ilustraciones 3D (Jain, cuatro niveles de landing).
-- **Retocar no siempre es rehacer:** misma fuente con otro interletraje e interlineado (Crawford, caso Prova). Interletrado −2/−3 % e interlineado 110-120 % en títulos grandes «y ya se ve profesional» (Jain).
 - **Profundidad, el salto más barato de «normal» a «bueno»:** capas de tono del mismo color, highlight arriba y sombras dobles; de bueno a excelente cuesta mucho más (Sajid § 2).
 - **Artesanía = lo que el usuario no ve pero siente:** tiempos, pesos, el dato en el sitio justo (Gabe, Day One). Detalles baratos con efecto: etiqueta de contexto en el formulario, sellos propios (Crawford).
 - **Interacción que se siente bien** (estados, respuesta inmediata, interrumpible): `emil-design-eng` y `apple-design` de Emil, enteras (`~/.claude/skills/global/emil.md`), y `fuentes/apple/guia.md`; para animarlo, sus skills de animación.
 - **Cientos de detalles que nadie nota:** un menú tiene 100–200 (Notion); Linear pasa hasta una hora en una sola animación de menú y lo repite miles de veces, y cada usuario nota uno o dos. Lo que queda es «alguien pensó en esto por mí».
-- **La calidad es un hábito de equipo, no una pasada final:** un arreglo de calidad por ingeniero y semana y cero bugs en 7 días (Linear); usar el producto como cliente cada viernes buscando callejones sin salida, «walk the store» (Stripe); retrasar el lanzamiento si el movimiento está torpe (Stripe, web de 2026); no aceptar el «bastante bien». Detalle: `fuentes/equipos/guia.md`.
 - **Niveles de calidad:** funciona → sin errores y redondo → supera lo que el usuario esperaba; el listón lo marca la competencia («la costura del asiento y el sonido de la puerta»). Y la calidad se degrada sola con cada lanzamiento: repasar el recorrido entero, no solo la pieza nueva (Katie Dill, `fuentes/equipos/guia.md` § 7).
-- **Las condiciones de esa calidad** (mismos vídeos): decir en voz alta qué significa calidad en este producto, y que nada sea aleatorio (Apple, WWDC18); medirla por señales como la recomendación, no por un panel, y no sustituir el «¿se siente bien?» por «¿convierte?» (Linear); equipos pequeños sin pasarse entregables, crítica continua sobre trabajo a medias (Linear, Vercel); usar el propio producto a diario y tirar prototipos aunque lleven meses si distraen de lo principal (Notion).
 
 ## 4. Activos propios y fotos
 

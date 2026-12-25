@@ -31,5 +31,4 @@ Otras skills citan «`conversion` § N»: es el archivo de esa fila.
 | § 7 Diseño que lleva a la acción | `7-diseno.md` | § 5-8 | jerarquía, color del CTA, fotos, aire, confianza visual, móvil, movimiento |
 | § 8 Páginas y piezas de captación | `8-paginas.md` | § 10 | orden de una home (plantilla de flujo de 10 pasos), formulario, confirmación, sobre nosotros, proceso, FAQ, servicio, menú |
 | § 9 Revisar y medir | `9-medir.md` | § 11 | diagnosticar, medir, probar el formulario, tests A/B |
-| Antipatrones rápidos | `antipatrones.md` | § 9 | repaso de errores típicos |
 | Casos con antes y después | `casos-crawford.md` (índice al principio) | — | justificar un cambio con un caso parecido; vídeos en `fuentes/crawford/references/fuentes.md` |

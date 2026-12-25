@@ -33,8 +33,6 @@ Criterio de diseñadores, salvo donde se cita un estudio. Cada consejo lleva su 
 - **Tres capas:** que el trabajo salga rápido y bien; interfaz como señal de confianza; diseño emocional puntual (Gabe).
 - **Peak-end:** elegir un pico por flujo y cuidar el final y los errores (Gabe).
 - **Ceremonia de entrega:** anticipación, revelar con peso, dejar un momento para compartir; con responsabilidad (Robinhood retiró su confeti tras una multa) (Gabe).
-- **Un enfoque por pantalla** (Hick) y prueba social en vivo si es real (Gabe).
-- **Monetizar tras el valor**, con mejoras contextuales y no muros (Gabe, Tinder).
 - **Un momento propio en tres sitios:** antes de cobrar, el trabajo hecho con sus datos (Juno junta sus medicinas y síntomas en «tu coach» justo antes del paywall); en la primera victoria, unos segundos de anticipación (la caja fuerte de Freecash gira ~6 s); en el hábito que se repite, un pequeño ritual en vez del toast genérico (Documented firma al sellar un registro). El tono según el público (Gabe, FaXA).
 - **Atar la app a un momento del día que ya existe** (Stoic, mañana y noche) y, si ese momento desaparece, ofrecer otro. Variar los avisos: el que siempre es igual deja de verse (Gabe, 7yFN).
 - **Aversión a la pérdida** en avisos de límite: enseñar qué se pierde en concreto, sin cuentas atrás falsas ni botones que avergüenzan (UX Peak § 12).
@@ -43,9 +41,7 @@ Criterio de diseñadores, salvo donde se cita un estudio. Cada consejo lleva su 
 
 - **Puntos, insignias y rankings son el marcador, no el juego** (Gabe: LinkedIn retiró sus insignias).
 - **Rankings pequeños y ganables** (Strava: micro-competiciones locales) (Gabe).
-- **Rachas con agencia** (objetivo elegible, congelar); cuanto más duran, más obligan (Gabe).
-- **Rachas que perdonan:** poder congelarlas (Duolingo: +0,38 % de usuarios diarios) y mantenerlas con el mínimo (una lección en vez del objetivo entero: +40 % mantuvo la de 7 días). Diseñar para volver tras fallar: las rachas miden volver a la app, no que el hábito se forme (Mobbin § 4).
-- **El botón como promesa:** «Me comprometo con mi objetivo» en vez de «Continuar» (Duolingo) (Mobbin § 4).
+- **Rachas que perdonan:** objetivo elegible, poder congelarlas (Duolingo: +0,38 % de usuarios diarios) y mantenerlas con el mínimo (una lección en vez del objetivo entero: +40 % mantuvo la de 7 días). Diseñar para volver tras fallar: las rachas miden volver a la app, no que el hábito se forme (Mobbin § 4).
 - **Curva en S:** más mecánicas ayudan hasta un punto y luego restan (Gabe).
 - **Juguetes, no gamificación:** puntos y medallas no hacen divertida una app; un juguete sí, porque invita a explorar sin objetivo y sorprende (el campo de fecha de Superhuman entiende «2d», «8 am en Tokio» o «nunca») (Vohra, `fuentes/equipos/guia.md` § 12).
 - Rachas, recompensa variable y precios opacos pueden atrapar: transparencia y control del usuario (Gabe lo avisa).
@@ -78,11 +74,11 @@ Criterio de diseñadores, salvo donde se cita un estudio. Cada consejo lleva su 
 
 ## 5. Navegación móvil y ergonomía
 
-- **Barra inferior de 3 a 5 destinos estructurales** (máx. 6); ayuda, legales y cerrar sesión van en otro sitio (UX Peak § 11). Sin botón central «+» saliente (Jain § 13).
+- **Barra inferior de 3 a 5 destinos estructurales** (Android, máximo 5); ayuda, legales y cerrar sesión van en otro sitio (UX Peak § 11). Sin botón central «+» saliente (Jain § 13).
 - **Iconos 24 px, etiquetas legibles, zona táctil ≥ 44 pt / 48 dp**, zona segura inferior (UX Peak § 11; mínimos exactos en `normas`).
 - **Estado activo con dos cambios** (relleno + color), no solo color (UX Peak, Jain).
 - **Una acción principal destacada y escasa:** el botón flotante de Material nació para que la acción clave no pesara igual que el resto de iconos; con acento y uno por pantalla. Junto al borde, además, un usuario ciego lo encuentra con un gesto (Google; `fuentes/equipos/guia.md` § 9).
-- **Acciones críticas abajo, en el arco del pulgar** (UX Peak, Gabe, Jain § 10: Fitts).
+- **Acciones críticas abajo, grandes y fáciles de alcanzar** (UX Peak, Gabe). Sin diseñar sobre un mapa de la «zona del pulgar»: la gente cambia de agarre (`ux-craft/references/mitos.md`).
 - **Pestañas para navegar, no para acciones** («Añadir» va dentro de su sección); la carga repartida entre pestañas, no todo en la primera; nada de pestaña «Inicio» que repite acciones de las demás, y sin cambiar de pestaña sola al tocar algo. Arriba, el nombre de la pantalla, no el logo ni un menú (Apple, WWDC22/25; `fuentes/apple/guia.md` § 18).
 - **Push o modal:** push para entrar en detalle, donde haya chevron y en lo que se abre y se cierra a menudo (chats); modal solo para una tarea cerrada, con verbo a la derecha desactivado hasta que valga y «Cancelar» que pregunta solo si hay datos. «X» solo sin campos: con filtros no se sabe si aplica o descarta (Apple, WWDC22; § 18).
 - **Hamburguesa:** en los tests de Apple ocultó funciones; lo mínimo no es lo simple. Los gestos son atajos con un botón visible para lo mismo, y la transición enseña el gesto (Apple, WWDC21; § 19).
@@ -93,19 +89,13 @@ Criterio de diseñadores, salvo donde se cita un estudio. Cada consejo lleva su 
 - **Las tres dudas del momento de decidir:** antes de pagar, «¿puedo salir si va mal?»; al empezar, «¿merece mi esfuerzo?»; tras actuar, «¿y ahora qué?». Atacar primero la mayor y dejar ver la respuesta antes de pagar (Apple escanea la cara para la talla de las Vision Pro antes de venderlas). Cada petición (permiso, verificación, espera) dice qué gana el usuario; tras actuar, qué pasa ahora (United: temporizador y ruta a la puerta al aterrizar tarde) (Gabe, O42Z).
 - **Enseñar el trabajo en acciones raras y valiosas:** tras una transferencia o un análisis, una pantalla breve con el proceso da confianza (Wise anima el dinero en camino); un resultado en 0,01 s hace dudar. Solo si se mueve con datos reales; en lo diario manda la velocidad (growth.design).
 - **Ocultar lo sensible en el multitarea:** banca y salud desenfocan su contenido en la miniatura (Rauno Freiberg, `fuentes/equipos/guia.md` § 11).
-- **Deshacer mejor que confirmar:** modal solo para lo irreversible (Jain § 10).
-- **Guardado automático e historial** cuando se pueda deshacer (Jain).
-- **Cada botón con 4 estados**, campos con foco/error/aviso, carga y éxito visibles, microfeedback («Copiado») (Jain § 10).
 - **Proyectar el estado futuro antes de confirmar** («saldo 1.200 € → 950 €») (UX Peak § 4).
 - **Valores por defecto inteligentes, chips en vez de texto libre, recientes arriba** (UX Peak § 10). Control según el momento: rueda para aproximado y único, campo para exacto o repetido.
-- **Ley de Tesler:** que la complejidad la absorba el sistema, no el usuario (Jain § 9).
 - **Optimizar el caso más frecuente:** lo importante a ≤ 3 toques, acciones secundarias ocultas (Gabe).
-- **Badges** arriba a la derecha del icono, solo para lo importante (UX Peak § 11).
 - **Gestos al estilo Apple** (respuesta inmediata, seguimiento 1:1, interrumpible, muelles, rubber-banding, materiales): `apple-design` de Emil, entera (`~/.claude/skills/global/emil.md`), y `fuentes/apple/guia.md`; para construirlos, `animate-expo`.
 
 ## 7. Estados
 
-- **Ningún estado vacío muerto:** frase de valor, primer paso y botón; búsquedas sin resultados también (UX Peak § 13, Jain).
 - **Buscador:** pestaña de búsqueda con categorías si se explora, o que abre el teclado al momento si se sabe qué buscar; si solo busca en una sección, bajo su título y con el alcance en el placeholder («Buscar en tus álbumes») (Apple, WWDC26; `fuentes/apple/guia.md` § 20).
 - **Contenido largo agrupado por tiempo, progreso o relación** (recientes, a medias, parecidos), no por atributo: por ingrediente no escala; por cómo se descubre en la vida real, sí. Recomendaciones que dicen por qué («Porque añadiste X») con el control para corregirlas a la vista y etiquetas con la consecuencia («Sugerir menos X») (Apple, WWDC21/25; §§ 18–19).
 - **Post-acción con incertidumbre:** confirmación rotunda, contacto en un toque y línea de tiempo de estados (UX Peak § 13).
@@ -121,12 +111,11 @@ Criterio de diseñadores, salvo donde se cita un estudio. Cada consejo lleva su 
 - **Tecnología compleja dentro de un patrón familiar** y borrar microfricción del alta al primer éxito (Gabe: Spotify, Netflix). Más casos (Raycast, nicho, mecanismos de enganche) en `fuentes/timgabe/references/producto-ia.md` y `gamificacion.md`.
 - **Compartir en un toque cosas sobre uno mismo** (no funciones): al detectar una captura, ofrecer el flujo de compartir ya preparado (Moonly) (Mobbin § 6).
 - **Patrones de Apple para IA (WWDC19; `fuentes/apple/guia.md` § 40):** varias opciones distintas de verdad con lo que las diferencia; explicar con hechos («porque descargaste X»), sin perfilar gustos; la confianza como acción («espera / compra ya», Hopper) o rango («llegas entre 18:10 y 18:25»), el % solo donde está aprendido; con poca confianza, preguntar; los límites se explican al ocurrir con un consejo y una alternativa que cumple el objetivo. Feedback: priorizar el negativo con su efecto («Sugerir menos»), aplicarlo al instante y aprender de las correcciones hechas con controles normales (reescribir la palabra, recorte sugerido editable). Si la experiencia es mala y la métrica dice buena, la métrica está mal.
-- **Proceso:** fidelidad por fases y tokens definidos para el traspaso (UX Peak § 15). Con IA, referentes reales antes de generar y pedir que marque dónde se desvía de ellos (Mobbin § 7; skill `investigar`).
 
 ## Antes de dar por buena una pantalla
 
 - [ ] ¿Valor en la primera sesión sin tutorial delante?
-- [ ] ¿Un enfoque por pantalla y la acción principal al alcance del pulgar?
+- [ ] ¿Un enfoque por pantalla y la acción principal fácil de alcanzar?
 - [ ] ¿Estados vacío, carga, error y éxito diseñados?
 - [ ] ¿Cobro transparente, sin trampas de hábito? ¿Cancelar es tan fácil como suscribirse?
 - [ ] ¿Cada petición (permiso, pago, espera) dice qué gana el usuario y qué pasa después?

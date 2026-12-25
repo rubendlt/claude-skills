@@ -10,7 +10,7 @@
 - **Interfaz optimista:** pinta el resultado al instante y revierte si falla (el like de Instagram). **Excepción:** recursos escasos que el servidor puede rechazar (una plaza, un pago, stock). Ahí se muestra estado pendiente o se reserva el recurso en el servidor.
 - **Trabajo anticipado:** Instagram subía la foto mientras el usuario escribía el pie de foto (Mike Krieger, 2011). Precarga lo probable.
 - **Datos en local y sincronización detrás:** Linear guarda una copia del espacio de trabajo en el navegador y nunca enseña pantallas de carga; «si la tinta saliera un segundo después, el bolígrafo no serviría» (`fuentes/equipos/guia.md` § 3).
-- **Indicadores de carga anti-parpadeo:** no los muestres antes de ~150–300 ms y, una vez visibles, mantenlos al menos ~300–500 ms.
+- **Indicadores de carga anti-parpadeo:** si se sabe que tarda menos de 1 s, sin indicador (Primer, NN/g). Si no se sabe, sale a los 300 ms y dura al menos 500 ms (dentro de lo que pide [Vercel](https://vercel.com/design/guidelines): 150–300 y 300–500).
 - **Skeleton solo si la carga es perceptible y reproduce el contenido final exacto** (evita saltos de layout). No acorta la espera percibida: en el test de Viget quedó peor que el spinner. Con datos locales que cargan al instante, sobra.
 
 ### Feedback, copy y errores

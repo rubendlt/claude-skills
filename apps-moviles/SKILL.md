@@ -8,7 +8,7 @@ description: >-
 argument-hint: "[app, flujo o pantalla]"
 ---
 
-# Apps móviles: valor rápido, hábito sin trampas, todo al alcance del pulgar
+# Apps móviles: valor rápido, hábito sin trampas, lo principal fácil de alcanzar
 
 `python3 ~/.claude/skills/global/tema.py onboarding` (o `retencion`, `paywalls`, `navegacion`, `estados`, `producto-ia`…), solo lo que toque; `apps`, para una app entera. «`apps-moviles` § N» en otras skills es `references/criterio.md`.
 
