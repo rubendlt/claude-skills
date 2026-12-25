@@ -10,7 +10,7 @@ paths:
 
 # Tests
 
-- **Un bug se reproduce antes de arreglarlo.** Empezar por el test, solo si el usuario lo pide.
+- **Un bug se reproduce antes de arreglarlo,** para saber que el arreglo quita ese fallo y no otro.
 - **Se prueba lo que ve el usuario** en un navegador real, con Playwright. Sin tests unitarios de renderizado ni mocks de animaciones: pasan en JSDOM y fallan en Chromium. Los unitarios, para lógica de negocio.
 - **Localizar** por rol o etiqueta; `getByTestId`, si no hay otra forma.
 - **Esperar una condición,** no un tiempo fijo: `waitForTimeout` hace los tests lentos e inestables.

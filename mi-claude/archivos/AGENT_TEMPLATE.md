@@ -11,6 +11,7 @@ Va aquí:
 - Lo que ya has tenido que corregir dos veces.
 
 No va aquí:
+- Lo que ya dice el `~/.claude/CLAUDE.md` general: idioma, tono, tests, commits y qué se pregunta. Se carga a la vez.
 - Stack, carpetas o rutas: se leen del código y la descripción caduca.
 - «Piensa bien» o «sé exhaustivo»: eso es el nivel de esfuerzo.
 - Pasos que se deducen del objetivo, y arreglos de fallos de hace meses: mira si el modelo de hoy los repite.
@@ -24,7 +25,7 @@ Cada cosa en su sitio:
 - Preferencias tuyas en este proyecto → CLAUDE.local.md, en .gitignore.
 - Ya hay AGENTS.md → impórtalo con @AGENTS.md.
 
-Cómo se escribe: una frase normal con su porqué, que también dice dónde no aplica. Sin IMPORTANTE, NUNCA ni SIEMPRE: los modelos actuales los llevan demasiado lejos. Dos reglas que se contradicen son peor que ninguna.
+Cómo se escribe: una acción concreta y su motivo («haz X, porque Y»). Una frase normal con su porqué, que también dice dónde no aplica. Sin IMPORTANTE, NUNCA ni SIEMPRE: los modelos actuales los llevan demasiado lejos. Dos reglas que se contradicen son peor que ninguna.
 
 Tamaño: menos de 200 líneas; lo normal son 30-60. Borra los apartados vacíos.
 Mantenimiento: /doctor prompt-audit al cambiar de modelo, y /context all para ver qué se carga.
@@ -44,10 +45,13 @@ Mantenimiento: /doctor prompt-audit al cambiar de modelo, y /context all para ve
 - `{docs/ESTRATEGIA.md}`: público, objetivo y tono. Antes de tocar textos o diseño.
 - `{DECISIONES.md}`: qué se probó, cuándo y por qué. Es historial, no una lista de reglas.
 
-## Reglas
+## Cómo trabajamos aquí
 
-- Responde según la norma ISO 24495-1:2023 de lenguaje claro: que quien lee encuentre lo que necesita, lo entienda a la primera y pueda usarlo.
-- {Regla}, porque {motivo}.
+- {Qué hacer}, porque {motivo}.
+
+## Límites
+
+- {Lo que de verdad no se puede hacer}, porque {qué pasaría}. Si se puede, además, con un hook o CI.
 
 ## Trampas
 
@@ -60,4 +64,3 @@ Mantenimiento: /doctor prompt-audit al cambiar de modelo, y /context all para ve
 ## Terminado
 
 - {Qué tiene que pasar para darlo por acabado: tipos y tests de lo tocado en verde, y la pantalla vista en móvil y escritorio si cambió algo visual.}
-- En los paths críticos, el test se ha visto fallar con el código roto, porque uno que pasa siempre no protege nada.

@@ -30,8 +30,10 @@ Según Anthropic, a 22/12/2026: [Skill authoring best practices](https://platfor
 - **Objetivo, motivo y cuándo está terminado**, no cada paso. Los pasos se escriben si el orden importa.
 - **Solo lo que Claude no haría por su cuenta:** opiniones propias, fallos ya vistos, scripts. Lo que ya sabe sobra.
 - **Ojo, son skills de diseño:** lo que Anthropic midió al recortar fue programar. Se recortan los pasos y las repeticiones, no el criterio, los ejemplos concretos ni la lista de tópicos: su propia skill `frontend-design` es casi toda criterio.
+- **Una acción concreta y su motivo:** «haz X, porque Y». El motivo dice cuándo no aplica. Sin rodeos («me gusta que…»).
 - **Sin «nunca», «siempre», «importante» ni mayúsculas:** los modelos actuales los aplican de más. Una frase normal que diga cuándo vale y por qué. Lo que no se pueda incumplir va en un hook (`global/arnes.py`).
 - **Sin rituales** de «compruébalo otra vez»: una comprobación al final, con criterio claro.
+- **Qué va en cada sitio:** en `mi-claude/CLAUDE.md`, lo que vale también para un cambio de cinco líneas; en una skill, el proceso que solo hace falta cuando se lanza.
 - **Una cosa, en un sitio.** Las demás remiten con `skill § N`. Al renumerar, `rg "§ N"`.
 - **`description`:** qué hace y cuándo usarla, con las palabras del usuario al principio; acaba con «No: tema (skill)» para las vecinas. Se paga en cada turno: aquí, unos 450 caracteres.
 - **`SKILL.md`:** corto. Los consejos, en `references/`, a un solo nivel y repartidos por temas en `global/temas.tsv`; más de 100 líneas, con índice.

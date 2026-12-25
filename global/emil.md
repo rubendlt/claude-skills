@@ -1,6 +1,6 @@
 # Skills de Emil Kowalski
 
-En movimiento, interacción y pulido, Emil va por delante de otros autores. Sus skills no salen en la lista: lee con Read `~/.claude/skills/vendor/emil/skills/<nombre>/SKILL.md` antes de responder, también si solo pregunto, y di cuál usaste. `~/.claude/skills/global/emil-anexos.md` añade lo de otros autores a cada una. Ignora su saludo inicial; donde pida subagentes, decides tú.
+En movimiento, interacción y pulido, Emil va por delante de otros autores. Sus skills no salen en la lista: lee la que toque en `~/.claude/skills/vendor/emil/skills/<nombre>/SKILL.md` antes de responder, también si solo pregunto, y di cuál usaste. `~/.claude/skills/global/emil-anexos.md` añade lo de otros autores a cada una. Su saludo inicial sobra.
 
 - **Componentes, estados y microinteracciones:** `emil-design-eng`. Táctil o «como Apple»: `apple-design`.
 - **Cómo lo resuelven otros:** `ui-research`. Varias versiones para comparar en vivo: `prototype`.

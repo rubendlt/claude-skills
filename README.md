@@ -125,7 +125,7 @@ No hace falta cuenta de GitHub para montarlo ni para actualizarlo; solo para sub
 
 Pasos para el agente, con el repositorio ya en `~/.claude/skills`:
 
-1. **Herramientas:** hacen falta `git`, `python3` (3.9 o más), `node`, `jq`, `bat`, `rg`, `fd`, `sd` y `eza`. En Mac: `brew install node jq bat ripgrep fd sd eza`, solo las que falten. Si no hay Homebrew o el equipo no deja instalar, di cuáles faltan y sigue.
+1. **Herramientas:** hacen falta `git`, `python3` (3.9 o más), `node`, `jq`, `rg` y `fd`. En Mac: `brew install node jq ripgrep fd`, solo las que falten. Si no hay Homebrew o el equipo no deja instalar, di cuáles faltan y sigue.
 2. **Aplicar:** `python3 ~/.claude/skills/mi-claude/sincronizar.py actualiza --primera-vez`. Tarda unos minutos: descarga las guías y el navegador, guarda copia de lo que cambia en `~/.claude/backups/` y conserva los permisos y ajustes propios del equipo. Se puede repetir si algo falla.
 3. **Skills que ya había:** si existe `skills-antes`, copia de ahí las que no estén en el repositorio y añade sus carpetas a `.git/info/exclude`, para que no se suban.
 4. **Instrucciones que ya había:** lee `~/.claude/CLAUDE.md`. Si debajo de la línea importada queda algo que repite o contradice lo común, propón quitarlo.
@@ -141,7 +141,7 @@ Se cargan solas según lo que pidas. También puedes llamarlas por su nombre, co
 | | `ux-craft` | Construir, revisar o pulir una pantalla |
 | | `comportamiento` | Preguntar qué hace la interfaz en cada situación antes de programarla |
 | | `spec` | Escribir qué debe hacer una función antes de programarla |
-| | `swarm` | Decidir si un trabajo grande merece varios agentes y dirigirlos sin gastar de más |
+| | `swarm` | Construir, arreglar o rehacer código y demostrar que funciona, con el rigor que merece cada encargo |
 | | `best-of-n` | Varias versiones de una sección en paralelo (apagada) |
 | **Criterio** | `conversion` | Que el visitante contacte o pida presupuesto |
 | | `diseno-web` | Layout, tipografía, color, espaciado e imágenes |

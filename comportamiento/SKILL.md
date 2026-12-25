@@ -19,6 +19,7 @@ El encargo, el código, los documentos del proyecto y las piezas parecidas que y
 
 Entera, aunque creas no tener dudas: lo que se da por supuesto no se nota.
 
+- **Qué se ve:** qué aparece, dónde y en qué forma (modal o en el sitio, botón o menú).
 - **Abrir y cerrar:** pulsar fuera, Esc, ✕, botón atrás, abrir otro con uno abierto.
 - **Escribir:** enviar vacío, borrar todo al editar, texto muy largo, Intro.
 - **Salir a medias:** cambiar de página, recargar o cerrar con algo escrito.
@@ -29,7 +30,7 @@ Entera, aunque creas no tener dudas: lo que se da por supuesto no se nota.
 - **Listas:** orden, dónde aparece lo nuevo, vacía, con muchos.
 - **Tocar y mover:** móvil sin hover, teclado, arrastrar, seleccionar.
 
-Entra lo que dos buenos productos resolverían de forma distinta, o lo que puede perder datos. Fuera lo que solo tiene una respuesta sensata y lo técnico o visual, que lo decides tú.
+A la tabla va lo que dos buenos productos resolverían de forma distinta y todo lo que puede perder datos. Lo que solo tiene una respuesta sensata va debajo, en una línea, para que también se vea. El detalle visual (espacios, tamaños, tonos) lo decides tú.
 
 ## 3. Enséñalo y espera
 
@@ -39,12 +40,18 @@ Una tabla, con lo que más cambia el resultado arriba y sin jerga. Lo normal son
 |---|---|---|---|
 | 1 | Borra todo el texto al editar y guarda | No deja guardar y avisa | Borrar el comentario |
 
+**Doy por hecho:** Esc cierra, el doble clic no envía dos veces…
+
 Si dudas de verdad entre dos, dilo en esa fila. Cierra con: «Dime "vale" o los números que cambiarías». Hasta entonces, no edites archivos.
 
-Si ha dicho que no va a estar, que no preguntes o «haz lo que veas», sigue con lo de «Haría» y pásalo todo al paso 4.
+Si ha dicho que no va a estar, que no preguntes o «haz lo que veas», sigue con lo de «Haría» y pásalo todo al paso 5.
 
-## 4. Al terminar
+## 4. Si aparece un caso al programar
+
+Los casos raros salen muchas veces con el código delante. Si iría a la tabla, pregúntalo igual y sigue mientras con lo que no dependa de él.
+
+## 5. Al terminar
 
 - Prueba cada fila acordada.
-- **He supuesto:** lo que surgió al programar y no estaba en la tabla. Si no hubo nada, dilo.
+- **He supuesto:** lo que se decidió sin preguntar y se nota al usarlo. Si no hubo nada, dilo.
 - Si el proyecto guarda decisiones o specs, apunta ahí lo acordado, para no volver a preguntarlo.

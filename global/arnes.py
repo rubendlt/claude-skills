@@ -141,24 +141,25 @@ def aviso(e):
     if t in (None, 'quiza'):
         return
     docs = documentos(cwd)
-    brief = ('lee entero el documento de estrategia que toque (' + ', '.join(docs) + ')') if docs else \
-        'busca el brief o la estrategia del proyecto; si no hay, saca público y objetivo de la web y dilo'
+    brief = ('el documento de estrategia que toque, entero (' + ', '.join(docs) + ')') if docs else \
+        'el brief o la estrategia del proyecto; si no hay, el público y el objetivo que se saquen de la web, diciéndolo'
     if t == 'decision':
-        m = (f'[ARNÉS] Parece una decisión de diseño: usa la skill investigar antes de recomendar, aunque ya se decidiera o se '
-             f'investigara. Primero, {brief}. Si piden mejorar una pantalla entera, el método es ux-craft.')
+        m = (f'[ARNÉS] Parece una decisión de diseño. Al usuario le gusta que se investigue antes de recomendar (skill investigar), '
+             f'aunque ya se decidiera o se investigara, y que se parta de esto: {brief}. Para mejorar una pantalla entera, prefiere ux-craft.')
     elif t == 'opinion':
-        m = (f'[ARNÉS] El usuario quiere tu juicio sobre algo de diseño, no que le des la razón. Antes de opinar, {brief}, mira '
-             f'la página real y consulta la skill nng; si la decisión pesa, sigue investigar. Di si estás de acuerdo, por qué y qué harías.')
+        m = (f'[ARNÉS] El usuario quiere tu juicio sobre algo de diseño, no que le des la razón. Le sirve una opinión que '
+             f'parta de esto: {brief}; de la página real y de la skill nng, o de investigar si la decisión pesa. Quiere saber si estás de acuerdo, por qué y qué harías.')
     elif t in ('web', 'seccion'):
-        m = (f'[ARNÉS] Parece el encargo de una web, una hero o una sección. El usuario quiere la investigación, no el código: usa '
-             f'la skill investigar y entrega el informe. Primero, {brief}. Se construye si dice «sin investigar» o «constrúyela '
+        m = (f'[ARNÉS] Parece el encargo de una web, una hero o una sección. El usuario suele querer primero la investigación, no el código: '
+             f'el informe de la skill investigar, partiendo de esto: {brief}. Se construye si dice «sin investigar» o «constrúyela '
              f'directamente», si ya vio el informe, o si es retocar algo que existe.')
     elif t == 'ux':
-        m = (f'[UX] Este mensaje pide trabajo de UI/UX: usa la skill ux-craft, que dice qué temas de tema.py leer. Primero, {brief}. '
-             f'En la respuesta, di qué temas y skills usaste.')
+        m = (f'[UX] Parece trabajo de UI/UX. El usuario lo suele hacer con la skill ux-craft, que dice qué temas de tema.py leer, partiendo de esto: {brief}. '
+             f'Le gusta saber en la respuesta qué temas y skills usaste.')
     else:
-        m = (f'[ARNÉS] Parece un encargo de construir una pieza de interfaz: sigue {AQUI}/investigar/references/pieza.md. Primero, '
-             f'{brief}. No hace falta para un cambio trivial.')
+        m = (f'[ARNÉS] Parece un encargo de construir una pieza de interfaz. El usuario suele seguir {AQUI}/investigar/references/pieza.md, '
+             f'partiendo de esto: {brief}. Lo que no haya dicho de cómo responde al usarla '
+             f'(pulsar fuera, recargar a medias, borrar) lo decide él: skill comportamiento antes de programar. No hace falta para un cambio trivial.')
     m += ' Si el mensaje no va de diseño, ignora este aviso.'
     print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': m}}, ensure_ascii=False))
 
