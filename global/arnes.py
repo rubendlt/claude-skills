@@ -11,7 +11,7 @@
 La base (base.md) y la guía de la pantalla (guias.md) llegan escritas, una vez por sesión: así no depende de que el agente las abra.
 
 Tipos: «negocio» (competencia, mercado, viabilidad, brief), «decision» (qué pondrías, cómo transmitir, valora…), «opinion» (el usuario propone algo y pregunta qué opinas),
-«ux» (pasada de UX), «web» (web o app entera), «seccion» (pantalla, hero o sección nueva), «pieza» (construir un componente) y «quiza» (habla de diseño sin
+«retoque» (algo ya hecho no le convence), «ux» (pasada de UX), «web» (web o app entera), «seccion» (pantalla, hero o sección nueva), «pieza» (construir un componente) y «quiza» (habla de diseño sin
 encajar en lo anterior: solo recibe la base y la guía).
 Los patrones salen de mensajes reales, con sus erratas; al cambiarlos, volver a pasar `arnes.py historial`.
 Ante cualquier fallo no hace nada: nunca debe bloquear una sesión por un error propio.
@@ -32,7 +32,7 @@ LUGAR = (r'secc?i[oó]?n(es)?|hero|home|landing|webs?|p[aá]ginas?|pantallas?|bo
          r'tooltips?|men[uú]s?|tablas?|dashboards?|panel(es)?|cards?|tarjetas?|footer|header|cabecera|navbar|sidebar|'
          r'popovers?|toasts?|dropdowns?|buscador|filtros?|onboarding|paywall|carrito|checkout|ficha|cat[aá]logo|banner|'
          r'testimonios|precios|faq|acorde[oó]n|pesta[nñ]as|tabs|titular|bandeja|listas?|iconos?|logos?|im[aá]gen(es)?|fotos?|textos?|colores|'
-         r'tiendas?|registro|login|ajustes|suscripci[oó]n|bandeja|tama[nñ]os?|espaciados?|c[oó]mod[oa]s?|fricci[oó]n|dise[nñ]o|layout|app|interfaz|flujo|inicio|perfil')
+         r'tiendas?|registro|login|ajustes|suscripci[oó]n|tama[nñ]os?|espaciados?|c[oó]mod[oa]s?|fricci[oó]n|dise[nñ]o|layout|app|interfaz|flujo|inicio|perfil')
 DISENO = re.compile(rf'\b({LUGAR})\b', re.I)
 PONDRIA = r'p(?=\w*n)(?=\w*d)\w{2,6}r[ií]a'  # pondria, podnria, poidnria…; no «podria»
 PREGUNTA = re.compile(
