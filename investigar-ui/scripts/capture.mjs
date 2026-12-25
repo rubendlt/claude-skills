@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Captura referentes en escritorio (1440×900) y móvil (390×844).
-// Uso: node capture.mjs [--full] <carpeta_salida> "<url>|<origen>" ["<url>|<origen>"...]
+// Uso: node capture.mjs [--full | --imagenes] <carpeta_salida> "<url>|<origen>" ["<url>|<origen>"...]
 //   --full  página entera en vez de la primera pantalla
+//   --imagenes  en vez de la página, los pantallazos que lleva dentro, a su tamaño: para ayuda, documentación, blogs y
+//           novedades de un producto que está detrás de una cuenta. Hasta 8 por página, con su texto alternativo o su pie
 //   origen  de dónde sale la URL: «búsqueda: <consulta>», «enlace en <página>» o «propia». Obligatorio:
 //           una URL sin origen es una URL adivinada, y se rechaza antes de abrir el navegador
 // Necesita Playwright (en el proyecto, global o vía npx) y un Chromium:
@@ -91,10 +93,45 @@ async function dismissCookies(page) {
   return false;
 }
 
+// 6. Los pantallazos de una página, sin logos, avatares ni iconos: cada uno en su versión más grande.
+async function pantallazos(page) {
+  return page.evaluate(() => {
+    const abs = (u) => { try { return new URL(u, location.href).href; } catch { return null; } };
+    const vistos = new Set(), out = [];
+    for (const img of document.querySelectorAll("img")) {
+      const r = img.getBoundingClientRect();
+      const mayor = [...(img.closest("picture")?.querySelectorAll("source") ?? []), img].flatMap((e) => (e.srcset ?? "").split(/,\s+/))
+        .map((x) => x.trim().split(/\s+/)).filter((x) => /^\d+w$/.test(x[1] ?? "")).sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0]?.[0];
+      const enlace = img.closest("a")?.href;
+      const url = abs(/\.(png|jpe?g|webp|avif)(\?|$)/i.test(enlace ?? "") ? enlace : mayor ?? img.currentSrc ?? img.src);
+      if (!url || vistos.has(url) || r.width < 240 || r.height < 140 || img.naturalWidth < 480 || r.width / r.height > 6) continue;
+      if (img.closest("header, footer, nav, aside")) continue;
+      vistos.add(url);
+      out.push({ url, texto: (img.closest("figure")?.querySelector("figcaption")?.innerText || img.alt || "").replace(/\s+/g, " ").trim().slice(0, 140) });
+    }
+    return out.slice(0, 8);
+  });
+}
+
+// Se pinta en el navegador para guardarla en PNG venga en el formato que venga.
+async function guardarImagen(ctx, url, referer, file) {
+  const r = await ctx.request.get(url, { headers: { referer }, timeout: 15000 });
+  if (!r.ok()) throw new Error(`HTTP ${r.status()}`);
+  const tipo = r.headers()["content-type"]?.split(";")[0] ?? "image/png";
+  if (!tipo.startsWith("image/")) throw new Error(`no es una imagen (${tipo})`);
+  const p = await ctx.newPage();
+  try {
+    await p.setContent(`<body style="margin:0"><img style="display:block;max-width:1800px" src="data:${tipo};base64,${(await r.body()).toString("base64")}">`);
+    await p.locator("img").evaluate((i) => i.decode());
+    await p.locator("img").screenshot({ path: file });
+  } finally { await p.close(); }
+}
+
 const args = process.argv.slice(2);
 const full = args.includes("--full");
-const [out, ...targets] = args.filter((a) => a !== "--full");
-if (!out || !targets.length) { console.error('Uso: node capture.mjs [--full] <salida> "<url>|<origen>"...'); process.exit(1); }
+const imagenes = args.includes("--imagenes");
+const [out, ...targets] = args.filter((a) => a !== "--full" && a !== "--imagenes");
+if (!out || !targets.length) { console.error('Uso: node capture.mjs [--full | --imagenes] <salida> "<url>|<origen>"...'); process.exit(1); }
 const sinOrigen = targets.filter((t) => !t.includes("|") || !t.slice(t.indexOf("|") + 1).trim());
 if (sinOrigen.length) {
   console.error(`Sin origen (¿URL adivinada?): ${sinOrigen.join(", ")}\nBúscala o navega hasta ella y pásala como "<url>|búsqueda: …" o "<url>|enlace en …".`);
@@ -118,6 +155,25 @@ let failed = 0;
 for (const url of urls) {
   const u = new URL(url);
   const slug = (u.hostname.replace(/^www\./, "") + (u.port ? `-${u.port}` : "") + u.pathname.replace(/\/$/, "")).replace(/[^\w.]+/g, "-");
+  if (imagenes) {
+    const ctx = await browser.newContext({ ...views.desk, locale: "es-ES" });
+    const page = await ctx.newPage();
+    try {
+      const why = await unusable(page, await page.goto(url, { waitUntil: "networkidle", timeout: 30000 })
+        .catch(async () => { await page.waitForLoadState("load"); return null; }));
+      if (why) throw new Error(`${why}. Busca otra URL u otro referente.`);
+      await dismissCookies(page);
+      await loadLazy(page);
+      const hay = await pantallazos(page);
+      if (!hay.length) throw new Error("sin pantallazos dentro. Prueba sin --imagenes.");
+      for (const [i, { url: src, texto }] of hay.entries()) {
+        const file = join(out, `${slug.slice(0, 80)}-img${i + 1}.png`);
+        await guardarImagen(ctx, src, url, file).then(() => console.log(`${file}${texto ? `  «${texto}»` : ""}`), (e) => console.error(`  ✗ imagen ${i + 1}: ${e.message.split("\n")[0]}`));
+      }
+    } catch (e) { failed++; console.error(`✗ ${url}: ${e.message.split("\n")[0]}`); }
+    await ctx.close();
+    continue;
+  }
   for (const [name, opts] of Object.entries(views)) {
     const ctx = await browser.newContext({ ...opts, locale: "es-ES" });
     const page = await ctx.newPage();

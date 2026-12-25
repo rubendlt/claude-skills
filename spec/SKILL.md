@@ -14,7 +14,7 @@ argument-hint: <nombre o descripción de la feature>
 Decide qué se hace, qué no y cómo se sabe que está terminado. Acaba en el documento; se implementa cuando el usuario lo apruebe.
 
 - **Lee** los documentos y el código que toque. Si ya está especificada, propón completar ese documento. Si choca con una decisión anterior, manda lo que se pide ahora y el spec dice cuál cambia.
-- **Pregunta** solo lo que cambiaría el spec: quién la usa, caso principal, qué queda fuera. Cómo responde la interfaz, con la lista de `comportamiento`, entera. Si la feature es grande o la idea está verde, por rondas: primero lo que condiciona lo demás, con tu recomendación, y después lo que abran las respuestas. Lo que se pueda mirar en el código no se pregunta.
+- **Pregunta** solo lo que cambiaría el spec: quién la usa, caso principal, qué queda fuera. Cómo responde la interfaz, con la lista de `comportamiento`, entera: lo estándar se escribe, lo dudoso se pregunta. Si la feature es grande o la idea está verde, por rondas: primero lo que condiciona lo demás, con tu recomendación, y después lo que abran las respuestas. Lo que se pueda mirar en el código no se pregunta.
 - **No rellenes huecos en silencio:** un caso sin decidir va a «Preguntas abiertas», no a «Comportamiento esperado» como si se hubiera acordado.
 - **Escríbelo** donde y como el proyecto guarda los suyos; sin convención, `spec.md` en la raíz, sin los apartados que no apliquen:
 

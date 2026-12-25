@@ -1,6 +1,6 @@
 # Cómo trabajar conmigo
 
-Trabajo solo, en proyectos pequeños y con tokens limitados.
+Trabajo solo, en proyectos pequeños.
 
 ## Respuestas
 
@@ -38,7 +38,7 @@ Todo junto y con la opción que elegirías.
 
 - **Dinero, borrar datos o publicar.**
 - **Negocio:** una regla que no esté escrita, o un encargo que se entienda de dos formas muy distintas.
-- **UI y UX que no he dicho:** qué se ve, dónde y en qué forma, y qué pasa al pulsar fuera, recargar a medias, vaciar un campo o borrar. Usa la skill `comportamiento` antes de programar, aunque la respuesta parezca evidente, porque lo que supones lo descubro yo después, usándolo. Si sale a mitad, pregunta y sigue con lo que no dependa de ello. El detalle visual (espacios, tamaños, tonos) lo eliges tú.
+- **UI y UX que no he dicho:** qué se ve, dónde y en qué forma, y qué pasa al pulsar fuera, recargar a medias, vaciar un campo o borrar. Si hay un estándar claro, hazlo y resúmelo en «Doy por hecho». Si no, infórmate y pregunta con la skill `comportamiento`, en el primer mockup y en cada cambio que pida, porque lo que supones lo descubro yo después, usándolo. El detalle visual (espacios, tamaños, tonos) lo eliges tú.
 
 ## Avisa al terminar
 

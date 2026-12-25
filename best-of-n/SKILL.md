@@ -26,7 +26,7 @@ Encargo: **$ARGUMENTS**
 4. **Capturar y comparar.** Captura todas las variantes en los mismos viewports y con los mismos datos, en una sola llamada (escritorio 1440×900 y móvil 390×844; `--full` si importa lo de abajo):
 
    ```sh
-   node ~/.claude/skills/investigar/scripts/capture.mjs <carpeta> "http://localhost:3101/|propia" "http://localhost:3102/|propia" ...
+   node ~/.claude/skills/investigar-ui/scripts/capture.mjs <carpeta> "http://localhost:3101/|propia" "http://localhost:3102/|propia" ...
    ```
 
    (`variantes.mjs` de `capturas` no sirve aquí: usa un solo `baseUrl`.) Preséntalas lado a lado (en un artifact si el entorno lo permite) con su nombre de tesis y una línea de qué la distingue. **No elijas tú por defecto**: es una decisión de gusto del usuario; da tu recomendación con su porqué.

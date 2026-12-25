@@ -19,7 +19,7 @@ Parte de la solución ideal y retrocede lo justo para que aún se reconozca; ret
 
 1. **Usuario:** quién es, si sabe del tema y cada cuánto lo usa. Cuanto menos experto y frecuente, avance más corto y anclado.
 2. **Qué evaluar:** 3-6 tareas y los elementos de interacción y aspecto que pesen. `references/donde-buscar.md` da, por tipo de producto, norma, idea avanzada, ancla y trampa.
-3. **Comparar** con el sector (5-8 competidores, capturados como en `investigar`) y con productos concretos de fuera, y poner estado:
+3. **Comparar** con el sector (5-8 competidores, capturados como en `investigar-ui`) y con productos concretos de fuera, y poner estado:
 
    | Estado | Señal | Qué hacer |
    |---|---|---|

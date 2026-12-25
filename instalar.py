@@ -6,7 +6,7 @@
   python3 ~/.claude/skills/instalar.py --sin-ajustes no toca CLAUDE.md ni settings.json
 
 Qué hace: descarga las skills de Emil Kowalski, las guías de Apple y Material y el navegador de las capturas;
-añade una línea a ~/.claude/CLAUDE.md y tres hooks a ~/.claude/settings.json.
+añade una línea a ~/.claude/CLAUDE.md y cinco hooks a ~/.claude/settings.json.
 """
 import json
 import pathlib
@@ -18,7 +18,8 @@ import time
 AQUI = pathlib.Path(__file__).resolve().parent
 CLAUDE = pathlib.Path.home() / '.claude'
 LINEA = '@~/.claude/skills/global/CLAUDE.md'
-HOOKS = {'UserPromptSubmit': ('aviso', 5, None), 'Stop': ('comprobar', 10, None), 'PreToolUse': ('capturas', 10, 'Bash|Write')}
+HOOKS = {'UserPromptSubmit': ('aviso', 5, None), 'Stop': ('comprobar', 10, None), 'PreToolUse': ('capturas', 10, 'Bash|Write'),
+         'PostToolUse': ('archivo', 5, 'Edit|Write'), 'SessionStart': ('olvidar', 5, 'compact')}
 problemas = []
 
 

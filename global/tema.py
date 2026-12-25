@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Consejos por tema, de todas las skills y fuentes: primero el resumen y después solo las secciones que hagan falta.
 
+  tema.py guia tienda ficha    la base de cualquier diseño y la guía de esas pantallas; sin nombre, la base y la lista
   tema.py claridad copy        resumen de cada tema: las reglas que más pesan y la sección de donde sale cada una
   tema.py ver conversion/3-cta sajid:5   esas secciones enteras
   tema.py indice claridad      todas las secciones del tema, con su tamaño
@@ -16,12 +17,15 @@ import difflib, pathlib, re, sys, tempfile, unicodedata
 H = pathlib.Path.home() / '.claude/skills'
 TSV = H / 'global/temas.tsv'
 RESUMENES = H / 'global/resumenes'
+BASE = H / 'global/base.md'
+GUIAS = H / 'global/guias.md'
 YO = 'python3 ~/.claude/skills/global/tema.py'
 OUT = pathlib.Path(tempfile.gettempdir()) / 'claude-temas'
 PARTE = 40000  # caracteres por parte: cabe entera en una lectura
 LIMITE = 14000  # bytes por salida: a partir de unos 15 KB, Claude Code la corta y solo enseña el principio
 LIMITE_BUSCAR = 6000  # bytes: se suelen encadenar varias búsquedas en una llamada
 LIMITE_RESUMEN = 2300  # bytes: así caben seis temas en una salida
+LIMITE_BASE, LIMITE_GUIA = 3500, 1500  # bytes: arnes.py los mete solos en la conversación, así que se pagan siempre
 
 TEMAS = {
     'micro': 'microinteracciones: estados de cada control, feedback al pulsar, hover, foco, toasts, el detalle que «se siente bien»',
@@ -66,7 +70,7 @@ TEMAS = {
 }
 
 EXCLUIR = ('vendor/', 'hig/', 'm3/', 'govuk/', 'nng/', '.trash/', 'global/', 'capturas/', 'comportamiento/', 'spec/', 'swarm/', 'mi-claude/', 'best-of-n/',
-           'investigar/', 'normas/', 'synced/', 'docs/', '.git/', 'README')
+           'investigar/', 'investigar-ui/', 'normas/', 'synced/', 'docs/', '.git/', 'README')
 EXCLUIR_FIN = ('references/fuentes.md', 'ux-craft/references/fuentes-claridad.md')
 SIN_CONTENIDO = ('índice', 'contents', 'fuentes')
 
@@ -200,6 +204,26 @@ def cmd_resumen(temas):
               f'encargo: {YO} ver <id> [<id>…]. Todas las del tema: {YO} indice {temas[0]}')
 
 
+def sin_acentos(s):
+    return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+
+
+def guias():
+    """{nombre: texto} de cada tipo de pantalla."""
+    return {t: txt.strip() for t, txt in secciones('global/guias.md')}
+
+
+def cmd_guia(pedidas):
+    todas = guias()
+    for g in pedidas:
+        if g not in todas:
+            cerca = difflib.get_close_matches(g, todas, 3, 0.5)
+            sys.exit(f'No hay guía «{g}».' + (f' ¿Querías {" o ".join(cerca)}?' if cerca else '') + f' Hay: {", ".join(todas)}')
+    imprimir([('', BASE.read_text().strip())] + [(g, todas[g]) for g in dict.fromkeys(pedidas)], 'guia ')
+    if not pedidas:
+        print(f'Guías por pantalla: {", ".join(todas)}. {YO} guia <nombre>…')
+
+
 def cmd_indice(temas):
     comprobar_temas(temas)
     bloques = []
@@ -232,7 +256,7 @@ def cmd_buscar(args):
     textos = [t.strip() for x in args[:1] + [x for x in args[1:] if x not in TEMAS] for t in re.split(r'\\?\|', x) if t.strip()]
     if not textos:
         sys.exit(f'Falta el texto. Ejemplo: {YO} buscar "etiqueta" "label" formularios')
-    llano = lambda s: unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    llano = sin_acentos
     buscados = [re.compile(r'(?<![a-z0-9])' + re.escape(llano(t))) for t in textos]  # desde el principio de una palabra
     hits = []
     for i, (_, _, txt) in (del_tema(temas) if temas else ids()).items():
@@ -297,6 +321,24 @@ def cmd_huecos():
         for c in citas(txt):
             if c not in todos:
                 print(f'CITA ROTA  {c} en global/resumenes/{t}.md'); malos += 1
+    if len(BASE.read_text().encode()) > LIMITE_BASE:
+        print(f'BASE LARGA  global/base.md, máximo {LIMITE_BASE} bytes'); malos += 1
+    articulos = {l.split('\t')[0] for l in (H / 'nng/index.tsv').read_text().splitlines()}
+    for g, txt in guias().items():
+        if len(txt.encode()) > LIMITE_GUIA:
+            print(f'GUÍA LARGA  {g}: {len(txt.encode())} bytes, máximo {LIMITE_GUIA}'); malos += 1
+        for c in citas(txt):
+            if c not in todos:
+                print(f'CITA ROTA  {c} en global/guias.md § {g}'); malos += 1
+        m = re.search(r'^- \*\*Consulta:\*\* (.+)\.$', txt, re.M)
+        for s in re.findall(r'`([^`]+)`', m[1]) if m else ['(falta la línea «Consulta»)']:
+            # hig/ y m3/ no se publican: solo se comprueban donde están descargados.
+            if (H / s.split('/')[0]).is_dir() and not (H / f'{s}.md').exists() if '/' in s else s not in articulos:
+                print(f'CONSULTA ROTA  {s} en global/guias.md § {g}'); malos += 1
+        m = re.search(r'^- \*\*Temas:\*\* (.+)\.$', txt, re.M)
+        for t in m[1].split(', ') if m else ['(falta la línea «Temas»)']:
+            if t not in TEMAS:
+                print(f'TEMA DESCONOCIDO  {t} en global/guias.md § {g}'); malos += 1
     print('Sin huecos.' if not malos else f'{malos} problemas.')
     return malos
 
@@ -343,6 +385,8 @@ if __name__ == '__main__':
         print(__doc__)
     elif a[0] == 'temas':
         cmd_temas()
+    elif a[0] == 'guia':
+        cmd_guia([sin_acentos(g) for g in a[1:]])
     elif a[0] == 'huecos':
         sys.exit(1 if cmd_huecos() else 0)
     elif a[0] in con_temas or a[0] == 'buscar':

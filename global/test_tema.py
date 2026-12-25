@@ -39,6 +39,18 @@ class Tema(unittest.TestCase):
             _, out, _ = correr('ver', i)
             self.assertIn(ids[i][2].strip(), out)
 
+    def test_guia_da_la_base_y_la_pantalla(self):
+        cod, out, _ = correr('guia', 'tienda', 'ficha')
+        self.assertEqual(cod, 0)
+        for x in ('# Base de diseño', '## tienda\n', '## ficha\n'):
+            self.assertIn(x, out)
+        cod, out, _ = correr('guia')
+        self.assertEqual(cod, 0)
+        self.assertIn('onboarding', out)
+        cod, _, err = correr('guia', 'tiendas')
+        self.assertEqual(cod, 1)
+        self.assertIn('¿Querías tienda', err)
+
     def test_los_errores_dicen_que_hacer(self):
         cod, _, err = correr('formulario')
         self.assertEqual(cod, 1)

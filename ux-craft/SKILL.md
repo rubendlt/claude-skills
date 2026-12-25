@@ -4,7 +4,7 @@ description: >-
   Pasada de UI/UX para web y móvil: que se entienda de un vistazo, buena técnica y nada de «AI slop» (trae escáner).
   USAR al construir, revisar, mejorar o pulir una pantalla, componente o flujo («mejora la UX», «hazlo más fácil de
   usar», «pásale una revisión»), si algo parece de plantilla o al construir tras investigar. No: decidir qué poner o
-  cómo lo resuelven otros (investigar).
+  cómo lo resuelven otros (investigar-ui).
 argument-hint: "[web|movil] [rutas, pantalla o encargo] [--solo-revisar]"
 ---
 
@@ -18,6 +18,8 @@ Terminada = se entiende de un vistazo, no le falta técnica, no le sobra nada.
 
 ## Pasada de UX completa: qué leer
 
+Primero la base y la guía de la pantalla. Suelen llegar solas a la conversación; si no están, `python3 ~/.claude/skills/global/tema.py guia <pantalla>` (sin nombre, la lista). Para lo demás:
+
 `python3 ~/.claude/skills/global/tema.py <temas>` da el resumen de cada tema que toque el encargo; después, `tema.py ver <id>` con las secciones que tengan que ver con lo que has encontrado en la pantalla:
 
 | Encargo | Temas |
@@ -26,7 +28,7 @@ Terminada = se entiende de un vistazo, no le falta técnica, no le sobra nada.
 | Pantalla o flujo | `claridad`, `slop`, `copy` y el del producto: `paneles`, `apps`, `conversion`, `tiendas`, o `layout` + `tipografia` + `color` |
 | Además, si se tocan | `formularios`, `navegacion`, `movil`, `movimiento`, `imagenes`, `accesibilidad`… |
 
-Medidas y reglas, de `normas`; dudas con alternativas reales, `nng`; cuánto innovar, `maya`. Antes de citar una «ley» de UX, lee `references/mitos.md` (falsas o matizadas).
+Si la pantalla ya se investigó, su informe está en `docs/investigacion/`: sigue su «Al construir». Medidas y reglas, de `normas`; dudas con alternativas reales, `nng`; cuánto innovar, `maya`. Antes de citar una «ley» de UX, lee `references/mitos.md` (falsas o matizadas).
 
 ## Cómo trabajar
 
@@ -58,7 +60,7 @@ Orden: lo que bloquea a alguien > primera pantalla y lo que se repite en muchas.
 
 **Informe**, tabla: qué falla · dónde (`archivo:línea`) · por qué, con fuente · veredicto · cambio. Debajo, lo que se queda a propósito y lo que no se ha podido ver. Con `--solo-revisar`, o si solo pidió revisar, acaba ahí.
 
-**Aplica** lo local: estilos, textos, accesibilidad, un componente. **Propón antes** lo que cambia identidad o comportamiento: rehacer una composición, quitar una sección, cambiar fuente o paleta, añadir una técnica (⌘K, hápticos, interfaz optimista), tocar precios, textos legales o nombres de planes.
+**Aplica** lo local: estilos, textos, accesibilidad, un componente. **Propón antes** lo que cambia identidad o comportamiento: rehacer una composición, quitar una sección, cambiar fuente o paleta, añadir una técnica (⌘K, hápticos), tocar precios, textos legales o nombres de planes. Los edge cases que abra un cambio, con `comportamiento`.
 
 ## Donde se suele fallar
 

@@ -12,14 +12,24 @@ Para quien edita las skills. Para usarlas, basta con el [README](../README.md).
 
 ## Avisos automáticos (`global/arnes.py`)
 
-- `aviso` (hook `UserPromptSubmit`) clasifica el mensaje y dice qué leer. `comprobar` (hook `Stop`) solo pone al día las capturas compartidas. Hasta el 22/12/2026 devolvía la respuesta si faltaba leer algo; se quitó porque obligar a pasos encarece y resta flexibilidad.
+- `aviso` (hook `UserPromptSubmit`) clasifica el mensaje, dice qué skill conviene y entrega la base y hasta 3 guías. `archivo` (`PostToolUse`) hace lo mismo cuando se edita un archivo de interfaz sin haber hablado de diseño; cubre también a los subagentes. Cada pieza llega una vez por sesión y agente; `olvidar` (`SessionStart`, al resumirse la conversación) permite volver a entregarlas. `comprobar` (hook `Stop`) solo pone al día las capturas compartidas. Hasta el 22/12/2026 devolvía la respuesta si faltaba leer algo; se quitó porque obligar a pasos encarece y resta flexibilidad.
 - `python3 global/arnes.py historial` clasifica tus mensajes anteriores: sirve para ver qué cambia al tocar sus expresiones. Se queda en tu máquina.
+
+## Base y guías (`global/base.md`, `global/guias.md`)
+
+Existen desde el 25/12/2026: los consejos ya estaban, pero repartidos, y el usuario seguía repitiendo los mismos en cada diseño. La base salió de leer sus mensajes de un mes; las guías, de los resúmenes por tema.
+
+- **Entra en la base** lo que vale para casi cualquier pantalla y se ha visto fallar o hay que repetir. Máximo 3.500 bytes: para meter algo, junta o quita otra cosa. Lo de un solo proyecto va en su `CLAUDE.md`.
+- **Una guía por pantalla:** qué tiene que responder, qué funciona, dónde se falla, qué páginas de NN/g, Apple, Material y GOV.UK consultar y qué temas abrir. `investigar-ui` usa sus preguntas para comparar referentes. Máximo 1.500 bytes. Si es nueva, necesita su patrón en `GUIAS` (`global/arnes.py`).
+- **El detalle sigue en los temas.** Un consejo nuevo de un autor va ahí, no a la base.
+- Un hook puede añadir 10.000 caracteres; si pasa, Claude Code lo guarda en un archivo que el agente no lee. Hay una prueba para eso.
 
 ## Comprobaciones
 
 ```sh
 python3 global/tema.py huecos              # secciones sin tema, resúmenes que faltan, citas rotas (lo pasa el hook de commit)
 python3 global/test_tema.py                # que las salidas quepan y las citas abran (también en el hook)
+python3 global/test_arnes.py               # que la base y las guías lleguen cuando tocan (también en el hook)
 claude plugin validate ~/.claude/skills    # formato de todas las skills
 ```
 

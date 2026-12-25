@@ -53,7 +53,12 @@ flowchart TD
     H -- Construir --> I[Construye y revisa en capturas]
 ```
 
-**Los avisos son automáticos.** Un script (`global/arnes.py`) reconoce los mensajes de diseño y le recuerda al agente qué leer. Es un aviso, no un bloqueo: decide el agente.
+**La base y las guías llegan solas.** Un script (`global/arnes.py`) reconoce los mensajes de diseño, y también cuándo el agente edita un archivo de interfaz, y pone en la conversación:
+
+- **La base** (`global/base.md`): lo que se espera de cualquier diseño, como estados vacíos con salida, filtros con recuento o interfaz optimista.
+- **La guía de esa pantalla** (`global/guias.md`): qué tiene que responder una landing, una tienda, un onboarding o un panel, qué funciona y dónde se falla.
+
+Además recuerda qué skill conviene. No bloquea nada: decide el agente. Para que cambie lo que se da por hecho en todos tus diseños, edita `global/base.md`.
 
 **Cuando las fuentes no coinciden**, manda este orden:
 
@@ -103,7 +108,7 @@ git -C ~/.claude/skills pull --recurse-submodules && python3 ~/.claude/skills/in
 
 ### Desinstalar
 
-Borra `~/.claude/skills`, la línea `@~/.claude/skills/global/CLAUDE.md` de `~/.claude/CLAUDE.md` y los tres hooks con `arnes.py` de `~/.claude/settings.json`.
+Borra `~/.claude/skills`, la línea `@~/.claude/skills/global/CLAUDE.md` de `~/.claude/CLAUDE.md` y los cinco hooks con `arnes.py` de `~/.claude/settings.json`.
 
 ## Tu configuración en varios equipos
 
@@ -133,13 +138,14 @@ Pasos para el agente, con el repositorio ya en `~/.claude/skills`:
 
 ## Las skills
 
-Se cargan solas según lo que pidas. También puedes llamarlas por su nombre, como `/investigar` o `/conversion`.
+Se cargan solas según lo que pidas. También puedes llamarlas por su nombre, como `/investigar-ui` o `/conversion`.
 
 | | Skill | Para qué |
 |---|---|---|
-| **Proceso** | `investigar` | Investigar y recomendar, con referentes y fuentes. Es la principal |
+| **Proceso** | `investigar-ui` | Investigar y recomendar diseño, con capturas de referentes y fuentes. Es la principal |
+| | `investigar` | Competencia, mercado, viabilidad y brief, en texto |
 | | `ux-craft` | Construir, revisar o pulir una pantalla |
-| | `comportamiento` | Preguntar qué hace la interfaz en cada situación antes de programarla |
+| | `comportamiento` | Edge cases sin respuesta obvia: informarse y preguntarlos, en el primer mockup y en cada cambio |
 | | `spec` | Escribir qué debe hacer una función antes de programarla |
 | | `swarm` | Construir, arreglar o rehacer código y demostrar que funciona, con el rigor que merece cada encargo |
 | | `best-of-n` | Varias versiones de una sección en paralelo (apagada) |
@@ -169,20 +175,20 @@ python3 global/tema.py ver conversion/2-hero
 python3 global/tema.py buscar "testimonio"
 
 # Capturas de una app desde la App Store
-python3 investigar/scripts/apps.py capturas/ "BlaBlaCar" "Airbnb"
+python3 investigar-ui/scripts/apps.py capturas/ "BlaBlaCar" "Airbnb"
 
 # Capturas de una web en escritorio y móvil (indicando de dónde sale la dirección)
-node investigar/scripts/capture.mjs capturas/ "https://ejemplo.com|propia"
+node investigar-ui/scripts/capture.mjs capturas/ "https://ejemplo.com|propia"
 
 # Convertir un informe .md con capturas en una página
-python3 investigar/scripts/informe.py docs/investigacion/inicio.md
+python3 investigar-ui/scripts/informe.py docs/investigacion/inicio.md
 ```
 
 ## Problemas frecuentes
 
 | Qué pasa | Qué hacer |
 |---|---|
-| Responde sin investigar | Escribe `/investigar` delante. Si pasa siempre, repite `python3 ~/.claude/skills/instalar.py` |
+| Responde sin investigar | Escribe `/investigar-ui` delante. Si pasa siempre, repite `python3 ~/.claude/skills/instalar.py` |
 | No captura webs | `npx -y playwright install chromium`. Algunas webs bloquean las capturas; el agente busca otra |
 | La captura de una app es antigua | Salen de la App Store y las elige cada empresa. Pásale tú una captura de la pantalla real |
 | Investiga algo trivial | Añade «rápido» o «sin investigar» |
@@ -192,7 +198,7 @@ python3 investigar/scripts/informe.py docs/investigacion/inicio.md
 
 ```text
 <skill>/SKILL.md     Instrucciones de cada skill, con sus references/ y scripts/
-investigar/fichas/   Respuestas ya investigadas que sirven para cualquier proyecto
+investigar-ui/fichas/   Respuestas ya investigadas que sirven para cualquier proyecto
 nng/fichas/          Resúmenes de artículos de NN/g ya leídos
 global/              Reglas del flujo, control automático e índice de consejos por tema
 fuentes/             Guías por autor de las que salen los consejos

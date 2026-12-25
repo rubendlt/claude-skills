@@ -67,4 +67,4 @@ Puntuar 0-10 cada una antes de mirar alternativas (Crawford, adaptada):
 4. ¿Activos propios (fotos, iconos, diagrama) o pasa la prueba del logo del competidor?
 5. ¿Huella de IA o de plantilla en el conjunto?
 
-Para memorable y premium en un proyecto concreto, la palanca suele ser la ejecución y las fotos, no un concepto de marca nuevo: comprobar con capturas (`capturas`) y, si hay alternativas reales, con `investigar`.
+Para memorable y premium en un proyecto concreto, la palanca suele ser la ejecución y las fotos, no un concepto de marca nuevo: comprobar con capturas (`capturas`) y, si hay alternativas reales, con `investigar-ui`.
