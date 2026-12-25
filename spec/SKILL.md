@@ -14,7 +14,7 @@ argument-hint: <nombre o descripción de la feature>
 Decide qué se hace, qué no y cómo se sabe que está terminado. Acaba en el documento; se implementa cuando el usuario lo apruebe.
 
 - **Lee** los documentos y el código que toque. Si ya está especificada, propón completar ese documento. Si choca con una decisión anterior, manda lo que se pide ahora y el spec dice cuál cambia.
-- **Pregunta** solo lo que cambiaría el spec: quién la usa, caso principal, qué queda fuera. Lo demás, dedúcelo y dilo.
+- **Pregunta** solo lo que cambiaría el spec: quién la usa, caso principal, qué queda fuera. Cómo responde la interfaz, con la lista de `comportamiento`. Lo demás, dedúcelo y dilo.
 - **Escríbelo** donde y como el proyecto guarda los suyos; sin convención, `spec.md` en la raíz, sin los apartados que no apliquen:
 
 ```markdown

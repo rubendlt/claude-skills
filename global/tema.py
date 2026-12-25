@@ -65,7 +65,7 @@ TEMAS = {
     'maya': 'cuánto avanzar frente a lo que el usuario conoce (MAYA)',
 }
 
-EXCLUIR = ('vendor/', 'hig/', 'm3/', 'govuk/', 'nng/', '.trash/', 'global/', 'capturas/', 'spec/', 'swarm/', 'mi-claude/', 'best-of-n/',
+EXCLUIR = ('vendor/', 'hig/', 'm3/', 'govuk/', 'nng/', '.trash/', 'global/', 'capturas/', 'comportamiento/', 'spec/', 'swarm/', 'mi-claude/', 'best-of-n/',
            'investigar/', 'normas/', 'synced/', 'docs/', '.git/', 'README')
 EXCLUIR_FIN = ('references/fuentes.md', 'ux-craft/references/fuentes-claridad.md')
 SIN_CONTENIDO = ('índice', 'contents', 'fuentes')

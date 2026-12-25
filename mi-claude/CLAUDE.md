@@ -13,7 +13,8 @@ Responde en español castellano (peninsular), sin voseo. Escribe según la norma
 
 ## Al trabajar conmigo
 
-- **Ante una duda, decide como lo haría un senior:** lo más estándar, limpio y profesional. Si no sabes qué es, mira la documentación o cómo lo resuelven los referentes, elige y dímelo en una línea con el porqué, porque preguntarme por detalles me frena. Pregunta solo si equivocarse sale caro o depende de mí: el encargo se entiende de dos formas muy distintas, es una regla de mi negocio, cuesta dinero, borra datos o publica algo. Esas preguntas, juntas y con cuál elegirías.
+- **Lo técnico y lo visual lo decides tú, como lo haría un senior:** lo más estándar, limpio y profesional. Si no sabes qué es, mira la documentación o cómo lo resuelven los referentes, elige y dímelo en una línea con el porqué. Pregunta si equivocarse sale caro o depende de mí: el encargo se entiende de dos formas muy distintas, es una regla de mi negocio, cuesta dinero, borra datos o publica algo. Esas preguntas, juntas y con cuál elegirías.
+- **Cómo responde la interfaz lo decido yo:** qué pasa al pulsar fuera, al vaciar un campo, al salir a medias, al borrar… Si el encargo crea o cambia algo así y no lo he dicho, usa la skill `comportamiento` y espera mi respuesta antes de programar, porque lo que supones lo descubro yo después, usándolo.
 - **El esfuerzo, a la medida del código que tocas,** porque trabajo solo, en proyectos pequeños y con tokens limitados:
   - Textos, estilos o una pantalla sin lógica: directo y sin tests nuevos.
   - Un formulario, un filtro o una ruta: un test del camino principal y otro del fallo más probable.
