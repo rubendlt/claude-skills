@@ -46,6 +46,7 @@ Mantenimiento: /doctor prompt-audit al cambiar de modelo, y /context all para ve
 
 ## Reglas
 
+- Responde según la norma ISO 24495-1:2023 de lenguaje claro: que quien lee encuentre lo que necesita, lo entienda a la primera y pueda usarlo.
 - {Regla}, porque {motivo}.
 
 ## Trampas
@@ -59,3 +60,4 @@ Mantenimiento: /doctor prompt-audit al cambiar de modelo, y /context all para ve
 ## Terminado
 
 - {Qué tiene que pasar para darlo por acabado: tipos y tests de lo tocado en verde, y la pantalla vista en móvil y escritorio si cambió algo visual.}
+- En los paths críticos, el test se ha visto fallar con el código roto, porque uno que pasa siempre no protege nada.
